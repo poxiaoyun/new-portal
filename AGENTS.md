@@ -86,7 +86,7 @@ node tools/qa/page.mjs    http://127.0.0.1:8899/index.html
 | `tools/portal_page.py` 的 `finish*()` | 站芯指纹 `chrome_fingerprint()` 与首页逐字节比对（SEO 块先整块剥掉再比） |
 | `tools/qa/links.py` | 768 条站内链接闭环 + 路径深度 |
 | `tools/qa/classes.py` | 幽灵类（HTML 用了、样式表里没有） |
-| `tools/qa/seo.py` | 每页 title/canonical/og/JSON-LD + `robots.txt` / `sitemap.xml` 与页面清单双向对账 |
+| `tools/qa/seo.py` | 每页 title/canonical/og/JSON-LD + `robots.txt` / `sitemap.xml` 与页面清单双向对账；robots 的 AI 爬虫分组（检索放行 / 训练拒绝）按 `seo.py` 常量核对 |
 | `tools/qa/reshape.mjs` / `page.mjs` | 浏览器侧结构与运行时（CI 里没跑） |
 | `.github/workflows/deploy-pages.yml` 的 Stage | 发布白名单 + 反向自查（含页面的目录、站点根的非 `.md` 文件都得在清单里） |
 | 同上，Assert 那步 | 读 Pages API 查 `SITE_BASE` / `SITE_URL` / 产物 canonical 三者自洽 |

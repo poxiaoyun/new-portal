@@ -33,8 +33,7 @@ applied = {}
 # title / description 现在各有两个消费方：stage_head() 写进 <title> 与
 # <meta description>，stage_seo() 写进 og:title / og:description / 结构化数据。
 # 所以提成常量 —— 同一句话存两份定义迟早会漂。
-HOME_TITLE = ('晓石云 | Rune Harness 云智算内核 — Rune 智算 / Moha 资产 / '
-              'AIRouter · AI聚合网关 / BOSS 运营')
+HOME_TITLE = '晓石云 Rune Harness 云智算内核 | 破晓石科技'
 HOME_DESC = ('晓石云以 Rune 智算、Moha 资产、AIRouter · AI聚合网关、BOSS 运营'
              '四大核心板块为基座，打造 Rune Harness 云智算内核，为企业提供私有化的 '
              'AI 智算平台与云管理能力。')
@@ -653,7 +652,8 @@ def stage_head():
     # 四板块并列的串改用 `/` 分隔：AIRouter 的品牌写法现在是
     # `AIRouter · AI聚合网关`，它自带一个 `·`；若并列仍用 `·`，标题会变成
     # 五个 `·` 串成的段落，被读成五个板块，和「四大核心板块」的叙事打架。
-    # `/` 只在这一处（title 与跑马灯）出现，负责分层：`/` 分板块、`·` 分主副。
+    # `/` 现在只在跑马灯与正文的并列串里出现（首页 title 已缩短到 ~25 字符，
+    # 不再列四板块），负责分层：`/` 分板块、`·` 分主副。
     #
     # 替换成哪两句由 HOME_TITLE / HOME_DESC 决定（stage_seo() 也用它们）。
     need('<title>晓石云 | 智算为中心的 AI 原生云内核 — 成都破晓石科技</title>',
@@ -680,9 +680,10 @@ def stage_icons():
 def stage_seo():
     """把整块 SEO 标签钉进首页 head。
 
-    位置选在 `<link rel="preconnect"` 之前：**锚点不带 node id**
-    （其它的 head 标签都拖着 `data-page-node-id="…"` 那串上游快照的 id，
-    锚在它上面等于把上游的 id 写死进生成器）。
+    位置选在 `</head>` 之前：这个锚点同样不带 node id（其它 head 标签都拖着
+    `data-page-node-id="…"` 那串上游快照的 id，锚在它上面等于把上游的 id
+    写死进生成器）。原先锚在 Google Fonts 的 preconnect 上；那三行已从快照删除
+    （渲染阻塞 + 国内不可达，中文走本地回退字体，零收益），锚点随之换到这里。
 
     这一步必须早于所有内容页生成器：它们从已定稿的 index.html 整篇搬 head，
     derive() 再认标记整块换掉。首页没有这一块，内容页就会「换了个不存在的
@@ -694,10 +695,9 @@ def stage_seo():
         url=seo.page_url('index.html'),
         kind='website',
         og_title=HOME_TITLE_OG,
+        image_alt='破晓石科技品牌卡片，晓石云 Rune Harness 云智算内核',
     )
-    need1('<link rel="preconnect" href="https://fonts.googleapis.com"',
-          block + '\n<link rel="preconnect" href="https://fonts.googleapis.com"',
-          'seo block')
+    need1('</head>', block + '\n</head>', 'seo block')
 
 
 ICONS = {
@@ -2174,8 +2174,10 @@ def stage_guards():
                      '</span>AIRouter · AI聚合网关</span>'):
         if required not in body:
             MISS.append('missing: ' + required)
-    # 品牌写法 2026-09-11 统一后，首页全称该出现 6 次：title 1 + meta 1 +
+    # 品牌写法 2026-09-11 统一后，首页全称该出现 5 次：meta description 1 +
     # hero pill 1 + 控制平面 lane 1 + 板块 overline 1 + footer 产品列 1。
+    # 原为 6 次（title 贡献 1 次）；本次首页 title 缩到 ~25 字符以避免 SERP 截断，
+    # 不再含四板块并列串，期望值随之减 1。
     # 少一处是某个 stage 漏改，多一处是旧写法没清干净 —— 这条计数比逐个 required
     # 更能兜住「只改了一半」。
     #
@@ -2196,8 +2198,8 @@ def stage_guards():
         r'<span class="tf-scramble-(?:measure|live)"[^>]*>[^<]*</span>',
         '', body_without_seo(body_without_announcement()))
     got = countable.count('AIRouter · AI聚合网关')
-    if got != 6:
-        MISS.append('expected six `AIRouter · AI聚合网关` lockups on the homepage, got %d'
+    if got != 5:
+        MISS.append('expected five `AIRouter · AI聚合网关` lockups on the homepage, got %d'
                     % got)
     # 「关于我们」下拉：桌面与移动抽屉各 4 项（原 5 项，见 stage_nav_company）。
     # 逐项断言 node-id 而不是数个数 —— 删一项时若删除范围越界吃了紧随其后那一项，

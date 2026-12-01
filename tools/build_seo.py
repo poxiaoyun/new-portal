@@ -41,15 +41,25 @@ EXCLUDED = {'404.html'}
 
 ROBOTS_HEADER = '''# 破晓石科技官网 · https://www.poxiaoshi.cn
 #
-# 整站都对外开放：没有登录墙、没有付费墙、也没有需要屏蔽的目录，所以这里只有
-# 一条 Allow。**刻意不写 Disallow** —— 写了就得维护一份「哪些不该抓」的清单，
-# 而这份站点的每一页都是给人看的。
+# 整站对外开放：没有登录墙、没有付费墙，也没有不该抓的目录。AI 爬虫按用途分两类：
+#   1. 检索/引文爬虫 —— 支撑 RAG 实时检索与引用，产生回流，具名放行。
+#   2. 模型训练爬虫 —— 只进训练集、不产生引用，本站不供训练。
+# 默认组 `User-agent: *` 兜底放行所有未列出的爬虫，避免新 UA 被误挡；具名放行检索组
+# 是为了覆盖个别 CDN / 爬虫自带的保守默认规则（站点前有 Cloudflare，2025-07 起默认
+# 屏蔽 AI bot）。拒训练不影响 Google AI Overviews —— 那条链路走 Googlebot，已放行。
 #
 # 本文件由 tools/build_seo.py 生成，别手改（重跑会覆盖）。
 
 User-agent: *
 Allow: /
-'''
+
+# 检索 / 引文爬虫（产生引用与回流）
+%s
+# 模型训练爬虫（只进训练集；拒训练不等于拒引用）
+%s''' % (
+    ''.join('User-agent: %s\n' % ua for ua in seo.AI_SEARCH_BOTS) + 'Allow: /\n',
+    ''.join('User-agent: %s\n' % ua for ua in seo.AI_TRAIN_BOTS) + 'Disallow: /\n',
+)
 
 MISS = []
 applied = {}

@@ -214,8 +214,25 @@ https://www.poxiaoshi.cn/sitemap.xml
 提交给 Google Search Console 与 Bing 网站管理员工具（Bing 也可直接从 GSC 导入）。
 各家的爬虫本来就能靠 `robots.txt` 里的 sitemap 指针找到它，提交只是让收录开始得更快。
 
-`robots.txt` **刻意不写任何 `Disallow`** —— 整站没有登录墙、付费墙，也没有不该抓的
-目录，写了就得维护一份清单。它只声明 `Allow: /` 与 sitemap 地址。
+`robots.txt` 对普通爬虫只有 `User-agent: * / Allow: /` 兜底，整站没有登录墙、付费墙，
+也没有不该抓的目录。AI 爬虫则按用途分两组**具名**声明：
+
+- **检索 / 引文爬虫**（OAI-SearchBot、ChatGPT-User、PerplexityBot、Claude-SearchBot
+  等）→ `Allow: /`：它们支撑 RAG 实时检索与生成引用，是唯一产生回流的一类。具名放行
+  是为了覆盖个别 CDN / 爬虫自带的保守默认规则。
+- **训练专用爬虫**（Google-Extended、CCBot、GPTBot、ClaudeBot）→ `Disallow: /`：只进
+  训练集、不产生引用。**拒训练不等于拒引用** —— Google AI Overviews / AI Mode 走的是
+  `Googlebot`（已放行），`Google-Extended` 只管 Gemini 训练。
+
+两份名单在 `tools/seo.py` 的 `AI_SEARCH_BOTS` / `AI_TRAIN_BOTS`，`build_seo.py` 产出与
+`qa/seo.py` 守卫共用同一常量。注意站点前有 Cloudflare（2025-07 起默认屏蔽 AI bot），
+CDN 侧的爬虫开关需单独确认关闭 —— robots.txt 约束不了 CDN 层。
+
+**字体不依赖任何外部服务**：站点不加载 Google Fonts 等外链字体（大陆不可达且阻塞首屏渲染），
+中文由 `PingFang SC` / `Microsoft YaHei` 等系统字体回退，拉丁字符用系统无衬线字体。
+唯一例外是 `tools/gen_og.py` 在本地无头浏览器里渲染分享图时临时加载，那不进产物。
+`tools/ref/index.before-reshape.html` 里不要再放回外链字体标签 —— `stage_seo()` 的锚点
+已改为 `</head>`，不再依赖字体标签。
 
 **不做任何主动推送**（百度推送、IndexNow 都没有）。前者要么需要服务端 token，要么
 往页面里塞一段会回连第三方的 JS；后者要求把 key 放进站点根。两者都是把「收录」的

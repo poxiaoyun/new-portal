@@ -103,6 +103,17 @@ ROBOTS_INDEX = ('index, follow, max-image-preview:large, '
                 'max-snippet:-1, max-video-preview:-1')
 ROBOTS_NOINDEX = 'noindex, follow'
 
+# GEO：AI 爬虫分「检索/引文」与「模型训练」两类，规则必须分开写。
+#   * 检索/引文爬虫支撑 RAG 实时检索与生成引用，是唯一产生回流的一类 —— 具名放行，
+#     覆盖个别 CDN / 爬虫自带的保守默认（站点前有 Cloudflare，2025-07 起默认挡 AI bot）。
+#   * 训练爬虫只进训练集、不产生引用 —— 本站选择不供训练。拒训练 ≠ 拒引用：
+#     Google-Extended 只管 Gemini 训练，AI Overviews / AI Mode 走的是 Googlebot，
+#     所以把它列进 Disallow 不影响 Google 的 AI 摘要收录（已具名放行 Googlebot）。
+# 这两组是 tools/build_seo.py 产出与 tools/qa/seo.py 守卫共用的单一真源。
+AI_SEARCH_BOTS = ('OAI-SearchBot', 'ChatGPT-User', 'PerplexityBot', 'Perplexity-User',
+                  'Claude-SearchBot', 'Claude-User', 'Googlebot', 'Bingbot')
+AI_TRAIN_BOTS = ('Google-Extended', 'CCBot', 'GPTBot', 'ClaudeBot')
+
 # 主题色（移动端地址栏 / 部分社交卡片的底色）。取 --tf-plate。
 THEME_COLOR = '#0d0e10'
 
@@ -388,7 +399,7 @@ def seo_block(title, description, url, *, kind='webpage', image=None, image_alt=
 
     image = image or DEFAULT_OG_IMAGE
     # 默认 alt 描述的是「这张图是什么」（品牌卡 + 页面标题），不是再抄一遍 og:title。
-    image_alt = image_alt or (SITE_NAME + ' · ' + social_title(title))
+    image_alt = image_alt or ('%s品牌卡片：%s' % (SITE_NAME, clamp(social_title(title), 24)))
     og = og_title or social_title(title)
     desc = clamp(description, 200)
 

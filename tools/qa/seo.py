@@ -59,6 +59,38 @@ def link_href(html, rel):
     return m.group(1) if m else None
 
 
+def robots_groups(text):
+    """robots.txt -> [(uas, rules), …]，按「连续 User-agent 行 + 其后的规则」分组。
+
+    自己解析而不是拿正则去文本里搜 `User-agent: X` 后面跟没跟 `Allow`：
+    那样会把相邻组的规则错配到这一组上（本组漏写 Allow 时照样绿）。
+    """
+    groups = []
+    uas, rules = [], []
+    for raw in text.splitlines():
+        line = raw.split('#', 1)[0].strip()
+        if not line:
+            continue
+        if line.lower().startswith('user-agent:'):
+            if rules:                       # 已经有规则了 => 新的一组开始
+                groups.append((uas, rules))
+                uas, rules = [], []
+            uas.append(line.split(':', 1)[1].strip())
+        elif uas:
+            rules.append(line)
+    if uas:
+        groups.append((uas, rules))
+    return groups
+
+
+def robots_rules_for(groups, ua):
+    """具名 UA 落在哪组规则里；返回规则集合，没具名则返回 None。"""
+    for uas, rules in groups:
+        if ua.lower() in [u.lower() for u in uas]:
+            return set(rules)
+    return None
+
+
 def image_size(path):
     """现读文件头拿真实尺寸，支持 PNG 与 JPEG。
 
@@ -321,11 +353,23 @@ def check(quiet=False):
             problems.append('robots.txt 里没有 `User-agent: *`')
         if not re.search(r'(?m)^Allow:\s*/\s*$', text):
             problems.append('robots.txt 里没有 `Allow: /`')
-        if re.search(r'(?m)^Disallow:\s*/\s*$', text):
-            problems.append('robots.txt 里有 `Disallow: /` —— 那等于整站不让抓')
+        groups = robots_groups(text)
+        # 整站封禁只发生在默认组（*）写了 Disallow: /；训练爬虫组的同名指令合法。
+        star_rules = robots_rules_for(groups, '*')
+        if star_rules and 'Disallow: /' in star_rules:
+            problems.append('robots.txt 默认组（*）里有 Disallow: / —— 那等于整站不让抓')
         want = '%s/sitemap.xml' % seo.SITE_URL
         if not re.search(r'(?m)^Sitemap:\s*%s\s*$' % re.escape(want), text):
             problems.append('robots.txt 的 Sitemap 行不是 %s' % want)
+        # GEO：期望值来自 seo.py 的常量（源码），不是刚生成的 robots.txt 本身。
+        for ua in seo.AI_SEARCH_BOTS:
+            rules = robots_rules_for(groups, ua)
+            if rules is None or 'Allow: /' not in rules:
+                problems.append('robots.txt 未具名放行检索爬虫 %s（期望 Allow: /）' % ua)
+        for ua in seo.AI_TRAIN_BOTS:
+            rules = robots_rules_for(groups, ua)
+            if rules is None or 'Disallow: /' not in rules:
+                problems.append('robots.txt 未具名拒绝训练爬虫 %s（期望 Disallow: /）' % ua)
 
     # ------------------------------------------------------------- sitemap.xml
     sm_path = os.path.join(ROOT, 'sitemap.xml')
