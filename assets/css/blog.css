@@ -119,29 +119,29 @@
   filter: none;
 }
 
-/* 天数智芯这篇的封面是带标题和 Logo 的成品海报。
+/* 带标题与品牌元素的成品海报封面（统一以 -cover.png 命名）。
    详情框、列表图、相关阅读默认 object-fit: cover（列表还有 scale），
-   会切掉左上角两枚 Logo 和右侧芯片。这一张按原图比例完整显示。 */
-.tf-blog-detail-image:has(img[src$="20261120-iluvatar-cover.png"]) {
+   会切掉海报文字或两侧视觉元素。这一类封面按原图比例完整显示。 */
+.tf-blog-detail-image:has(img[src$="-cover.png"]) {
   aspect-ratio: auto;
   width: min(100% - 2rem, 46rem);
   height: auto;
 }
 
-.tf-blog-detail-image:has(img[src$="20261120-iluvatar-cover.png"]) img {
+.tf-blog-detail-image:has(img[src$="-cover.png"]) img {
   object-fit: contain;
   width: 100%;
   height: auto;
 }
 
-.tf-blog-index-image:has(img[src$="20261120-iluvatar-cover.png"]) {
+.tf-blog-index-image:has(img[src$="-cover.png"]) {
   aspect-ratio: auto;
   height: auto;
   min-height: 0;
 }
 
-.tf-blog-index-image:has(img[src$="20261120-iluvatar-cover.png"]) img,
-.tf-blog-index-image:hover:has(img[src$="20261120-iluvatar-cover.png"]) img {
+.tf-blog-index-image:has(img[src$="-cover.png"]) img,
+.tf-blog-index-image:hover:has(img[src$="-cover.png"]) img {
   object-fit: contain;
   width: 100%;
   height: auto;
@@ -150,8 +150,8 @@
   filter: none;
 }
 
-.tf-blog-detail-related-card > img[src$="20261120-iluvatar-cover.png"],
-.tf-blog-detail-related-card:hover > img[src$="20261120-iluvatar-cover.png"] {
+.tf-blog-detail-related-card > img[src$="-cover.png"],
+.tf-blog-detail-related-card:hover > img[src$="-cover.png"] {
   object-fit: contain;
   aspect-ratio: auto;
   height: auto;

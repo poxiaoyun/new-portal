@@ -398,10 +398,11 @@ def main():
     pages = [(LIST_OUT, LIST_REL, doc)]
 
     # ------------------------------------------------------------ 详情页
+    # 成品海报封面（带文字与构图，按 -cover.png 命名）直接作为分享图，
+    # 不走 gen_og 再画一张（再画会把标题和元素裁进 1200x630 的右侧栏）。
+    poster_slugs = {'2026-11-20-iluvatar-mrc-v100', '2026-12-18-ascend-400-cards'}
     for post in posts:
-        # 天数智芯这篇的分享图就是用户给的封面成品，不走 gen_og 再画一张
-        # （再画会把标题和 Logo 裁进 1200x630 的封面栏）。
-        image = (post['cover'] if post['slug'] == '2026-11-20-iluvatar-mrc-v100'
+        image = (post['cover'] if post['slug'] in poster_slugs
                  else seo.og_image('blog', post['slug']))
         d, _h, _m = derive(
             ctx,

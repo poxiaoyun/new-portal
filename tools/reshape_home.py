@@ -1890,7 +1890,7 @@ def stage_blog_cards():
     global body
     # 首页第一张卡是最新一篇。标题、导语、封面都从内容源读，不在这里再抄一份，
     # 否则重跑生成器会把卡片写回上一篇。
-    featured = '2026-11-20-iluvatar-mrc-v100'
+    featured = '2026-12-18-ascend-400-cards'
     featured_title = post_field(featured, 'title')
     featured_summary = post_field(featured, 'summary')
     # (换牌遗留的上游 slug, 本站 slug, 旧英文 alt, 新中文 alt,
@@ -2161,10 +2161,10 @@ def stage_guards():
                      'tf-nav-dropdown-icon"><svg class="h-4 w-4" viewBox="0 0 24 24"'
                      ' fill="none" stroke="currentColor" stroke-width="2"',
                      # the blog preview cards point at the self-hosted pages now
-                     'href="/blog/2026-11-20-iluvatar-mrc-v100/"',
+                     'href="/blog/2026-12-18-ascend-400-cards/"',
                      'href="/blog/2024-12-15-hygon/"',
                      'href="/blog/2025-07-24-majnoon/"',
-                     'alt="破晓石完成天数智芯算力卡适配"',
+                     'alt="破晓石科技交付400卡昇腾智算中心，开启算力服务与Token运营新模式"',
                      # 品牌写法统一 2026-09-11：四板块并列串改用 `/` 分层
                      # （`·` 让给「主名 · 定位词」），AIRouter 段带全称。
                      # 四处独立出现的位置（hero pill / footer 产品列 / overline /
@@ -2385,15 +2385,15 @@ def stage_guards():
     ann_free = body_without_announcement()
     # 跑马灯的条目来自内容源标题。这里把「正式完整标题 + 详情链接」钉死：
     # 标题被截短、或链接被写成别的地址，重跑生成器也不会悄悄过。
-    official = '破晓石完成天数智芯算力卡适配'
-    official_href = '/blog/2026-11-20-iluvatar-mrc-v100/'
-    if post_field('2026-11-20-iluvatar-mrc-v100', 'title') != official:
-        MISS.append('iluvatar title is not the official full title')
+    official = '破晓石科技交付400卡昇腾智算中心，开启算力服务与Token运营新模式'
+    official_href = '/blog/2026-12-18-ascend-400-cards/'
+    if post_field('2026-12-18-ascend-400-cards', 'title') != official:
+        MISS.append('featured post title is not the official full title')
     if announce.anchor(official, official_href) not in body:
         MISS.append('announcement: 跑马灯没有完整标题 %s -> %s' % (official, official_href))
     if '>%s</h3>' % official not in ann_free:
         MISS.append('homepage featured card missing the full official title')
-    for slug in ('2026-11-20-iluvatar-mrc-v100', '2024-12-15-hygon', '2025-07-24-majnoon'):
+    for slug in ('2026-12-18-ascend-400-cards', '2024-12-15-hygon', '2025-07-24-majnoon'):
         got = ann_free.count('href="/blog/%s/"' % slug)
         if got != 1:
             MISS.append('blog card %s: %d local links, expected 1' % (slug, got))
@@ -2402,7 +2402,7 @@ def stage_guards():
     # 三张卡的封面必须来自内容源（与详情页同图）。need1 只证明「替换发生了」，
     # 这里独立再核一遍产物里真的有那三张 —— 万一 post_cover 给回别的路径、
     # 或某一张漏渲染，这条会咬住。
-    for slug in ('2026-11-20-iluvatar-mrc-v100', '2024-12-15-hygon', '2025-07-24-majnoon'):
+    for slug in ('2026-12-18-ascend-400-cards', '2024-12-15-hygon', '2025-07-24-majnoon'):
         cover = post_cover(slug)
         if cover and f'src="{cover}"' not in body:
             MISS.append(f'blog card cover for {slug} is absent from the page: {cover}')
