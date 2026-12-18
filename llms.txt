@@ -1,0 +1,40 @@
+# Poxiaoshi Technology (成都破晓石科技有限公司 / 破晓石科技)
+
+> Cloud-native private AI compute infrastructure provider based in Chengdu, China. Core suite: Rune (Kubernetes-native multi-tenant AI training & inference control plane), Moha (private AI asset registry for models, datasets, OCI images, and Spaces), AIRouter (OpenAI/Claude-compatible enterprise LLM & multimodal gateway), and BOSS (AI compute center operations, quota governance, and usage metering), backed by XCMP multi-cloud management and evolving toward the planned Rune Harness Cloud AI Core.
+
+All products are engineered in Golang for 100% on-premises or air-gapped private delivery across NVIDIA GPUs and domestic AI accelerators (Huawei Ascend, Hygon DCU, Alibaba Cloud T-Head PPU, Iluvatar CoreX).
+
+- Full bilingual reference corpus: [llms-full.txt](https://www.poxiaoshi.cn/llms-full.txt)
+- Developer documentation: [docs.poxiaoshi.cn](https://docs.poxiaoshi.cn)
+- Contact & PoC Demo: [English Contact](https://www.poxiaoshi.cn/en/contact/) | [中文联系我们](https://www.poxiaoshi.cn/contact/)
+
+## Core Products (EN / 中文)
+
+- [Rune AI Compute](https://www.poxiaoshi.cn/en/products/rune/) ([中文](https://www.poxiaoshi.cn/products/rune/)): Multi-tenant AI control plane: clusters, workspaces, resource flavors, quotas, and inference service registration on Kubernetes. / 多租户 AI 平台控制面：集群、工作空间、资源规格、配额与推理服务注册。
+- [Moha Asset Registry](https://www.poxiaoshi.cn/en/products/moha/) ([中文](https://www.poxiaoshi.cn/products/moha/)): Private AI asset registry unifying metadata, Git/LFS versioning, OCI images, and envelope encryption for models, datasets, images, and Spaces. / 私有化 AI 资产仓库：模型、数据集、镜像与 Space 的统一元数据与版本治理。
+- [AIRouter AI Gateway](https://www.poxiaoshi.cn/en/products/ai-router/) ([中文](https://www.poxiaoshi.cn/products/ai-router/)): Enterprise AI aggregation gateway for OpenAI/Claude protocol translation, policy routing, quota rate limiting, and per-call token metering. / AI聚合网关：协议翻译、策略路由、配额限流与用量计量，收口所有模型调用。
+- [BOSS Operations](https://www.poxiaoshi.cn/en/products/boss/) ([中文](https://www.poxiaoshi.cn/products/boss/)): AI compute center operations console aggregating tenant onboarding, quota watermarks, gateway quality, assets, and usage metering. / 智算中心运营控制台：租户、配额、网关运营、资产与审计的跨域值班视图。
+
+## Buyer Scenarios & Solutions (EN / 中文)
+
+- [Solutions Overview](https://www.poxiaoshi.cn/en/solutions/) ([中文解决方案](https://www.poxiaoshi.cn/solutions/)): Procurement-aligned guides for AI compute centers, enterprise LLM gateways, and regulated AI workloads.
+- [AI Compute Center Operations — BOSS](https://www.poxiaoshi.cn/en/solutions/compute-center-ops/) ([中文](https://www.poxiaoshi.cn/solutions/compute-center-ops/)): Year-round AI compute center operations often stall on three bottlenecks: onboarding tenants, slicing quotas, and reconciling monthly statements.
+- [Enterprise AI Gateway — AIRouter](https://www.poxiaoshi.cn/en/solutions/enterprise-ai-gateway/) ([中文](https://www.poxiaoshi.cn/solutions/enterprise-ai-gateway/)): When enterprise applications call both self-hosted cluster inference and external cloud LLMs, API keys scatter, protocols diverge, and rate limits fragment.
+- [Government & Enterprise AI — Rune](https://www.poxiaoshi.cn/en/solutions/gov-ai-training-inference/) ([中文](https://www.poxiaoshi.cn/solutions/gov-ai-training-inference/)): Public-sector and regulated enterprise teams adopting foundation models share a concrete requirement: a governed training and inference pool where jobs can be submitted, quotas remain visible, workspaces stay isolated, and the entire stack ships on-premises or air-gapped.
+
+## Product Definitions & Company (EN / 中文)
+
+- [10 Citeable Product Definitions (FAQ)](https://www.poxiaoshi.cn/en/faq/) ([中文常见问题](https://www.poxiaoshi.cn/faq/)): Authoritative definitions and architectural boundaries of Rune, Moha, AIRouter, BOSS, XCMP, and planned Rune Harness.
+- [About Poxiaoshi Technology](https://www.poxiaoshi.cn/en/about/) ([中文公司简介](https://www.poxiaoshi.cn/about/)): Founded in 2023 by creators of open-source KubeGems; 16 registered software copyrights; field deliveries across China and the Middle East.
+
+## News, Hardware Adaptations & Delivery Case Studies (EN / 中文)
+
+- [All Updates (EN)](https://www.poxiaoshi.cn/en/blog/) | [全部公司动态 (中文)](https://www.poxiaoshi.cn/blog/)
+- [Poxiaoshi Technology Delivers 400-Card Huawei Ascend AI Compute Center, Pioneering Dual Compute & Token Operations](https://www.poxiaoshi.cn/en/blog/2026-12-18-ascend-400-cards/) ([中文: 破晓石科技交付400卡昇腾智算中心，开启算力服务与Token运营新模式](https://www.poxiaoshi.cn/blog/2026-12-18-ascend-400-cards/)) (2026-12-18 · Project Delivery)
+- [Poxiaoshi Completes Iluvatar CoreX GPU Adaptation](https://www.poxiaoshi.cn/en/blog/2026-11-20-iluvatar-mrc-v100/) ([中文: 破晓石完成天数智芯算力卡适配](https://www.poxiaoshi.cn/blog/2026-11-20-iluvatar-mrc-v100/)) (2026-11-20 · Hardware Adaptation)
+- [NVIDIA Open-Sourced Run:ai, While Ops Teams Still Reconcile Portals and Billing](https://www.poxiaoshi.cn/en/blog/2026-11-02-runai-open-source-rune/) ([中文: NVIDIA 开源了 Run:ai，机房同事还在对门户和账](https://www.poxiaoshi.cn/blog/2026-11-02-runai-open-source-rune/)) (2026-11-02 · Product Insight)
+- [Poxiaoshi Completes Alibaba Cloud T-Head PPU Adaptation](https://www.poxiaoshi.cn/en/blog/2026-03-27-aliyun-ppu/) ([中文: 破晓石完成阿里云PPU适配](https://www.poxiaoshi.cn/blog/2026-03-27-aliyun-ppu/)) (2026-03-27 · Hardware Adaptation)
+- [Poxiaoshi Completes Compatibility Certification with Hygon CPU & DCU](https://www.poxiaoshi.cn/en/blog/2024-12-15-hygon/) ([中文: 破晓石与海光完成兼容性认证](https://www.poxiaoshi.cn/blog/2024-12-15-hygon/)) (2025-12-24 · Compatibility Certification)
+- [Poxiaoshi Partners with Pads Interconnect on AI-Powered EDA Infrastructure](https://www.poxiaoshi.cn/en/blog/2025-10-12-paizi/) ([中文: 破晓石与派兹达成AI领域合作](https://www.poxiaoshi.cn/blog/2025-10-12-paizi/)) (2025-09-15 · Industry Partnership)
+- [Poxiaoshi Delivers Majnoon Oilfield Cloud & AI Platform Project](https://www.poxiaoshi.cn/en/blog/2025-07-24-majnoon/) ([中文: 破晓石交付马基努油田云项目](https://www.poxiaoshi.cn/blog/2025-07-24-majnoon/)) (2025-07-24 · Project Delivery)
+- [Poxiaoshi Technology Joins NVIDIA Inception Program](https://www.poxiaoshi.cn/en/blog/2024-11-01-nvidia/) ([中文: 破晓石加入Nvidia初创加速计划](https://www.poxiaoshi.cn/blog/2024-11-01-nvidia/)) (2024-11-01 · Ecosystem Program)

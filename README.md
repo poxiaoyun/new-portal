@@ -2,26 +2,24 @@
 
 [www.poxiaoshi.cn](https://www.poxiaoshi.cn/) 的源码。
 
-静态站，没有前端框架、没有打包器、没有任何 npm 依赖：**22 个产物（19 个 `index.html`
-+ `404.html` + `robots.txt` + `sitemap.xml`）全部由 `tools/` 下的 Python 生成器派生，
+静态站，没有前端框架、没有打包器、没有任何 npm 依赖：**47 个产物（21 个中文 `index.html` + 21 个英文 `/en/.../index.html`
++ `404.html` + `robots.txt` + `sitemap.xml` + `llms.txt` + `llms-full.txt`）全部由 `tools/` 下的 Python 生成器同源派生，
 产物直接入库**，CI 每次 push 到 `main` 重跑一遍生成器再发布到 GitHub Pages。
 
-## 页面清单
+## 页面清单（中英 1:1 双语配对）
 
-| 路径 | 深度 | 生成器 | 说明 |
+| 中文路径 | 英文路径 | 生成器 | 说明 |
 | --- | --- | --- | --- |
-| `/` | 0 | `tools/reshape_home.py` | 首页：四大产品板块 + Rune Harness 云智算内核 |
-| `/about/` | 1 | `tools/build_about.py` | 公司简介 |
-| `/blog/` | 1 | `tools/build_blog.py` | 公司动态列表 |
-| `/blog/<slug>/` | 2 | 同上 | 6 篇文章详情 |
-| `/contact/` | 1 | `tools/build_contact.py` | 联系我们（web3forms 表单 + 腾讯地图） |
-| `/products/{rune,moha,ai-router,boss}/` | 2 | `tools/build_products.py` | 四个产品子页 |
-| `/faq/` | 1 | `tools/build_faq.py` | 十条产品定义 + FAQPage |
-| `/solutions/` | 1 | `tools/build_solutions.py` | 场景索引 |
-| `/solutions/compute-center-ops/` | 2 | 同上 | 智算中心运营 → BOSS |
-| `/solutions/enterprise-ai-gateway/` | 2 | 同上 | 企业级 AI 网关 → AIRouter |
-| `/solutions/gov-ai-training-inference/` | 2 | 同上 | 政务与行业训推 → Rune |
-| `/404.html` | 0 | `tools/build_404.py` | 兜底页 + 旧地址兼容层 |
+| `/` | `/en/` | `tools/reshape_home.py` / `tools/build_home_en.py` | 首页：四大产品板块 + Rune Harness 云智算内核 |
+| `/about/` | `/en/about/` | `tools/build_about.py` | 公司简介 |
+| `/blog/` | `/en/blog/` | `tools/build_blog.py` | 公司动态列表 |
+| `/blog/<slug>/` | `/en/blog/<slug>/` | 同上 | 8 篇文章详情（`content/blog/` 与 `content/blog/en/` 1:1 对齐） |
+| `/contact/` | `/en/contact/` | `tools/build_contact.py` | 联系我们（web3forms 表单 + 腾讯地图） |
+| `/products/{rune,moha,ai-router,boss}/` | `/en/products/{rune,moha,ai-router,boss}/` | `tools/build_products.py` | 四个产品子页（含 `SoftwareApplication` JSON-LD） |
+| `/faq/` | `/en/faq/` | `tools/build_faq.py` | 十条产品定义 + `FAQPage` |
+| `/solutions/` | `/en/solutions/` | `tools/build_solutions.py` | 场景索引 |
+| `/solutions/{compute-center-ops,enterprise-ai-gateway,gov-ai-training-inference}/` | `/en/solutions/{...}/` | 同上 | 三张买方场景页 |
+| `/404.html` | —（含 `/en/` 入口） | `tools/build_404.py` | 兜底页 + 旧地址兼容层 |
 
 「深度」= 产物相对站点根的层数，决定站内资源前缀（`assets/` 还是 `../assets/`）。
 它是 `portal_page.derive(depth=…)` 的参数，也是 `qa/links.py` 会核对的属性。

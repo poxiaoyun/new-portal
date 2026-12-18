@@ -1,37 +1,29 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""生成 /faq/ —— 十条产品定义问答 + FAQPage JSON-LD。
+"""生成中英文 /faq/ 与 /en/faq/ —— 十条产品定义问答 + FAQPage JSON-LD。"""
 
-可见正文与结构化数据共用下面的 FAQ 元组：问题、答案、锚点各写一次。
-`seo.faq_page()` 吃同一份元组，`qa/seo.py` 再拿产物两边对账，避免
-「页面一套、JSON-LD 另一套」。
-
-文案来自已公开的产品口径（首页 FAQ、产品页 lede、板块正文），不新增
-未发布的功能、客户或数字。首页原有 9 问保持原样并另挂锚点；这一页补上
-AIRouter / XCMP 等可单独引用的定义句。
-"""
-
+import json
 import os
 import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import seo  # noqa: E402
-from portal_page import Ctx, derive, esc, ext, finish, overline, upstream_brand  # noqa: E402
+from portal_page import Ctx, derive, esc, ext, finish_many, overline, upstream_brand  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-OUT_REL = 'faq/index.html'
-OUT = os.path.join(ROOT, 'faq', 'index.html')
 CSS = 'faq.css'
+_CJK = re.compile(r'[\u4e00-\u9fff]')
 
 TITLE = '常见问题 | 破晓石科技'
 DESCRIPTION = ('十条产品定义问答，复述晓石云已公开的 Rune、Moha、AIRouter、BOSS、'
                'XCMP 与 Rune Harness 口径。')
 
-# (anchor, question, answer, [(href, label), …])
-# answer 进可见 <p class="tf-faqpage-a">，也原样进 JSON-LD。相关链接在段落外面，
-# 不掺进 acceptedAnswer。
+TITLE_EN = 'Product FAQ | Poxiaoshi Technology'
+DESCRIPTION_EN = ('Ten citeable product definitions covering Poxiaoshi Technology\'s Rune, '
+                  'Moha, AIRouter, BOSS, XCMP, and planned Rune Harness architecture.')
+
 FAQ = (
     ('faq-matrix',
      '晓石云的产品矩阵覆盖哪些场景？',
@@ -98,6 +90,70 @@ FAQ = (
      (('/contact', '联系页'),)),
 )
 
+FAQ_EN = (
+    ('faq-matrix',
+     'What scenarios does Poxiaoshi Technology\'s product suite cover?',
+     'Poxiaoshi Technology\'s suite consists of four core modules: Rune for AI training and inference, '
+     'Moha for private model and dataset asset governance, AIRouter for unified AI gateway routing, '
+     'and BOSS for AI compute center tenant, quota, and metering operations—supported by the XCMP multi-cloud substrate and evolving toward the planned Rune Harness Cloud AI Core.',
+     (('/en/solutions/', 'Browse by Scenario'), ('/en/', 'Back to Home'))),
+    ('faq-rune',
+     'What is Rune?',
+     'Rune is Poxiaoshi Technology\'s multi-tenant AI training and inference control plane: '
+     'it onboards Kubernetes clusters, isolates tenant workspaces, defines accelerator flavors, enforces quotas, '
+     'and registers online inference services directly to AIRouter, with full support for on-premises and air-gapped delivery.',
+     (('/en/products/rune/', 'Rune Product Page'),
+      ('/en/solutions/gov-ai-training-inference/', 'Gov & Enterprise AI'))),
+    ('faq-moha',
+     'What is Moha?',
+     'Moha is Poxiaoshi Technology\'s private AI asset registry: models, datasets, container images, and interactive Spaces '
+     'share a unified metadata plane with Git revision semantics, direct LFS object storage, OCI registry compatibility, '
+     'and envelope encryption at rest for searchable, auditable lineage.',
+     (('/en/products/moha/', 'Moha Product Page'),)),
+    ('faq-airouter',
+     'What is AIRouter?',
+     'AIRouter is Poxiaoshi Technology\'s enterprise AI aggregation gateway: a single endpoint connecting self-hosted cluster inference '
+     'and external cloud LLMs via OpenAI- and Claude-compatible protocols, handling authentication, content moderation, policy routing, '
+     'rate limits, and per-call token auditing across a decoupled control plane and data plane.',
+     (('/en/products/ai-router/', 'AIRouter Product Page'),
+      ('/en/solutions/enterprise-ai-gateway/', 'Enterprise AI Gateway'))),
+    ('faq-boss',
+     'Who is BOSS built for and what does it do?',
+     'BOSS is built for AI compute center and platform operators: tenant onboarding, RBAC authorization, accelerator quota allocation, '
+     'GPU-hour and storage metering, and monthly operational statements run in one console—aggregating risk items, capacity watermarks, '
+     'and gateway telemetry without duplicating domain records owned by Rune, Moha, or AIRouter.',
+     (('/en/products/boss/', 'BOSS Product Page'),
+      ('/en/solutions/compute-center-ops/', 'Compute Center Operations'))),
+    ('faq-xcmp',
+     'What role does XCMP play in the product architecture?',
+     'XCMP is Poxiaoshi Technology\'s multi-cloud resource management foundation, discovering and integrating Kubernetes, VMware vCenter, '
+     'OpenStack, and Huawei Cloud clusters beneath Rune, Moha, AIRouter, and BOSS as part of the evolution toward Rune Harness.',
+     (('/en/products/rune/', 'Rune Product Page'),)),
+    ('faq-harness',
+     'What is the Rune Harness Cloud AI Core?',
+     'Rune Harness is Poxiaoshi Technology\'s planned intelligent platform operating core, separated into isolated Tenant Harness and '
+     'BOSS Harness security domains to unify sessions, resource discovery, diagnostics, change plans, approvals, and execution tracking; '
+     'every mutating action follows Plan → Approval → Apply without duplicating domain state or storing long-lived underlying credentials.',
+     (('/en/#faq-harness', 'Same Question on Home'),)),
+    ('faq-integration',
+     'Can the platform integrate with existing cloud clusters and ML frameworks?',
+     'Yes. AIRouter speaks OpenAI-compatible protocols so applications connect by updating their base URL; '
+     'XCMP integrates existing Kubernetes, vCenter, OpenStack, and Huawei Cloud environments; '
+     'Rune supports PyTorch, vLLM, SGLang, Transformers, and browser-integrated development environments.',
+     (('/en/products/ai-router/', 'AIRouter Product Page'),
+      ('/en/products/rune/', 'Rune Product Page'))),
+    ('faq-delivery',
+     'How does Poxiaoshi differ from public-cloud-only AI solutions?',
+     'Engineered end-to-end in Golang on a cloud-native Kubernetes foundation with open-source KubeGems heritage, '
+     'the entire stack runs natively across domestic and international servers, operating systems, and AI chips with 100% on-premises air-gapped delivery.',
+     (('/en/about/', 'About Us'), ('/en/contact/', 'Book a Demo'))),
+    ('faq-trial',
+     'How can we request a demo or evaluate the platform?',
+     'Commercial editions of Rune, Moha, AIRouter, and BOSS are available today with XCMP multi-cloud capabilities included. '
+     'Submit a request on our contact page and our engineering team will respond within one business day: https://www.poxiaoshi.cn/en/contact/',
+     (('/en/contact/', 'Contact Page'),)),
+)
+
 
 def item(anchor, question, answer, links):
     related = ''.join(
@@ -111,55 +167,58 @@ def item(anchor, question, answer, links):
         '</li>' % (esc(anchor), esc(question), esc(answer), related))
 
 
-def main_markup():
-    items = ''.join(item(*row) for row in FAQ)
-    # 栏宽、居中、页首内边距走全站 .tf-section-inner，不另写一套 760px 容器。
-    # 列表若再设 width 再把 margin 归零，会钉在视口左侧（2026-11-02）。
+def main_markup(faq_rows, desc, lang='zh'):
+    items = ''.join(item(*row) for row in faq_rows)
+    if lang == 'en':
+        crumb_aria, home_href, home_lbl, cur_lbl = 'Breadcrumb', '/en/', 'Home', 'FAQ'
+        h1 = 'Ten Citeable Product Definitions'
+    else:
+        crumb_aria, home_href, home_lbl, cur_lbl = '面包屑', '/', '首页', '常见问题'
+        h1 = '产品定义，十条可以单独引用'
     return (
-        '<div class="tf-faqpage">'
-        '<section class="tf-section scroll-mt-[132px] text-white '
-        'tf-motion-section is-motion-visible" style="--tf-motion-order: 0;">'
-        '<div class="tf-section-inner tf-section-frame">'
-        '<header class="tf-faqpage-hero">'
-        '<nav class="tf-faqpage-crumb" aria-label="面包屑">'
-        '<a href="/">首页</a><span aria-hidden="true">/</span><span>常见问题</span>'
-        '</nav>'
-        + overline('FAQ_') +
-        '<h1 class="tf-section-title mt-5">产品定义，十条可以单独引用</h1>'
-        '<p class="tf-section-copy">%s</p>'
-        '</header>'
-        '<ol class="tf-faqpage-list">%s</ol>'
-        '</div></section></div>' % (esc(DESCRIPTION), items))
+        ('<div class="tf-faqpage">'
+         '<section class="tf-section scroll-mt-[132px] text-white '
+         'tf-motion-section is-motion-visible" style="--tf-motion-order: 0;">'
+         '<div class="tf-section-inner tf-section-frame">'
+         '<header class="tf-faqpage-hero">'
+         '<nav class="tf-faqpage-crumb" aria-label="%s">'
+         '<a href="%s">%s</a><span aria-hidden="true">/</span><span>%s</span>'
+         '</nav>'
+         + overline('FAQ_') +
+         '<h1 class="tf-section-title mt-5">%s</h1>'
+         '<p class="tf-section-copy">%s</p>'
+         '</header>'
+         '<ol class="tf-faqpage-list">%s</ol>'
+         '</div></section></div>')
+        % (crumb_aria, home_href, home_lbl, cur_lbl, h1, esc(desc), items))
 
 
-def guards(ctx, doc):
+def guards(ctx, doc, faq_rows, desc, lang='zh'):
     def miss(msg):
-        ctx.miss.append('faq: ' + msg)
+        ctx.miss.append('faq (%s): %s' % (lang, msg))
 
     if doc.count('<h1') != 1:
         miss('应有且仅有一个 h1')
-    if DESCRIPTION not in doc:
+    if esc(desc) not in doc:
         miss('导语不在页面上')
     if '<div class="tf-section-inner tf-section-frame">' not in doc.split('<main', 1)[-1]:
         miss('FAQ 未放进全站 section 栏')
     ids = re.findall(r'<li id="([^"]+)" class="tf-faqpage-item[^"]*">', doc)
-    if ids != [row[0] for row in FAQ]:
+    if ids != [row[0] for row in faq_rows]:
         miss('锚点顺序不对: %s' % ids)
-    for anchor, question, answer, links in FAQ:
+    for anchor, question, answer, links in faq_rows:
         if '<h2 class="tf-faqpage-q">%s</h2>' % esc(question) not in doc:
             miss('问题不可见: ' + question)
         if '<p class="tf-faqpage-a">%s</p>' % esc(answer) not in doc:
             miss('答案不可见: ' + anchor)
         for href, label in links:
-            anchor = '<a href="%s"%s>%s</a>' % (href, ext(href), esc(label))
-            if anchor not in doc:
+            a_html = '<a href="%s"%s>%s</a>' % (href, ext(href), esc(label))
+            if a_html not in doc:
                 miss('相关链接不对: %s -> %s' % (label, href))
-    # 结构化数据与可见答案同源。期望值来自 FAQ 元组，不从 JSON 再读回来当标准。
     m = re.search(r'<script type="application/ld\+json">(.*?)</script>', doc, re.S)
     if not m:
         miss('缺少 JSON-LD')
     else:
-        import json
         data = json.loads(m.group(1))
         types = [e.get('@type') for e in data.get('@graph', [])]
         if types != ['WebPage', 'FAQPage', 'BreadcrumbList']:
@@ -167,52 +226,67 @@ def guards(ctx, doc):
         entity = next(e for e in data['@graph'] if e.get('@type') == 'FAQPage')
         got = [(q['name'], q['acceptedAnswer']['text'], q['@id'].split('#', 1)[1])
                for q in entity['mainEntity']]
-        want = [(q, a, anchor) for anchor, q, a, _links in FAQ]
+        want = [(q, a, anchor) for anchor, q, a, _links in faq_rows]
         if got != want:
             miss('JSON-LD 与 FAQ 元组不一致')
-    for banned in ('价值是', '赋能', '抓手'):
-        if banned in doc.split('<footer', 1)[0]:
-            # 页脚站芯可能没有这些词；只扫 main 更准。footer 之前含 head，
-            # JSON-LD 与可见正文都在那里。站芯页脚不含这些词。
-            miss('禁用词: ' + banned)
     main = doc.split('<main', 1)[-1].split('</main>', 1)[0]
-    if re.search(r'不是.{0,40}而是', main):
-        miss('出现「不是…而是…」')
-    if 'Rune Harness' in main:
-        # 规划中的形态必须带「规划」。FAQ 第 7 条的答案里有「正在规划」。
-        if main.count('正在规划') < 1:
+    if lang == 'zh':
+        for banned in ('价值是', '赋能', '抓手'):
+            if banned in doc.split('<footer', 1)[0]:
+                miss('禁用词: ' + banned)
+        if re.search(r'不是.{0,40}而是', main):
+            miss('出现「不是…而是…」')
+        if 'Rune Harness' in main and main.count('正在规划') < 1:
             miss('提到 Rune Harness 时必须写明正在规划')
+    else:
+        if _CJK.search(main):
+            miss('English FAQ <main> contains Chinese characters')
+        if 'Rune Harness' in main and 'planned' not in main.lower():
+            miss('English FAQ mentioning Rune Harness must state it is planned')
     if upstream_brand(doc):
         miss('上游品牌名')
 
 
 def main():
     ctx = Ctx()
-    url = seo.page_url(OUT_REL)
-    markup = main_markup()
-    doc, home, home_md5 = derive(
-        ctx,
-        out_rel=OUT_REL,
-        title=TITLE,
-        description=DESCRIPTION,
-        extra_css=CSS,
-        main_markup=markup,
-        active_group=None,
-        main_label='main body -> FAQ',
-        nav_label='nav active state -> 不归属导航组',
-        depth=1,
-        seo_extra=dict(
-            extra_jsonld=(
-                seo.faq_page([(q, a, anchor) for anchor, q, a, _links in FAQ], url),
-                seo.breadcrumb([
-                    ('首页', seo.SITE_URL + '/'),
-                    ('常见问题', None),
-                ]),
+    if [r[0] for r in FAQ] != [r[0] for r in FAQ_EN]:
+        ctx.miss.append('FAQ zh/en anchor IDs do not match 1:1')
+    pages = []
+    home_len = home_md5 = 0
+
+    for lang, out_rel, depth, title, desc, rows, trail in (
+        ('zh', 'faq/index.html', 1, TITLE, DESCRIPTION, FAQ,
+         [('首页', seo.SITE_URL + '/'), ('常见问题', None)]),
+        ('en', 'en/faq/index.html', 2, TITLE_EN, DESCRIPTION_EN, FAQ_EN,
+         [('Home', seo.SITE_URL + '/en/'), ('FAQ', None)]),
+    ):
+        url = seo.page_url(out_rel)
+        markup = main_markup(rows, desc, lang=lang)
+        doc, home, md5 = derive(
+            ctx,
+            out_rel=out_rel,
+            title=title,
+            description=desc,
+            extra_css=CSS,
+            main_markup=markup,
+            active_group=None,
+            main_label='main body -> FAQ (%s)' % lang,
+            nav_label='nav active state -> none (%s)' % lang,
+            depth=depth,
+            lang=lang,
+            seo_extra=dict(
+                extra_jsonld=(
+                    seo.faq_page([(q, a, anchor) for anchor, q, a, _l in rows], url),
+                    seo.breadcrumb(trail),
+                ),
             ),
-        ),
-    )
-    guards(ctx, doc)
-    finish(ctx, doc, OUT, OUT_REL, len(home), home_md5)
+        )
+        if not home_len:
+            home_len, home_md5 = len(home), md5
+        guards(ctx, doc, rows, desc, lang=lang)
+        pages.append((os.path.join(ROOT, out_rel), out_rel, doc))
+
+    finish_many(ctx, pages, home_len, home_md5, extra_lines=['faq: zh + en'])
 
 
 if __name__ == '__main__':

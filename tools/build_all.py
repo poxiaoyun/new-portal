@@ -43,10 +43,10 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 
-# 顺序即依赖：第一个产站芯，中间几个消费它，最后一个清点全部页面。
-PIPELINE = ['reshape_home.py', 'build_about.py', 'build_blog.py', 'build_contact.py',
-            'build_products.py', 'build_faq.py', 'build_solutions.py', 'build_404.py',
-            'build_seo.py']
+# 顺序即依赖：前两个产中英文站芯，中间几个消费它们，最后一个清点全部页面与 GEO 语料。
+PIPELINE = ['reshape_home.py', 'build_home_en.py', 'build_about.py', 'build_blog.py',
+            'build_contact.py', 'build_products.py', 'build_faq.py',
+            'build_solutions.py', 'build_404.py', 'build_seo.py']
 
 # 静态体检：不用浏览器、不用起服务，直接在产物上跑。都必须在生成之后执行。
 CHECKS = [

@@ -189,7 +189,7 @@ def esc(text):
 
 # ------------------------------------------------------------------ 卡片
 def card_html(*, title, kicker='', sub='', meta='', accent='#9fe9ff', cover=None,
-              dots=(), mode='card'):
+              dots=(), mode='card', brand='破晓石科技'):
     """一张 1200x630 的卡片。
 
     dots 是 [(标签, 颜色), …]：首页卡片底部那排「四大板块」，每个前面一个色点 ——
@@ -228,8 +228,6 @@ def card_html(*, title, kicker='', sub='', meta='', accent='#9fe9ff', cover=None
 
     return ('''<!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8"><title>%s</title>
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 %s
 .wrap{position:absolute;top:0;left:0;right:0;bottom:0;z-index:2;display:flex;
@@ -267,7 +265,7 @@ footer{display:flex;flex-direction:column;gap:20px}
 <body>
 %s
 <div class="wrap%s">
-  <header><div class="brand">%s<span>破晓石科技</span></div>
+  <header><div class="brand">%s<span>%s</span></div>
     <div class="kicker">%s</div></header>
   <div class="body">%s</div>
   <footer><div class="rule"></div>
@@ -282,7 +280,7 @@ footer{display:flex;flex-direction:column;gap:20px}
         MONO_STACK, cover_clamp(cover),
         LINE, MONO_STACK, LABEL,
         ''.join(layers), ' wrap--cover' if cover else '',
-        mark, esc(kicker), ''.join(body),
+        mark, esc(brand), esc(kicker), ''.join(body),
         foot_left, foot_right))
 
 
@@ -372,16 +370,16 @@ def build_cards():
             dots=dots,
         ), size=(OG_W, OG_H)))
 
-    # 2) 每篇公司动态一张，带它自己的封面
-    for post in build_blog.load_posts():
+    # 2) 每篇公司动态一张（海报型封面文章直接复用原封面，不在此重画）
+    for post in build_blog.load_posts('zh'):
+        if post['slug'] in build_blog.POSTER_SLUGS:
+            continue
         cards.append(dict(
             name='blog ' + post['slug'], kind='blog',
-            out=seo.og_image('blog', post['slug']),
+            out='assets/img/og/blog-%s.png' % post['slug'],
             html=card_html(
                 kicker=post['tag'],
                 title=post['title'],
-                # 摘要开头的电头（`成都，2026 年 3 月 27 日 —— `）在卡片上没有
-                # 信息量，去掉它版面才够说一句完整的话（日期在右下角已经有了）。
                 sub=strip_dateline(post['summary']),
                 meta=post['date'],
                 accent=BLOG_ACCENT,
@@ -392,7 +390,7 @@ def build_cards():
     for p in build_products.PRODUCTS:
         cards.append(dict(
             name='product ' + p['slug'], kind='product',
-            out=seo.og_image('product', p['slug']),
+            out='assets/img/og/product-%s.png' % p['slug'],
             html=card_html(
                 kicker='%s · %s' % (p['name'], p['sub']),
                 title=p['title'],
@@ -400,7 +398,47 @@ def build_cards():
                 accent=resolve_color(p['accent']),
             ), size=(OG_W, OG_H)))
 
-    # 4) 图标。三个尺寸三种用途，都是透明底。
+    # 4) 英文版分享卡（默认 + 4 个产品 + 非海报型英文博客）
+    dots_en = [(('%s %s' % (p['name'], p['sub'])).strip(), resolve_color(p['accent']))
+               for p in build_products.PRODUCTS_EN]
+    cards.append(dict(
+        name='og-default-en', out=seo.DEFAULT_OG_IMAGE_EN, kind='en',
+        html=card_html(
+            brand=seo.SITE_NAME_EN,
+            kicker='Private AI Platform · On-Premises',
+            title='Rune Harness Cloud AI Core',
+            sub='Four cloud-native modules unified on one private AI compute foundation.',
+            accent=BLOG_ACCENT,
+            dots=dots_en,
+        ), size=(OG_W, OG_H)))
+    for p in build_products.PRODUCTS_EN:
+        cards.append(dict(
+            name='product-en ' + p['slug'], kind='en',
+            out='assets/img/og/product-en-%s.png' % p['slug'],
+            html=card_html(
+                brand=seo.SITE_NAME_EN,
+                kicker='%s · %s' % (p['name'], p['sub']),
+                title=p['title'],
+                sub=p['card'],
+                accent=resolve_color(p['accent']),
+            ), size=(OG_W, OG_H)))
+    for post in build_blog.load_posts('en'):
+        if post['slug'] in build_blog.POSTER_SLUGS:
+            continue
+        cards.append(dict(
+            name='blog-en ' + post['slug'], kind='en',
+            out='assets/img/og/blog-en-%s.png' % post['slug'],
+            html=card_html(
+                brand=seo.SITE_NAME_EN,
+                kicker=post['tag'],
+                title=post['title'],
+                sub=post['summary'],
+                meta=post['date'],
+                accent=BLOG_ACCENT,
+                cover=post['cover'],
+            ), size=(OG_W, OG_H)))
+
+    # 5) 图标。三个尺寸三种用途，都是透明底。
     cards.append(dict(name='favicon', kind='icon', out='assets/img/favicon-96.png',
                       html=icon_html(96, 0.06), size=(96, 96), transparent=True))
     cards.append(dict(name='apple-touch', kind='icon', out='assets/img/apple-touch-icon.png',
@@ -423,8 +461,8 @@ def render(card, quiet=False):
     cmd = [CHROME, '--headless=new', '--no-sandbox', '--disable-gpu',
            '--hide-scrollbars', '--force-device-scale-factor=1',
            '--window-size=%d,%d' % (w, h),
-           # 字体是网络请求：不等它就截，拍到的是 fallback 字形
-           '--virtual-time-budget=8000',
+           # 本地字体直出，1 秒预算即可稳定完成光栅化
+           '--virtual-time-budget=1000',
            '--screenshot=' + out]
     if card.get('transparent'):
         cmd.append('--default-background-color=00000000')

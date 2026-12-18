@@ -21,9 +21,12 @@
   /* 成都高新区银泰悦坊（益州大道中段 1999 号），GCJ-02 火星坐标 —— 与旧站
      <meta name="ICBM" content="30.540905, 104.05972"> 里的那一对一致。
      腾讯地图用 GCJ-02，直接填，不要做 WGS-84 转换。 */
+  var IS_EN = /^en\b/i.test(document.documentElement.lang || '');
   var OFFICE = { lat: 30.540905, lng: 104.05972 };
-  var OFFICE_NAME = '成都破晓石科技有限公司';
-  var OFFICE_ADDR = '四川省成都市高新区银泰悦坊 17 号楼 9 层';
+  var OFFICE_NAME = IS_EN ? 'Chengdu Poxiaoshi Technology Co., Ltd.' : '成都破晓石科技有限公司';
+  var OFFICE_ADDR = IS_EN
+    ? '9F, Building 17, Yintaicheng Yuefang, Chengdu High-tech Zone, Sichuan, China'
+    : '四川省成都市高新区银泰悦坊 17 号楼 9 层';
 
   /* 地图标注。用内联 SVG 的 data URI：腾讯的 demo 图片只授权给官方示例用，
      不能引用 mapapi.qq.com 下的路径。 */
@@ -53,7 +56,7 @@
     form.addEventListener('submit', function (event) {
       event.preventDefault();
       if (!form.reportValidity()) return;
-      if (button) { button.disabled = true; button.textContent = '提交中…'; }
+      if (button) { button.disabled = true; button.textContent = IS_EN ? 'Submitting…' : '提交中…'; }
       say(null, '');
 
       fetch(form.action, {
@@ -65,13 +68,18 @@
       }).then(function (data) {
         if (data && data.success) {
           form.reset();
-          say(ok, '已收到，我们会在 1 个工作日内回复。需要加急请在邮件里注明。');
+          say(ok, IS_EN
+            ? 'Received. Our team will reply within 1 business day. For urgent requests, please email support@xiaoshiai.cn.'
+            : '已收到，我们会在 1 个工作日内回复。需要加急请在邮件里注明。');
         } else {
-          say(err, (data && data.message) ||
-            '提交失败，请稍后重试，或直接发邮件到 support@xiaoshiai.cn。');
+          say(err, (data && data.message) || (IS_EN
+            ? 'Submission failed. Please try again later or email support@xiaoshiai.cn directly.'
+            : '提交失败，请稍后重试，或直接发邮件到 support@xiaoshiai.cn。'));
         }
       }).catch(function () {
-        say(err, '网络异常，提交未送达。请直接发邮件到 support@xiaoshiai.cn。');
+        say(err, IS_EN
+          ? 'Network error. Please email support@xiaoshiai.cn directly.'
+          : '网络异常，提交未送达。请直接发邮件到 support@xiaoshiai.cn。');
       }).then(function () {
         if (button) { button.disabled = false; button.innerHTML = idleLabel; }
       });

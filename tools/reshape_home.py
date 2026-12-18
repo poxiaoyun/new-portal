@@ -310,8 +310,12 @@ def seo_guard():
     block = blocks[0]
 
     home_url = seo.page_url('index.html')
+    en_home_url = seo.page_url('en/index.html')
     expected = [
         ('canonical', '<link rel="canonical" href="%s">' % home_url),
+        ('hreflang zh-CN', '<link rel="alternate" hreflang="zh-CN" href="%s">' % home_url),
+        ('hreflang en', '<link rel="alternate" hreflang="en" href="%s">' % en_home_url),
+        ('hreflang x-default', '<link rel="alternate" hreflang="x-default" href="%s">' % en_home_url),
         ('og:url', '<meta property="og:url" content="%s">' % home_url),
         # 首页必须可收录：noindex 只该出现在 404 页
         ('robots indexable', 'content="%s"' % seo.ROBOTS_INDEX),
@@ -696,6 +700,8 @@ def stage_seo():
         kind='website',
         og_title=HOME_TITLE_OG,
         image_alt='破晓石科技品牌卡片，晓石云 Rune Harness 云智算内核',
+        out_rel='index.html',
+        lang='zh',
     )
     need1('</head>', block + '\n</head>', 'seo block')
 
@@ -1868,6 +1874,28 @@ def stage_contact_retarget():
             applied['%s -> %s' % (label, new_href)] = 1
 
 
+def stage_lang_switch():
+    """在站芯三处（桌面顶栏 / 移动抽屉 / 页脚社交栏）挂上纯静态英文切换入口。
+
+    内容页由 portal_page.derive() 按各自的 out_rel 把 href="/en/" 改写成对应英文子页。
+    """
+    need1('data-page-node-id="sWuMHWhKlKhf34RvSjKc7G">',
+          'data-page-node-id="sWuMHWhKlKhf34RvSjKc7G">'
+          '<a href="/en/" class="tf-lang-switch" lang="en" hreflang="en" '
+          'aria-label="Switch to English" data-lang-switch="en">EN</a>',
+          'lang switch desktop')
+    need1('data-page-node-id="X5AXBEM0AQXuZQXG9NzUoS">',
+          'data-page-node-id="X5AXBEM0AQXuZQXG9NzUoS">'
+          '<a href="/en/" class="tf-lang-switch-mobile" lang="en" hreflang="en" '
+          'data-lang-switch="en">English / EN</a>',
+          'lang switch mobile')
+    need1('<a href="/contact" aria-label="联系我们" data-page-node-id="Sh4XaPA5s3t2UYzD5mfs9P">',
+          '<a href="/en/" class="tf-lang-switch" lang="en" hreflang="en" '
+          'aria-label="English" data-lang-switch="en">EN</a>'
+          '<a href="/contact" aria-label="联系我们" data-page-node-id="Sh4XaPA5s3t2UYzD5mfs9P">',
+          'lang switch footer')
+
+
 def stage_blog_cards():
     """首页博客预览区三张卡：把指向线上的链接收回站内。
 
@@ -2512,6 +2540,7 @@ for fn in (stage_head, stage_icons, stage_seo,
            stage_pricing, stage_faq, stage_faq_schema, stage_blog_cards, stage_announcement,
            stage_footer_cta,
            stage_contact_retarget,
+           stage_lang_switch,
            # 必须排在 stage_footer_cta 与 stage_contact_retarget 之后：前者把
            # 「产品」列整段换掉、后者会改写页脚链接的开标签，这一遍要在两者都
            # 定稿之后才数得准，也才包得全。

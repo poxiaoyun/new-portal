@@ -58,6 +58,7 @@ CONTACT_PAGE = '/contact'
 # 下面的守卫会用 len() 咬住条数，漏加会报错而不是静默少一格。
 SUGGEST = [
     ('/', '首页', 'Home'),
+    ('/en/', 'English Home', 'EN'),
     ('/products/rune/', 'Rune 智算', 'Product'),
     ('/products/moha/', 'Moha 资产', 'Product'),
     ('/products/ai-router/', 'AIRouter AI 聚合网关', 'Product'),
@@ -179,8 +180,8 @@ def main():
 
     # ------------------------------------------------------- 本页专属守卫
     # 入口清单条数：漏加一格是「页面上少一个入口」，不会报错，所以按绝对数咬。
-    if len(SUGGEST) != 13:
-        ctx.miss.append('SUGGEST: %d entries, expected 13' % len(SUGGEST))
+    if len(SUGGEST) != 14:
+        ctx.miss.append('SUGGEST: %d entries, expected 14' % len(SUGGEST))
     got = doc.count('class="tf-404-link"')
     if got != len(SUGGEST):
         ctx.miss.append('tf-404-link: got %d, want %d' % (got, len(SUGGEST)))

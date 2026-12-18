@@ -99,11 +99,22 @@
     else if (active > 0 && render) render(active);
   }
 
+  var IS_EN = /^en\b/i.test(document.documentElement.lang || '');
+
   /* -------- 1. control plane: Rune / Moha / AIRouter / BOSS ------------- */
   /* The four boards share the plane; selecting a tab highlights its lane and
      refreshes the outcome row. There is no centre stage panel any more — the
      Rune Harness core band below the lanes plays that role. */
-  var CONTROL = [
+  var CONTROL = IS_EN ? [
+    { lane: 'tf-control-runtime', title: 'Training job scheduled',
+      desc: 'Rune orchestrates training, fine-tuning, inference, and deployment with full quota and lineage visibility.' },
+    { lane: 'tf-control-audit', title: 'Assets encrypted in vault',
+      desc: 'Moha consolidates models, datasets, and container images into searchable, auditable encrypted assets.' },
+    { lane: 'tf-control-airouter', title: 'Model request authorized',
+      desc: 'AIRouter · AI Aggregation Gateway unifies protocol translation, policy routing, and usage auditing.' },
+    { lane: 'tf-control-boss', title: 'Metering & statement ready',
+      desc: 'BOSS closes the loop across tenants, compute quotas, usage metering, and operations reporting.' }
+  ] : [
     { lane: 'tf-control-runtime', title: '训练任务已调度',
       desc: 'Rune 承载训练、调优、推理与部署全流程，算力配额与数据来源全程可见。' },
     { lane: 'tf-control-audit', title: '资产已加密入库',
@@ -257,7 +268,48 @@
       GLYPH[key] + '</svg>';
   }
 
-  var AUDIT = [
+  var AUDIT = IS_EN ? [
+    { color: 'is-cyan', title: 'Ingested on upload, revision frozen automatically.',
+      icon: glyph('upload', 'upload'),
+      desc: 'Models, datasets, images, Spaces, and skill bundles share one metadata plane with immutable SHA-256 revision tags.',
+      details: [['Committer', 'user: ma.qing', false],
+                ['Repository', 'moha://models/llama-3.1-8b', false],
+                ['Outcome', 'Revision v1.0.0 created', true]],
+      note: 'Raw files, commit metadata, and checksum digests are permanently bound to this record.',
+      items: ['repo: moha://models/llama-3.1-8b',
+              'revision: v1.0.0 · sha256:3f9a…',
+              'content: 15.2 GB · 4 shards'] },
+    { color: 'is-green', title: 'Encrypted at rest with tenant-held keys.',
+      icon: glyph('shield', 'shield-check'),
+      desc: 'Chunks are encrypted with AES-256 before writing to object storage; keys remain in the tenant KMS with zero plaintext retained.',
+      details: [['Cipher', 'AES-256-GCM · chunked encryption', false],
+                ['Key Owner', 'tenant: edu-university-a · self-managed KMS', false],
+                ['Outcome', 'Ciphertext stored, plaintext wiped', true]],
+      note: 'Cipher parameters, key identifier, and ciphertext digest remain auditable alongside the record.',
+      items: ['cipher: AES-256-GCM',
+              'key-id: kms://tenant-edu/key-07',
+              'digest: sha256:9c41…'] },
+    { color: 'is-amber', title: 'Cross-tenant asset read intercepted for approval.',
+      icon: glyph('shield', 'shield-check'),
+      desc: 'The request crossed the caller tenant boundary and was paused for administrator authorization.',
+      details: [['Trigger', 'tenant: edu-university-a', false],
+                ['Policy', 'Cross-tenant read requires admin approval', false],
+                ['Outcome', 'Approved by administrator', true]],
+      note: 'Every policy input and approval signature explaining this decision is attached to the record.',
+      items: ['approver: ma.qing',
+              'policy: tenant.access.scope',
+              'decision: approved'] },
+    { color: 'is-violet', title: 'Every dataset pull during training leaves a lineage trail.',
+      icon: glyph('file', 'file-check-corner'),
+      desc: 'Rune training jobs pull models and datasets by versioned URI, recording source, revision, and consumer lineage automatically.',
+      details: [['Consumer', 'rune://jobs/llm-finetune-7b', false],
+                ['Asset', 'moha://datasets/corpus-v3@v3', false],
+                ['Outcome', 'Pull succeeded, lineage recorded', true]],
+      note: 'Lineage pointers and scoped pull credentials are archived so trained checkpoints trace back to exact corpus revisions.',
+      items: ['grant: token/9f2c… · TTL 30m',
+              'asset: moha://datasets/corpus-v3@v3',
+              'consumer: rune://jobs/llm-finetune-7b'] }
+  ] : [
     { color: 'is-cyan', title: '上传即入库，版本自动冻结。',
       icon: glyph('upload', 'upload'),
       desc: '模型、数据集、镜像、空间与技能包统一收纳，自动计算校验摘要并生成不可变版本标签。',

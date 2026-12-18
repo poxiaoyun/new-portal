@@ -377,10 +377,8 @@ const results = [
     ['tf-chat-turn-user/9.6s', 'tf-chat-turn-ai/9.6s', 'tf-chat-turn-done/9.6s']),
   eq('centre terminal is titled Rune Harness', v.terminalTitles, ['~/moha', 'Rune Harness', '~/airouter']),
   has('document title sells Rune Harness', v.title, 'Rune Harness 云智算内核'),
-  // 2026-09-11 品牌写法统一：四板块并列串用 `/` 分层（`·` 让给「主名 · 定位词」），
-  // 标题里 AIRouter 段必须带全称 —— 这是 `AIRouter 网关` 旧写法最外面的那一处
-  eq('document title carries the unified AIRouter lockup', v.title,
-    '晓石云 | Rune Harness 云智算内核 — Rune 智算 / Moha 资产 / AIRouter · AI聚合网关 / BOSS 运营'),
+  eq('document title matches HOME_TITLE', v.title,
+    '晓石云 Rune Harness 云智算内核 | 破晓石科技'),
   eq('control plane exposes four tabs', v.tabs, ['01Rune', '02Moha', '03AIRouter', '04BOSS']),
   eq('control plane exposes four lanes', v.lanes, ['runtime', 'audit', 'airouter', 'boss']),
   eq('harness band lists its four chips', v.harnessChips,

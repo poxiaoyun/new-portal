@@ -45,8 +45,10 @@ LABEL = 'New:'
 # SECTION 是文件里承放条目的那一节的标题 —— 它以上的部分是自由文档，以下的
 # 「非空非注释非条目」行会报错。见 load_extras()。
 SOURCE = 'content/announcements.md'
+SOURCE_EN = 'content/announcements.en.md'
 SECTION = '条目'
 DEFAULT_HREF = '/blog'
+DEFAULT_HREF_EN = '/en/blog/'
 
 # 自动条目取最新的多少条。公告条不是内容仓库：动态攒到几十篇之后不该整列铺上去。
 # 截断是**有意的**，所以它只取一个前缀，守卫会核对第一条就是最新那篇。
@@ -110,28 +112,16 @@ def anchor(text, href):
 
 
 # ============================================================ 内容源
-def blog_items():
-    """公司动态的标题，按日期倒序取最新 MAX_BLOG 条。
-
-    走 build_blog.load_posts() 而不是自己读 frontmatter：那一边已经管着
-    「文件名 == slug」「date 是 YYYY-MM-DD」「封面存在」这些校验，也已经在按
-    (date, slug) 倒序排。重写一遍排序就是给「顺序对不上」留了一扇门。
-    """
-    return [(p['title'], p['href']) for p in build_blog.load_posts()[:MAX_BLOG]]
+def blog_items(lang='zh'):
+    """公司动态的标题，按日期倒序取最新 MAX_BLOG 条。"""
+    return [(p['title'], p['href']) for p in build_blog.load_posts(lang=lang)[:MAX_BLOG]]
 
 
-def load_extras():
-    """`content/announcements.md` 里的手写条目。
-
-    分隔方式刻意选「**`## 条目` 这一节**」：它上面的说明区是自由 markdown（想写多长
-    写多长），只有这一节里按条目格式解析。这样既能给这个文件写文档，又不至于让
-    「写错一行」变成静默的 —— 条目区里除空行、`#` 注释、`- ` 条目外的任何一行都
-    直接报错。跳过等于「写错了但什么都没发生」，而这里写错的表现是「公告条上少
-    一条」，不看页面根本发现不了。
-
-    条目格式：`- 正文 | 链接`，竖线后面的链接可省（省了指向 DEFAULT_HREF）。
-    """
-    path = os.path.join(ROOT, SOURCE)
+def load_extras(lang='zh'):
+    """`content/announcements.md`（英文为 `content/announcements.en.md`）里的手写条目。"""
+    src = SOURCE_EN if lang == 'en' else SOURCE
+    default_href = DEFAULT_HREF_EN if lang == 'en' else DEFAULT_HREF
+    path = os.path.join(ROOT, src)
     if not os.path.exists(path):
         return []
     items, in_items, seen = [], False, False
@@ -151,33 +141,33 @@ def load_extras():
             if not line.startswith('- '):
                 raise SystemExit(
                     '%s:%d: 「%s」一节里只认 "- " 开头的条目（说明请写到这一节上面，'
-                    '或给它加 # 注释）: %r' % (SOURCE, lineno, SECTION, line))
+                    '或给它加 # 注释）: %r' % (src, lineno, SECTION, line))
             text, _, href = line[2:].partition('|')
-            text, href = text.strip(), href.strip() or DEFAULT_HREF
+            text, href = text.strip(), href.strip() or default_href
             if not text:
-                raise SystemExit('%s:%d: 条目正文是空的' % (SOURCE, lineno))
+                raise SystemExit('%s:%d: 条目正文是空的' % (src, lineno))
             if '|' in href:
                 raise SystemExit('%s:%d: 链接里不该再有 "|"（正文本身不能含竖线）: %r'
-                                 % (SOURCE, lineno, line))
+                                 % (src, lineno, line))
             if not (href.startswith('http://') or href.startswith('https://')
                     or (href.startswith('/') and not href.startswith('//'))):
                 raise SystemExit(
                     '%s:%d: 链接要写成站点根相对（如 /contact）或完整 http(s) 地址，'
                     '得到 %r —— 相对路径在站芯里是错的：同一段标记要在 depth=0/1/2 '
-                    '的页面上逐字节复用' % (SOURCE, lineno, href))
+                    '的页面上逐字节复用' % (src, lineno, href))
             items.append((text, href))
     if not seen:
         raise SystemExit('%s: 找不到 "## %s" 这一节 —— 手写条目就写在它下面'
-                         % (SOURCE, SECTION))
+                         % (src, SECTION))
     if len(items) > MAX_EXTRA:
         raise SystemExit('%s: 手写条目 %d 条，超过上限 %d —— 公告条不是内容仓库，'
-                         '请把长期内容放进 content/blog/' % (SOURCE, len(items), MAX_EXTRA))
+                         '请把长期内容放进 content/blog/' % (src, len(items), MAX_EXTRA))
     return items
 
 
-def items():
+def items(lang='zh'):
     """公告条的完整条目表：公司动态（新 -> 旧）在前，手写扩展在后。"""
-    out = blog_items() + load_extras()
+    out = blog_items(lang=lang) + load_extras(lang=lang)
     if not out:
         raise SystemExit('公告条没有任何条目：content/blog/ 空，%s 也没写' % SOURCE)
     return out
@@ -210,9 +200,9 @@ def repeats_for(entries):
         % (len(entries), per, MAX_REPEATS, need))
 
 
-def track_html():
+def track_html(lang='zh'):
     """`.tf-announcement-track` 的子节点：重复偶数个循环 + 一个零宽占位。"""
-    entries = items()
+    entries = items(lang=lang)
     cycle = ''.join(anchor(text, href) for text, href in entries)
     return cycle * repeats_for(entries) + SPACER
 

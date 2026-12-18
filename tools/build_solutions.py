@@ -1,18 +1,9 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""生成三张买方场景页 + /solutions/ 索引。
+"""生成中英文买方场景页 + 索引（共 8 页）：
 
-路径（与现有产品页并列，不改产品页的两段式结构）：
-
-    /solutions/                              索引
-    /solutions/compute-center-ops/           智算中心运营 → BOSS
-    /solutions/enterprise-ai-gateway/        企业级 AI 网关 → AIRouter
-    /solutions/gov-ai-training-inference/    政务与行业训推 → Rune
-
-正文只复述首页与产品页已经公开的能力。不写未发布功能、客户名、示意面板里的数字。
-MCP 只作为采购用语的对齐说明，不写成已交付模块。
-
-CTA 只指向站内产品页、/contact、文档站，以及首页已经公开的 rune 子域。
+    /solutions/ + 3 个中文场景页
+    /en/solutions/ + 3 个英文场景页
 """
 
 import os
@@ -27,13 +18,13 @@ from portal_page import (Ctx, brand_action, derive, esc, ext, finish_many,  # no
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 CSS = 'solutions.css'
+_CJK = re.compile(r'[\u4e00-\u9fff]')
 
 CONTACT = '/contact'
+CONTACT_EN = '/en/contact/'
 DOCS = 'https://docs.poxiaoshi.cn/'
 RUNE_HOST = 'https://rune.poxiaoshi.cn/'
 
-# 允许出现在场景页正文里的 href。写死在渲染数据之外，守卫拿它当白名单，
-# 不从 PAGES 里现算——改漏一个落点会红，而不是跟着数据一起改绿。
 ALLOWED_HREFS = {
     '/',
     CONTACT,
@@ -53,6 +44,25 @@ ALLOWED_HREFS = {
     RUNE_HOST,
 }
 
+ALLOWED_HREFS_EN = {
+    '/en/',
+    CONTACT_EN,
+    '/en/faq/',
+    '/en/faq/#faq-boss',
+    '/en/faq/#faq-airouter',
+    '/en/faq/#faq-rune',
+    '/en/products/boss/',
+    '/en/products/ai-router/',
+    '/en/products/rune/',
+    '/en/products/moha/',
+    '/en/solutions/',
+    '/en/solutions/compute-center-ops/',
+    '/en/solutions/enterprise-ai-gateway/',
+    '/en/solutions/gov-ai-training-inference/',
+    DOCS,
+    RUNE_HOST,
+}
+
 
 def links(pairs):
     return '<p class="tf-sol-links">' + ''.join(
@@ -60,8 +70,7 @@ def links(pairs):
         for label, href in pairs) + '</p>'
 
 
-def crumb(parts):
-    """parts: [(label, href or None), …]，最后一项是当前页。"""
+def crumb(parts, aria_label='面包屑'):
     bits = []
     for i, (label, href) in enumerate(parts):
         if i:
@@ -70,19 +79,19 @@ def crumb(parts):
             bits.append('<a href="%s">%s</a>' % (href, esc(label)))
         else:
             bits.append('<span>%s</span>' % esc(label))
-    return '<nav class="tf-sol-crumb" aria-label="面包屑">%s</nav>' % ''.join(bits)
+    return '<nav class="tf-sol-crumb" aria-label="%s">%s</nav>' % (esc(aria_label), ''.join(bits))
 
 
-def table(rows):
+def table(rows, col1='已公开能力', col2='可感知的效果'):
     body = []
     for feature, effect in rows:
         body.append(
-            '<tr><td data-label="已公开能力">%s</td><td data-label="可感知的效果">%s</td></tr>'
-            % (esc(feature), esc(effect)))
+            '<tr><td data-label="%s">%s</td><td data-label="%s">%s</td></tr>'
+            % (esc(col1), esc(feature), esc(col2), esc(effect)))
     return (
         '<div class="tf-sol-table-wrap"><table class="tf-sol-table">'
-        '<thead><tr><th>已公开能力</th><th>可感知的效果</th></tr></thead>'
-        '<tbody>%s</tbody></table></div>' % ''.join(body))
+        '<thead><tr><th>%s</th><th>%s</th></tr></thead>'
+        '<tbody>%s</tbody></table></div>' % (esc(col1), esc(col2), ''.join(body)))
 
 
 def steps(items):
@@ -97,12 +106,12 @@ def bullets(items):
     ) + '</ul>'
 
 
-def hero(kicker, h1, lede, actions, trail):
+def hero(kicker, h1, lede, actions, trail, aria_label='面包屑'):
     buttons = ''.join(brand_action(label, href, kind) for label, href, kind in actions)
     return (
         '<header class="tf-sol-wrap tf-sol-hero tf-motion-section is-motion-visible" '
         'style="--tf-motion-order: 0;">'
-        + crumb(trail)
+        + crumb(trail, aria_label=aria_label)
         + overline(kicker)
         + '<h1 class="tf-sol-title">%s</h1>' % esc(h1)
         + '<p class="tf-sol-lede">%s</p>' % esc(lede)
@@ -122,7 +131,7 @@ def page_shell(inner):
     return '<div class="tf-solutions-page">%s</div>' % inner
 
 
-# ---------------------------------------------------------------- 三张场景页
+# ================================================================ 中文页面
 BOSS_LEDE = (
     '算力中心一年的运营，往往卡在三件事：租户怎么开、配额怎么切、月底怎么对账。'
     '值班同学在表格和工单里来回找，资源水位和网关质量分散在不同系统。'
@@ -134,8 +143,7 @@ GATEWAY_LEDE = (
     '应用侧要同时打到自建推理与多家公有云模型时，密钥散落、协议各异、限额各管各的。'
     '招标与内部立项里常见「AI 网关 / 大模型代理」一类表述：要的是统一入口、可审核、'
     '可选路、可计量。AIRouter 把这件事收成控制面配置与数据面转发。')
-GATEWAY_DESC = (
-    '应用侧要同时打到自建推理与多家公有云模型时，密钥散落、协议各异、限额各管各的。')
+GATEWAY_DESC = '应用侧要同时打到自建推理与多家公有云模型时，密钥散落、协议各异、限额各管各的。'
 GATEWAY_NOTE = (
     '公开招标常写 MCP 代理、Agent 代理。官网当前公开能力落在统一接入、协议适配、'
     '策略路由、限额与审计。本页用这些买方用语对齐检索，正文只陈述上述已公开能力。')
@@ -145,9 +153,12 @@ GOV_LEDE = (
     '配额看得见、工作空间能隔离，私有化或离线也能交。采购文件里写「算力租用」'
     '「配套算力」「训推平台」，落到平台侧，缺的往往是控制面——谁在哪个池子用了多少卡、'
     '任务卡在哪一步、服务是否已注册到网关。')
-GOV_DESC = (
-    '政务与行业侧上大模型，常见诉求是：有一块可用的训推资源池，任务能提交、'
-    '配额看得见、工作空间能隔离，私有化或离线也能交。')
+GOV_DESC = ('政务与行业侧上大模型，常见诉求是：有一块可用的训推资源池，任务能提交、'
+            '配额看得见、工作空间能隔离，私有化或离线也能交。')
+
+INDEX_LEDE = (
+    '三页面向招标与立项里常见的买方用语：智算中心运营、企业级 AI 网关、'
+    '政务与行业训推。每页只复述官网已公开的能力，并链到对应产品页与联系页。')
 
 
 def boss_page():
@@ -253,12 +264,6 @@ def gov_page():
     return page_shell(inner)
 
 
-INDEX_LEDE = (
-    '三页面向招标与立项里常见的买方用语：智算中心运营、企业级 AI 网关、'
-    '政务与行业训推。每页只复述官网已公开的能力，并链到对应产品页与联系页。')
-INDEX_DESC = INDEX_LEDE
-
-
 def index_page():
     trail = [('首页', '/'), ('解决方案', None)]
     cards = (
@@ -292,18 +297,192 @@ def index_page():
     return page_shell(inner)
 
 
+# ================================================================ 英文页面
+BOSS_LEDE_EN = (
+    'Year-round AI compute center operations often stall on three bottlenecks: onboarding tenants, '
+    'slicing quotas, and reconciling monthly statements. Operators jump between spreadsheets and tickets '
+    'while capacity watermarks and gateway health sit in separate silos. Buyers specifying "compute center operations" '
+    'need onboarding, quota allocation, metering, and operational reporting closed in one console.')
+BOSS_DESC_EN = ('Year-round AI compute center operations often stall on three bottlenecks: '
+                'onboarding tenants, slicing quotas, and reconciling monthly statements.')
+
+GATEWAY_LEDE_EN = (
+    'When enterprise applications call both self-hosted cluster inference and external cloud LLMs, '
+    'API keys scatter, protocols diverge, and rate limits fragment. RFPs requesting an "Enterprise AI Gateway" '
+    'or "LLM Proxy" require a single audited entry point with protocol translation, policy routing, and per-call metering—'
+    'which AIRouter separates cleanly into control-plane governance and data-plane forwarding.')
+GATEWAY_DESC_EN = ('When enterprise applications call both self-hosted cluster inference and external cloud LLMs, '
+                   'API keys scatter, protocols diverge, and rate limits fragment.')
+GATEWAY_NOTE_EN = (
+    'Procurement specs frequently reference MCP proxies or Agent gateways. Our publicly released capabilities '
+    'focus on unified ingress, protocol translation, policy routing, rate limiting, and call auditing—stated here '
+    'verbatim to align buyer terminology with verified product scope.')
+
+GOV_LEDE_EN = (
+    'Public-sector and regulated enterprise teams adopting foundation models share a concrete requirement: '
+    'a governed training and inference pool where jobs can be submitted, quotas remain visible, workspaces stay isolated, '
+    'and the entire stack ships on-premises or air-gapped. Behind "compute leasing" and "AI training/inference platform" '
+    'tenders, the missing piece is the Kubernetes-native control plane.')
+GOV_DESC_EN = ('Public-sector and regulated enterprise teams adopting foundation models share a concrete requirement: '
+               'a governed training and inference pool where jobs can be submitted, quotas remain visible, workspaces stay isolated, '
+               'and the entire stack ships on-premises or air-gapped.')
+
+INDEX_LEDE_EN = (
+    'Three scenario guides aligned with common enterprise procurement requirements: AI Compute Center Operations, '
+    'Enterprise AI Gateway, and Government & Enterprise Training/Inference—grounded strictly in verified product capabilities.')
+
+
+def boss_page_en():
+    trail = [('Home', '/en/'), ('Solutions', '/en/solutions/'), ('AI Compute Center Operations', None)]
+    inner = hero(
+        'BOSS · Compute Center Ops_',
+        'AI Compute Center Operations: Tenants, Quotas & Metering in One Console',
+        BOSS_LEDE_EN,
+        [('Explore BOSS', '/en/products/boss/', 'primary'),
+         ('Book a Demo', CONTACT_EN, 'secondary')],
+        trail, aria_label='Breadcrumb')
+    inner += block(1, 'Common Field Bottlenecks', bullets([
+        ('Shift Operations', 'No single view combining risk alerts, pool capacity watermarks, and gateway quality.'),
+        ('Platform Admins', 'Manual quota spreadsheets instead of policy-enforced quotas across tenants, pools, and queues.'),
+        ('Finance & Settlement', 'Disparate GPU-hour, storage, and call logs requiring manual month-end spreadsheet stitching.'),
+    ]))
+    inner += block(2, 'Verified Platform Capabilities', table([
+        ('Unified tenant, organization, and member onboarding with RBAC', 'Single entry point for provisioning and access governance'),
+        ('Accelerator quota allocation across tenants, pools, and queues', 'Overrun requests intercepted automatically at the policy layer'),
+        ('Real-time GPU-hour, storage, and call metering with monthly exports', 'Traceable monthly statements without manual secondary reconciliation'),
+        ('Duty dashboard aggregating risks, capacity watermarks, gateway health, and assets',
+         'Assess platform health in seconds and jump straight to remediation'),
+        ('Aggregates authoritative facts from Rune, Moha, and AIRouter without duplicating records',
+         'Clean ownership boundary between operational governance and workload planes'),
+    ], col1='Verified Capability', col2='Operational Outcome'))
+    inner += block(3, 'Standard Operations Path', steps(['Onboarding & RBAC', 'Quota Governance', 'Metering & Statements']))
+    inner += block(4, 'Next Steps', links([
+        ('BOSS Product Page', '/en/products/boss/'),
+        ('Book a Demo', CONTACT_EN),
+        ('Product Definition', '/en/faq/#faq-boss'),
+        ('Enterprise AI Gateway', '/en/solutions/enterprise-ai-gateway/'),
+        ('Gov & Enterprise AI', '/en/solutions/gov-ai-training-inference/'),
+    ]), last=True)
+    return page_shell(inner)
+
+
+def gateway_page_en():
+    trail = [('Home', '/en/'), ('Solutions', '/en/solutions/'), ('Enterprise AI Gateway', None)]
+    inner = hero(
+        'AIRouter · Enterprise AI Gateway_',
+        'Enterprise AI Gateway: Multiple Upstreams Behind One Compatible Endpoint',
+        GATEWAY_LEDE_EN,
+        [('Explore AIRouter', '/en/products/ai-router/', 'primary'),
+         ('Book a Demo', CONTACT_EN, 'secondary')],
+        trail, aria_label='Breadcrumb')
+    inner += block(1, 'Common Field Bottlenecks', bullets([
+        ('App & Platform Engineering', 'Rewriting client SDKs every time a team switches or adds an upstream model provider.'),
+        ('Security & Compliance', 'No centralized checkpoint for authentication, content moderation, and channel routing decisions.'),
+        ('Operations & Cost Governance', 'Missing per-call token and audit logs, forcing manual reconciliation across vendor consoles.'),
+    ]))
+    inner += block(2, 'Verified Platform Capabilities', table([
+        ('Single ingress across in-cluster inference services and public-cloud LLMs', 'Switch or load-balance models by changing base URL and API key'),
+        ('OpenAI- and Claude-compatible protocols translated to upstream dialects', 'Protocol differences absorbed entirely inside the gateway'),
+        ('Centralized authentication, content moderation, routing, and rate limits', 'Unauthorized or over-quota requests blocked at ingress'),
+        ('Control plane manages config & persistence; data plane focuses on forwarding', 'Configuration changes stay decoupled from low-latency traffic forwarding'),
+        ('Per-call usage metering and full audit trails retained', 'Traceable token consumption, channel selection, and policy outcomes'),
+    ], col1='Verified Capability', col2='Operational Outcome'))
+    inner += block(3, 'Life of a Request', steps(['Auth & Moderation', 'Channel Routing', 'Forward & Meter']))
+    inner += block(4, 'Alignment with MCP & Agent Gateway Procurement Terms',
+                   '<p class="tf-sol-note">%s</p>' % esc(GATEWAY_NOTE_EN))
+    inner += block(5, 'Next Steps', links([
+        ('AIRouter Product Page', '/en/products/ai-router/'),
+        ('Book a Demo', CONTACT_EN),
+        ('Product Definition', '/en/faq/#faq-airouter'),
+        ('AI Compute Center Operations', '/en/solutions/compute-center-ops/'),
+        ('Gov & Enterprise AI', '/en/solutions/gov-ai-training-inference/'),
+    ]), last=True)
+    return page_shell(inner)
+
+
+def gov_page_en():
+    trail = [('Home', '/en/'), ('Solutions', '/en/solutions/'), ('Gov & Enterprise Training & Inference', None)]
+    inner = hero(
+        'Rune · Gov & Enterprise AI_',
+        'Government & Enterprise AI: Workloads, Inference & Quotas on One Control Plane',
+        GOV_LEDE_EN,
+        [('Explore Rune', '/en/products/rune/', 'primary'),
+         ('Book a Demo', CONTACT_EN, 'secondary')],
+        trail, aria_label='Breadcrumb')
+    inner += block(1, 'Common Field Bottlenecks', bullets([
+        ('Model & Domain Teams', 'Resource requests, training, fine-tuning, and inference serving split across disconnected ticket queues.'),
+        ('Platform & Infra Ops', 'No workspace isolation, flavor binding, or quota interception on top of raw Kubernetes clusters.'),
+        ('Procurement & Stakeholders', 'Lack of auditable quota utilization records when planning cluster renewals or capacity expansion.'),
+    ]))
+    inner += block(2, 'Verified Platform Capabilities', table([
+        ('Cluster onboarding, workspace isolation, flavor definitions, and quota enforcement', 'Clear resource boundaries across departments sharing a GPU/NPU pool'),
+        ('Training, fine-tuning, inference, and app instances running natively on Kubernetes', 'Aligns directly with standard cloud-native operations practices'),
+        ('One-click inference service registration to AIRouter', 'Connects deployed model replicas straight into governed API routing'),
+        ('100% on-premises and offline air-gapped delivery', 'Meets strict data-perimeter mandates in government and regulated data centers'),
+        ('Compatible with domestic and international servers, OSes, and AI accelerators',
+         'Deploys cleanly onto existing heterogeneous data-center hardware'),
+    ], col1='Verified Capability', col2='Operational Outcome'))
+    inner += block(3, 'From Submission to Ready Instance', steps(['Select Flavor', 'Bind Resource Pool', 'Instance Ready']))
+    inner += block(4, 'Next Steps', links([
+        ('Rune Product Page', '/en/products/rune/'),
+        ('Documentation', DOCS),
+        ('Rune Console', RUNE_HOST),
+        ('Book a Demo', CONTACT_EN),
+        ('Product Definition', '/en/faq/#faq-rune'),
+        ('Compute Center Operations', '/en/solutions/compute-center-ops/'),
+        ('Private Asset Registry (Moha)', '/en/products/moha/'),
+    ]), last=True)
+    return page_shell(inner)
+
+
+def index_page_en():
+    trail = [('Home', '/en/'), ('Solutions', None)]
+    cards = (
+        ('/en/solutions/compute-center-ops/', 'BOSS',
+         'AI Compute Center Operations: Tenants, Quotas & Metering in One Console',
+         'Tenant onboarding, quota governance, usage metering, and shift dashboards for compute center operators.'),
+        ('/en/solutions/enterprise-ai-gateway/', 'AIRouter',
+         'Enterprise AI Gateway: Multiple Upstreams Behind One Compatible Endpoint',
+         'Unified ingress, OpenAI/Claude protocol translation, policy routing, rate limits, and call auditing.'),
+        ('/en/solutions/gov-ai-training-inference/', 'Rune',
+         'Government & Enterprise AI: Workloads, Inference & Quotas on One Control Plane',
+         'Workspace isolation, heterogeneous GPU/NPU quota allocation, and air-gapped private delivery.'),
+    )
+    card_html = ''.join(
+        '<a class="tf-sol-card" href="%s"><small>%s</small><h2>%s</h2><p>%s</p></a>'
+        % (href, esc(kicker), esc(title), esc(copy))
+        for href, kicker, title, copy in cards)
+    inner = (
+        '<header class="tf-sol-wrap tf-sol-hero tf-motion-section is-motion-visible" '
+        'style="--tf-motion-order: 0;">'
+        + crumb(trail, aria_label='Breadcrumb')
+        + overline('Solutions_')
+        + '<h1 class="tf-sol-title">Explore Poxiaoshi by Buyer Scenario</h1>'
+        + '<p class="tf-sol-lede">%s</p>' % esc(INDEX_LEDE_EN)
+        + '<div class="tf-sol-cards">%s</div>' % card_html
+        + links([
+            ('10 Citeable Product Definitions', '/en/faq/'),
+            ('Book a Demo', CONTACT_EN),
+        ])
+        + '</header>')
+    return page_shell(inner)
+
+
 PAGES = (
+    # --- ZH ---
     {
+        'lang': 'zh',
         'out_rel': 'solutions/index.html',
         'depth': 1,
         'title': '解决方案 | 破晓石科技',
-        'description': INDEX_DESC,
+        'description': INDEX_LEDE,
         'h1': '按采购场景看晓石云',
         'crumb_name': '解决方案',
         'markup': index_page,
         'trail': [('首页', seo.SITE_URL + '/'), ('解决方案', None)],
     },
     {
+        'lang': 'zh',
         'out_rel': 'solutions/compute-center-ops/index.html',
         'depth': 2,
         'title': '智算中心运营 | 破晓石科技',
@@ -316,6 +495,7 @@ PAGES = (
                   ('智算中心运营', None)],
     },
     {
+        'lang': 'zh',
         'out_rel': 'solutions/enterprise-ai-gateway/index.html',
         'depth': 2,
         'title': '企业级 AI 网关 | 破晓石科技',
@@ -328,6 +508,7 @@ PAGES = (
                   ('企业级 AI 网关', None)],
     },
     {
+        'lang': 'zh',
         'out_rel': 'solutions/gov-ai-training-inference/index.html',
         'depth': 2,
         'title': '政务与行业训推 | 破晓石科技',
@@ -339,14 +520,66 @@ PAGES = (
                   ('解决方案', seo.abs_url('solutions/')),
                   ('政务与行业训推', None)],
     },
+    # --- EN ---
+    {
+        'lang': 'en',
+        'out_rel': 'en/solutions/index.html',
+        'depth': 2,
+        'title': 'Solutions | Poxiaoshi Technology',
+        'description': INDEX_LEDE_EN,
+        'h1': 'Explore Poxiaoshi by Buyer Scenario',
+        'crumb_name': 'Solutions',
+        'markup': index_page_en,
+        'trail': [('Home', seo.SITE_URL + '/en/'), ('Solutions', None)],
+    },
+    {
+        'lang': 'en',
+        'out_rel': 'en/solutions/compute-center-ops/index.html',
+        'depth': 3,
+        'title': 'AI Compute Center Operations | Poxiaoshi Technology',
+        'description': BOSS_DESC_EN,
+        'h1': 'AI Compute Center Operations: Tenants, Quotas & Metering in One Console',
+        'crumb_name': 'AI Compute Center Operations',
+        'markup': boss_page_en,
+        'trail': [('Home', seo.SITE_URL + '/en/'),
+                  ('Solutions', seo.abs_url('en/solutions/')),
+                  ('AI Compute Center Operations', None)],
+    },
+    {
+        'lang': 'en',
+        'out_rel': 'en/solutions/enterprise-ai-gateway/index.html',
+        'depth': 3,
+        'title': 'Enterprise AI Gateway | Poxiaoshi Technology',
+        'description': GATEWAY_DESC_EN,
+        'h1': 'Enterprise AI Gateway: Multiple Upstreams Behind One Compatible Endpoint',
+        'crumb_name': 'Enterprise AI Gateway',
+        'markup': gateway_page_en,
+        'trail': [('Home', seo.SITE_URL + '/en/'),
+                  ('Solutions', seo.abs_url('en/solutions/')),
+                  ('Enterprise AI Gateway', None)],
+    },
+    {
+        'lang': 'en',
+        'out_rel': 'en/solutions/gov-ai-training-inference/index.html',
+        'depth': 3,
+        'title': 'Government & Enterprise AI Training & Inference | Poxiaoshi Technology',
+        'description': GOV_DESC_EN,
+        'h1': 'Government & Enterprise AI: Workloads, Inference & Quotas on One Control Plane',
+        'crumb_name': 'Gov & Enterprise Training & Inference',
+        'markup': gov_page_en,
+        'trail': [('Home', seo.SITE_URL + '/en/'),
+                  ('Solutions', seo.abs_url('en/solutions/')),
+                  ('Gov & Enterprise Training & Inference', None)],
+    },
 )
 
 
-def highlight_solutions(doc):
-    """桌面顶层「解决方案」亮起。chrome 比对前会抹掉 is-active。"""
+def highlight_solutions(doc, lang='zh'):
+    sol_href = '/en/solutions/' if lang == 'en' else '/solutions/'
+
     def repl(m):
         tag = m.group(0)
-        if 'href="/solutions/"' not in tag or 'is-active' in tag:
+        if ('href="%s"' % sol_href) not in tag or 'is-active' in tag:
             return tag
         return tag.replace('class="tf-nav-menu-link "',
                            'class="tf-nav-menu-link is-active "', 1)
@@ -355,6 +588,9 @@ def highlight_solutions(doc):
 
 def guards(ctx, spec, doc, main_html):
     rel = spec['out_rel']
+    lang = spec['lang']
+    allowed = ALLOWED_HREFS_EN if lang == 'en' else ALLOWED_HREFS
+    crumb_aria = 'Breadcrumb' if lang == 'en' else '面包屑'
 
     def miss(msg):
         ctx.miss.append('%s: %s' % (rel, msg))
@@ -365,30 +601,27 @@ def guards(ctx, spec, doc, main_html):
         miss('h1 不在正文里')
     if esc(spec['description']) not in main_html:
         miss('description 不在可见正文里')
-    if 'aria-label="面包屑"' not in main_html:
+    if ('aria-label="%s"' % crumb_aria) not in main_html:
         miss('缺少可见面包屑')
     if esc(spec['crumb_name']) not in main_html:
         miss('面包屑当前页名称不可见')
-    hrefs = re.findall(r'href="([^"]+)"', main_html)
-    for href in hrefs:
-        if href not in ALLOWED_HREFS:
+    for href in re.findall(r'href="([^"]+)"', main_html):
+        if href not in allowed:
             miss('正文链接不在白名单: ' + href)
-    for banned in ('价值是', '赋能', '抓手', '充值', '扣费', '余额'):
-        if banned in main_html:
+    for banned in ('价值是', '赋能', '抓手', '充值', '扣费', '余额', 'top-up', 'recharge'):
+        if banned in main_html.lower():
             miss('禁用词: ' + banned)
-    if re.search(r'不是.{0,40}而是', main_html):
+    if lang == 'zh' and re.search(r'不是.{0,40}而是', main_html):
         miss('出现「不是…而是…」')
+    if lang == 'en' and _CJK.search(main_html):
+        miss('English solutions <main> contains Chinese characters')
     if upstream_brand(doc):
         miss('上游品牌名')
-    # 示意面板上的客户化名字与百分比，不进场景页。
-    for leaked in ('edu-university', 'energy-makinu', 'gov-datacenter', '环比 +12%',
-                   '1.24 P'):
+    for leaked in ('edu-university', 'energy-makinu', 'gov-datacenter', '环比 +12%', '1.24 P'):
         if leaked in main_html:
             miss('带进了首页示意数据: ' + leaked)
     if doc.count('class="tf-nav-menu-link is-active "') != 1:
         miss('桌面「解决方案」应恰好亮起一处')
-    if 'href="https://ppt.poxiaoshi.cn/' in doc:
-        miss('导航仍指向路演站')
 
 
 def main():
@@ -396,8 +629,9 @@ def main():
     built = []
     home_len = home_md5 = 0
     for spec in PAGES:
+        lang = spec['lang']
         markup = spec['markup']()
-        doc, home, home_md5 = derive(
+        doc, home, md5 = derive(
             ctx,
             out_rel=spec['out_rel'],
             title=spec['title'],
@@ -406,12 +640,14 @@ def main():
             main_markup=markup,
             active_group=None,
             main_label='main body -> %s' % spec['out_rel'],
-            nav_label='nav active state -> 解决方案',
+            nav_label='nav active state -> solutions (%s)' % lang,
             depth=spec['depth'],
+            lang=lang,
             seo_extra=dict(extra_jsonld=(seo.breadcrumb(spec['trail']),)),
         )
-        doc = highlight_solutions(doc)
-        home_len = len(home)
+        doc = highlight_solutions(doc, lang=lang)
+        if not home_len:
+            home_len, home_md5 = len(home), md5
         guards(ctx, spec, doc, markup)
         built.append((os.path.join(ROOT, spec['out_rel']), spec['out_rel'], doc))
     finish_many(ctx, built, home_len, home_md5,

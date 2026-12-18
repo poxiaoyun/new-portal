@@ -1,75 +1,274 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://www.poxiaoshi.cn/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.poxiaoshi.cn/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.poxiaoshi.cn/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.poxiaoshi.cn/en/"/>
+  </url>
+  <url>
+    <loc>https://www.poxiaoshi.cn/en/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.poxiaoshi.cn/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.poxiaoshi.cn/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.poxiaoshi.cn/en/"/>
   </url>
   <url>
     <loc>https://www.poxiaoshi.cn/about/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.poxiaoshi.cn/about/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.poxiaoshi.cn/en/about/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.poxiaoshi.cn/en/about/"/>
   </url>
   <url>
     <loc>https://www.poxiaoshi.cn/blog/</loc>
     <lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.poxiaoshi.cn/blog/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.poxiaoshi.cn/en/blog/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.poxiaoshi.cn/en/blog/"/>
   </url>
   <url>
     <loc>https://www.poxiaoshi.cn/blog/2024-11-01-nvidia/</loc>
     <lastmod>2024-11-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.poxiaoshi.cn/blog/2024-11-01-nvidia/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.poxiaoshi.cn/en/blog/2024-11-01-nvidia/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.poxiaoshi.cn/en/blog/2024-11-01-nvidia/"/>
   </url>
   <url>
     <loc>https://www.poxiaoshi.cn/blog/2024-12-15-hygon/</loc>
     <lastmod>2025-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.poxiaoshi.cn/blog/2024-12-15-hygon/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.poxiaoshi.cn/en/blog/2024-12-15-hygon/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.poxiaoshi.cn/en/blog/2024-12-15-hygon/"/>
   </url>
   <url>
     <loc>https://www.poxiaoshi.cn/blog/2025-07-24-majnoon/</loc>
     <lastmod>2025-07-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.poxiaoshi.cn/blog/2025-07-24-majnoon/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.poxiaoshi.cn/en/blog/2025-07-24-majnoon/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.poxiaoshi.cn/en/blog/2025-07-24-majnoon/"/>
   </url>
   <url>
     <loc>https://www.poxiaoshi.cn/blog/2025-10-12-paizi/</loc>
     <lastmod>2025-09-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.poxiaoshi.cn/blog/2025-10-12-paizi/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.poxiaoshi.cn/en/blog/2025-10-12-paizi/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.poxiaoshi.cn/en/blog/2025-10-12-paizi/"/>
   </url>
   <url>
     <loc>https://www.poxiaoshi.cn/blog/2026-03-27-aliyun-ppu/</loc>
     <lastmod>2026-03-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.poxiaoshi.cn/blog/2026-03-27-aliyun-ppu/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.poxiaoshi.cn/en/blog/2026-03-27-aliyun-ppu/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.poxiaoshi.cn/en/blog/2026-03-27-aliyun-ppu/"/>
   </url>
   <url>
     <loc>https://www.poxiaoshi.cn/blog/2026-11-02-runai-open-source-rune/</loc>
     <lastmod>2026-11-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.poxiaoshi.cn/blog/2026-11-02-runai-open-source-rune/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.poxiaoshi.cn/en/blog/2026-11-02-runai-open-source-rune/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.poxiaoshi.cn/en/blog/2026-11-02-runai-open-source-rune/"/>
   </url>
   <url>
     <loc>https://www.poxiaoshi.cn/blog/2026-11-20-iluvatar-mrc-v100/</loc>
     <lastmod>2026-11-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.poxiaoshi.cn/blog/2026-11-20-iluvatar-mrc-v100/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.poxiaoshi.cn/en/blog/2026-11-20-iluvatar-mrc-v100/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.poxiaoshi.cn/en/blog/2026-11-20-iluvatar-mrc-v100/"/>
   </url>
   <url>
     <loc>https://www.poxiaoshi.cn/blog/2026-12-18-ascend-400-cards/</loc>
     <lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.poxiaoshi.cn/blog/2026-12-18-ascend-400-cards/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.poxiaoshi.cn/en/blog/2026-12-18-ascend-400-cards/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.poxiaoshi.cn/en/blog/2026-12-18-ascend-400-cards/"/>
   </url>
   <url>
     <loc>https://www.poxiaoshi.cn/contact/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.poxiaoshi.cn/contact/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.poxiaoshi.cn/en/contact/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.poxiaoshi.cn/en/contact/"/>
+  </url>
+  <url>
+    <loc>https://www.poxiaoshi.cn/en/about/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.poxiaoshi.cn/about/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.poxiaoshi.cn/en/about/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.poxiaoshi.cn/en/about/"/>
+  </url>
+  <url>
+    <loc>https://www.poxiaoshi.cn/en/blog/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.poxiaoshi.cn/blog/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.poxiaoshi.cn/en/blog/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.poxiaoshi.cn/en/blog/"/>
+  </url>
+  <url>
+    <loc>https://www.poxiaoshi.cn/en/blog/2024-11-01-nvidia/</loc>
+    <lastmod>2024-11-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.poxiaoshi.cn/blog/2024-11-01-nvidia/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.poxiaoshi.cn/en/blog/2024-11-01-nvidia/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.poxiaoshi.cn/en/blog/2024-11-01-nvidia/"/>
+  </url>
+  <url>
+    <loc>https://www.poxiaoshi.cn/en/blog/2024-12-15-hygon/</loc>
+    <lastmod>2025-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.poxiaoshi.cn/blog/2024-12-15-hygon/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.poxiaoshi.cn/en/blog/2024-12-15-hygon/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.poxiaoshi.cn/en/blog/2024-12-15-hygon/"/>
+  </url>
+  <url>
+    <loc>https://www.poxiaoshi.cn/en/blog/2025-07-24-majnoon/</loc>
+    <lastmod>2025-07-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.poxiaoshi.cn/blog/2025-07-24-majnoon/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.poxiaoshi.cn/en/blog/2025-07-24-majnoon/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.poxiaoshi.cn/en/blog/2025-07-24-majnoon/"/>
+  </url>
+  <url>
+    <loc>https://www.poxiaoshi.cn/en/blog/2025-10-12-paizi/</loc>
+    <lastmod>2025-09-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.poxiaoshi.cn/blog/2025-10-12-paizi/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.poxiaoshi.cn/en/blog/2025-10-12-paizi/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.poxiaoshi.cn/en/blog/2025-10-12-paizi/"/>
+  </url>
+  <url>
+    <loc>https://www.poxiaoshi.cn/en/blog/2026-03-27-aliyun-ppu/</loc>
+    <lastmod>2026-03-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.poxiaoshi.cn/blog/2026-03-27-aliyun-ppu/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.poxiaoshi.cn/en/blog/2026-03-27-aliyun-ppu/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.poxiaoshi.cn/en/blog/2026-03-27-aliyun-ppu/"/>
+  </url>
+  <url>
+    <loc>https://www.poxiaoshi.cn/en/blog/2026-11-02-runai-open-source-rune/</loc>
+    <lastmod>2026-11-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.poxiaoshi.cn/blog/2026-11-02-runai-open-source-rune/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.poxiaoshi.cn/en/blog/2026-11-02-runai-open-source-rune/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.poxiaoshi.cn/en/blog/2026-11-02-runai-open-source-rune/"/>
+  </url>
+  <url>
+    <loc>https://www.poxiaoshi.cn/en/blog/2026-11-20-iluvatar-mrc-v100/</loc>
+    <lastmod>2026-11-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.poxiaoshi.cn/blog/2026-11-20-iluvatar-mrc-v100/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.poxiaoshi.cn/en/blog/2026-11-20-iluvatar-mrc-v100/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.poxiaoshi.cn/en/blog/2026-11-20-iluvatar-mrc-v100/"/>
+  </url>
+  <url>
+    <loc>https://www.poxiaoshi.cn/en/blog/2026-12-18-ascend-400-cards/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.poxiaoshi.cn/blog/2026-12-18-ascend-400-cards/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.poxiaoshi.cn/en/blog/2026-12-18-ascend-400-cards/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.poxiaoshi.cn/en/blog/2026-12-18-ascend-400-cards/"/>
+  </url>
+  <url>
+    <loc>https://www.poxiaoshi.cn/en/contact/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.poxiaoshi.cn/contact/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.poxiaoshi.cn/en/contact/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.poxiaoshi.cn/en/contact/"/>
+  </url>
+  <url>
+    <loc>https://www.poxiaoshi.cn/en/faq/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.poxiaoshi.cn/faq/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.poxiaoshi.cn/en/faq/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.poxiaoshi.cn/en/faq/"/>
+  </url>
+  <url>
+    <loc>https://www.poxiaoshi.cn/en/products/ai-router/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.poxiaoshi.cn/products/ai-router/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.poxiaoshi.cn/en/products/ai-router/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.poxiaoshi.cn/en/products/ai-router/"/>
+  </url>
+  <url>
+    <loc>https://www.poxiaoshi.cn/en/products/boss/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.poxiaoshi.cn/products/boss/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.poxiaoshi.cn/en/products/boss/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.poxiaoshi.cn/en/products/boss/"/>
+  </url>
+  <url>
+    <loc>https://www.poxiaoshi.cn/en/products/moha/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.poxiaoshi.cn/products/moha/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.poxiaoshi.cn/en/products/moha/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.poxiaoshi.cn/en/products/moha/"/>
+  </url>
+  <url>
+    <loc>https://www.poxiaoshi.cn/en/products/rune/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.poxiaoshi.cn/products/rune/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.poxiaoshi.cn/en/products/rune/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.poxiaoshi.cn/en/products/rune/"/>
+  </url>
+  <url>
+    <loc>https://www.poxiaoshi.cn/en/solutions/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.poxiaoshi.cn/solutions/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.poxiaoshi.cn/en/solutions/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.poxiaoshi.cn/en/solutions/"/>
+  </url>
+  <url>
+    <loc>https://www.poxiaoshi.cn/en/solutions/compute-center-ops/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.poxiaoshi.cn/solutions/compute-center-ops/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.poxiaoshi.cn/en/solutions/compute-center-ops/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.poxiaoshi.cn/en/solutions/compute-center-ops/"/>
+  </url>
+  <url>
+    <loc>https://www.poxiaoshi.cn/en/solutions/enterprise-ai-gateway/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.poxiaoshi.cn/solutions/enterprise-ai-gateway/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.poxiaoshi.cn/en/solutions/enterprise-ai-gateway/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.poxiaoshi.cn/en/solutions/enterprise-ai-gateway/"/>
+  </url>
+  <url>
+    <loc>https://www.poxiaoshi.cn/en/solutions/gov-ai-training-inference/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.poxiaoshi.cn/solutions/gov-ai-training-inference/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.poxiaoshi.cn/en/solutions/gov-ai-training-inference/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.poxiaoshi.cn/en/solutions/gov-ai-training-inference/"/>
   </url>
   <url>
     <loc>https://www.poxiaoshi.cn/faq/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.poxiaoshi.cn/faq/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.poxiaoshi.cn/en/faq/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.poxiaoshi.cn/en/faq/"/>
   </url>
   <url>
     <loc>https://www.poxiaoshi.cn/products/ai-router/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.poxiaoshi.cn/products/ai-router/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.poxiaoshi.cn/en/products/ai-router/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.poxiaoshi.cn/en/products/ai-router/"/>
   </url>
   <url>
     <loc>https://www.poxiaoshi.cn/products/boss/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.poxiaoshi.cn/products/boss/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.poxiaoshi.cn/en/products/boss/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.poxiaoshi.cn/en/products/boss/"/>
   </url>
   <url>
     <loc>https://www.poxiaoshi.cn/products/moha/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.poxiaoshi.cn/products/moha/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.poxiaoshi.cn/en/products/moha/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.poxiaoshi.cn/en/products/moha/"/>
   </url>
   <url>
     <loc>https://www.poxiaoshi.cn/products/rune/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.poxiaoshi.cn/products/rune/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.poxiaoshi.cn/en/products/rune/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.poxiaoshi.cn/en/products/rune/"/>
   </url>
   <url>
     <loc>https://www.poxiaoshi.cn/solutions/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.poxiaoshi.cn/solutions/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.poxiaoshi.cn/en/solutions/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.poxiaoshi.cn/en/solutions/"/>
   </url>
   <url>
     <loc>https://www.poxiaoshi.cn/solutions/compute-center-ops/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.poxiaoshi.cn/solutions/compute-center-ops/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.poxiaoshi.cn/en/solutions/compute-center-ops/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.poxiaoshi.cn/en/solutions/compute-center-ops/"/>
   </url>
   <url>
     <loc>https://www.poxiaoshi.cn/solutions/enterprise-ai-gateway/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.poxiaoshi.cn/solutions/enterprise-ai-gateway/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.poxiaoshi.cn/en/solutions/enterprise-ai-gateway/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.poxiaoshi.cn/en/solutions/enterprise-ai-gateway/"/>
   </url>
   <url>
     <loc>https://www.poxiaoshi.cn/solutions/gov-ai-training-inference/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.poxiaoshi.cn/solutions/gov-ai-training-inference/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.poxiaoshi.cn/en/solutions/gov-ai-training-inference/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.poxiaoshi.cn/en/solutions/gov-ai-training-inference/"/>
   </url>
 </urlset>

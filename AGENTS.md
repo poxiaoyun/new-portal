@@ -4,8 +4,7 @@
 
 ## 0. 一句话
 
-静态站，22 个产物（19 页 + `404.html` + `robots.txt` + `sitemap.xml`）由 `tools/` 的
-Python 生成器派生后入库；改站点 = 改生成器 + 重跑，CI 重跑生成器后发布到 GitHub Pages。
+中英文双语静态站，47 个产物（42 页中英 `index.html` + `404.html` + `robots.txt` + `sitemap.xml` + `llms.txt` + `llms-full.txt`）由 `tools/` 的 Python 生成器同源派生后入库；改站点 = 改生成器 + 重跑，CI 重跑生成器后发布到 GitHub Pages。
 
 ## 1. 红线
 
@@ -40,12 +39,12 @@ node tools/qa/page.mjs    http://127.0.0.1:8899/index.html
 
 | 改什么 | 改哪里 |
 | --- | --- |
-| 首页结构 / 文案 | `tools/reshape_home.py` 的 stage 函数与常量（锚定替换，幂等可重跑） |
-| 内容页（about / blog / contact / products / 404） | 对应的 `tools/build_*.py`；公共派生逻辑进 `portal_page.py` |
+| 首页结构 / 文案 | `tools/reshape_home.py`（中文母版）与 `tools/build_home_en.py`（英文母版 `en/index.html`） |
+| 内容页（about / blog / contact / products / faq / solutions / 404） | 对应的 `tools/build_*.py`（同源产出 `/` 与 `/en/`）；公共派生逻辑进 `portal_page.py` |
 | 样式 | `assets/css/custom.css` 或各页样式表；`pxs-*` 类与 `--pxs-*` 令牌在 `vendor.css` |
-| 博客正文 | `content/blog/<slug>.md`，然后 `python3 tools/build_blog.py` |
-| 顶部跑马灯（标签 / 条目 / 手写公告） | `tools/announce.py` 是唯一真源（`LABEL` + 条目拼装），手写条目在 `content/announcements.md`；由首页的 `stage_announcement()` 整条重建，见 README「顶部公告条」 |
-| SEO（canonical / og / JSON-LD / robots / sitemap / 分享图） | `tools/seo.py` 是唯一真源，见 README「SEO 与搜索引擎」；分享图另跑 `tools/gen_og.py` 并把产物一起提交 |
+| 博客正文 | 中文 `content/blog/<slug>.md` 与英文 `content/blog/en/<slug>.md`（1:1 对齐 slug/date/cover），然后 `python3 tools/build_all.py` |
+| 顶部跑马灯（标签 / 条目 / 手写公告） | `tools/announce.py` 是唯一真源（支持 `lang='zh'|'en'`），手写条目在 `content/announcements.md`（英文可选 `content/announcements.en.md`） |
+| SEO & GEO（canonical / hreflang / og / JSON-LD / robots / sitemap / llms.txt / 分享图） | `tools/seo.py` 与 `tools/build_seo.py` 是唯一真源；分享图另跑 `tools/gen_og.py` 并把产物一起提交 |
 
 ## 4. 自证：改完怎么证明没改坏
 

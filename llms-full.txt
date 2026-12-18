@@ -1,0 +1,185 @@
+# Poxiaoshi Technology (成都破晓石科技有限公司) — Full Bilingual Reference Corpus
+
+> Official domain: https://www.poxiaoshi.cn | English root: https://www.poxiaoshi.cn/en/
+
+## 1. Organization Identity
+
+- Legal Name (ZH): 成都破晓石科技有限公司
+- Legal Name (EN): Chengdu Poxiaoshi Technology Co., Ltd.
+- Brand Names: 破晓石科技 / Poxiaoshi Technology / Xiaoshi Cloud (晓石云)
+- Founded: 2023 (open-source KubeGems cloud-native container foundation initiated in 2021)
+- Headquarters (EN): 9F, Building 17, Yintaicheng Yuefang, Chengdu High-tech Zone, Chengdu, Sichuan, China
+- Headquarters (ZH): 中国四川省成都市高新区银泰悦坊17号楼9层
+- Contact Email: support@xiaoshiai.cn
+- Contact Pages: https://www.poxiaoshi.cn/en/contact/ | https://www.poxiaoshi.cn/contact/
+- Documentation: https://docs.poxiaoshi.cn
+- Open Source: https://www.kubegems.io/ | https://github.com/kubegems | https://github.com/poxiaoyun
+- Engineering Summary (EN): Chengdu Poxiaoshi Technology Co., Ltd. specializes in self-developed cloud-native software, open-source infrastructure, and private AI compute platforms—delivering full-stack solutions across container cloud, hybrid multi-cloud, AI compute clusters, and enterprise AI gateways.
+- Engineering Summary (ZH): 成都破晓石科技有限公司致力于云原生、开源产品与 AI 智算平台的自主研发。我们为企业提供覆盖容器云、混合云、AI 智算云及 AI 能力应用的全栈解决方案。
+
+## 2. Core Product Suite & Architectural Boundaries
+
+### Rune (AI Compute / 智算)
+- URL (EN): https://www.poxiaoshi.cn/en/products/rune/
+- URL (ZH): https://www.poxiaoshi.cn/products/rune/
+- Tags: Kubernetes-Native · Multi-Tenant Isolation · On-Prem & Air-Gapped / K8s 原生 · 多租户隔离 · 私有化 / 离线交付
+- Definition (EN): Rune is Poxiaoshi Technology's multi-tenant AI control plane: onboard clusters, isolate workspaces, define resource flavors, enforce accelerator quotas, and register inference services to the gateway. Workloads run at the top while Kubernetes runs underneath—no custom orchestration glue required.
+- Definition (ZH): Rune 是晓石云的多租户 AI 平台控制面：接入集群、隔离工作空间、定义资源规格、下发配额，把模型服务注册到网关。上层是训练、微调、推理与应用实例，下层是 Kubernetes —— 中间不再需要一套自研的编排胶水。
+
+### Moha (Asset Registry / 资产)
+- URL (EN): https://www.poxiaoshi.cn/en/products/moha/
+- URL (ZH): https://www.poxiaoshi.cn/products/moha/
+- Tags: Git + LFS · OCI-Compatible · Envelope Encryption / Git + LFS · OCI 兼容 · 信封加密
+- Definition (EN): Moha is an on-premises AI asset registry where four artifact types—models, datasets, container images, and Spaces—share one metadata plane, Git revision semantics, direct LFS object storage streaming, OCI registry compatibility, and automatic envelope encryption.
+- Definition (ZH): Moha 是私有化的 AI 资产仓库：四类仓库（模型 / 数据集 / 镜像 / Space）共用一个元数据面，版本用 Git 语义，大文件走 LFS 直连对象存储，镜像与 OCI 生态兼容，需要保密的上传即加密。
+
+### AIRouter (AI Gateway / AI聚合网关)
+- URL (EN): https://www.poxiaoshi.cn/en/products/ai-router/
+- URL (ZH): https://www.poxiaoshi.cn/products/ai-router/
+- Tags: OpenAI-Compatible · Claude-Compatible · Control / Data Plane Split / OpenAI 兼容 · Claude 兼容 · 控制面 / 数据面分离
+- Definition (EN): AIRouter consolidates self-hosted cluster inference services and external cloud LLMs behind a single endpoint: callers speak OpenAI or Claude protocols while the gateway enforces authentication, moderation, routing, and quotas—with control plane and data plane cleanly separated.
+- Definition (ZH): AIRouter 把集群内自建推理服务与公有云模型收成同一个入口：调用方用 OpenAI 或 Claude 风格说话，网关负责认证、审核、选路、限额，再按上游方言转发。控制面管配置与落库，数据面只管转发。
+
+### BOSS (Operations / 运营)
+- URL (EN): https://www.poxiaoshi.cn/en/products/boss/
+- URL (ZH): https://www.poxiaoshi.cn/products/boss/
+- Tags: Multi-Tenant Ops · Quotas & Metering · Duty Overview / 多租户运营 · 配额与计量 · 值班视图
+- Definition (EN): BOSS is the back-office operations and governance plane. Rather than duplicating domain records from Rune, Moha, or AIRouter, it aggregates them into one duty dashboard: risk alerts, pool capacity watermarks, gateway health, asset summaries, and direct drill-down entry points.
+- Definition (ZH): BOSS 是平台的后台运营与治理面。它不重建 Rune、Moha、AIRouter 的事实，而是把它们汇总成一张值班视图：风险待办、容量水位、网关质量、资产与账号概览，以及下一步该去哪里处置。
+
+### Verified Architectural Boundaries
+- Delivery Model: 100% private on-premises and air-gapped offline installation/upgrade on Kubernetes; full stack engineered in Golang.
+- Verified Accelerator Ecosystem: NVIDIA GPUs, Huawei Ascend 910 NPUs, Hygon CPU + DCU, Alibaba Cloud T-Head PPU, and Iluvatar CoreX MRC V100 GPUs.
+- Rune Harness Status: Rune Harness is a planned platform-level intelligent operating core (Tenant Harness + BOSS Harness security domains with Plan -> Approval -> Apply governance).
+
+## 3. Ten Citeable Product Definitions (Bilingual FAQ)
+
+### [faq-matrix] What scenarios does Poxiaoshi Technology's product suite cover? / 晓石云的产品矩阵覆盖哪些场景？
+- Cite URL (EN): https://www.poxiaoshi.cn/en/faq/#faq-matrix
+- Cite URL (ZH): https://www.poxiaoshi.cn/faq/#faq-matrix
+- EN: Poxiaoshi Technology's suite consists of four core modules: Rune for AI training and inference, Moha for private model and dataset asset governance, AIRouter for unified AI gateway routing, and BOSS for AI compute center tenant, quota, and metering operations—supported by the XCMP multi-cloud substrate and evolving toward the planned Rune Harness Cloud AI Core.
+- ZH: 晓石云的产品矩阵由四大核心板块组成：Rune 承载 AI 训推，Moha 沉淀模型与数据资产，AIRouter 做 AI 聚合网关，BOSS 面向智算中心运营方提供租户、配额与计量管理；XCMP 为四大板块提供多云资源底座，并共同向 Rune Harness 云智算内核演进。
+
+### [faq-rune] What is Rune? / Rune 是什么？
+- Cite URL (EN): https://www.poxiaoshi.cn/en/faq/#faq-rune
+- Cite URL (ZH): https://www.poxiaoshi.cn/faq/#faq-rune
+- EN: Rune is Poxiaoshi Technology's multi-tenant AI training and inference control plane: it onboards Kubernetes clusters, isolates tenant workspaces, defines accelerator flavors, enforces quotas, and registers online inference services directly to AIRouter, with full support for on-premises and air-gapped delivery.
+- ZH: Rune 是晓石云的多租户 AI 训推平台控制面：训练任务、推理服务与算力配额在同一处编排，可接入集群、隔离工作空间、定义资源规格、下发配额，并把模型服务注册到网关；下层基于 Kubernetes，支持私有化与离线交付。
+
+### [faq-moha] What is Moha? / Moha 是什么？
+- Cite URL (EN): https://www.poxiaoshi.cn/en/faq/#faq-moha
+- Cite URL (ZH): https://www.poxiaoshi.cn/faq/#faq-moha
+- EN: Moha is Poxiaoshi Technology's private AI asset registry: models, datasets, container images, and interactive Spaces share a unified metadata plane with Git revision semantics, direct LFS object storage, OCI registry compatibility, and envelope encryption at rest for searchable, auditable lineage.
+- ZH: Moha 是晓石云的私有化数字资产仓：模型、数据集、镜像与 Space 共用一个元数据面，版本采用 Git 语义，大文件走 LFS，镜像兼容 OCI，需要保密的上传可加密入库，资产可检索、可追溯。
+
+### [faq-airouter] What is AIRouter? / AIRouter 是什么？
+- Cite URL (EN): https://www.poxiaoshi.cn/en/faq/#faq-airouter
+- Cite URL (ZH): https://www.poxiaoshi.cn/faq/#faq-airouter
+- EN: AIRouter is Poxiaoshi Technology's enterprise AI aggregation gateway: a single endpoint connecting self-hosted cluster inference and external cloud LLMs via OpenAI- and Claude-compatible protocols, handling authentication, content moderation, policy routing, rate limits, and per-call token auditing across a decoupled control plane and data plane.
+- ZH: AIRouter 是晓石云的 AI 聚合网关：一个入口接入集群内自建推理服务与公有云模型，调用方可用 OpenAI 或 Claude 风格接口，网关负责认证、审核、选路与限额，并保留每一次调用的用量与审计记录；控制面管配置与落库，数据面只管转发。
+
+### [faq-boss] Who is BOSS built for and what does it do? / BOSS 面向谁？做什么？
+- Cite URL (EN): https://www.poxiaoshi.cn/en/faq/#faq-boss
+- Cite URL (ZH): https://www.poxiaoshi.cn/faq/#faq-boss
+- EN: BOSS is built for AI compute center and platform operators: tenant onboarding, RBAC authorization, accelerator quota allocation, GPU-hour and storage metering, and monthly operational statements run in one console—aggregating risk items, capacity watermarks, and gateway telemetry without duplicating domain records owned by Rune, Moha, or AIRouter.
+- ZH: BOSS 面向智算中心与平台的运营方：租户开户与授权、算力配额分配、GPU 时长与存储计量、按月出账与运营报表，在同一控制台完成；它汇总风险待办、容量水位、网关质量等值班视图，不重建 Rune、Moha、AIRouter 各自的业务事实。
+
+### [faq-xcmp] What role does XCMP play in the product architecture? / XCMP 在产品体系里起什么作用？
+- Cite URL (EN): https://www.poxiaoshi.cn/en/faq/#faq-xcmp
+- Cite URL (ZH): https://www.poxiaoshi.cn/faq/#faq-xcmp
+- EN: XCMP is Poxiaoshi Technology's multi-cloud resource management foundation, discovering and integrating Kubernetes, VMware vCenter, OpenStack, and Huawei Cloud clusters beneath Rune, Moha, AIRouter, and BOSS as part of the evolution toward Rune Harness.
+- ZH: XCMP 是晓石云的多云资源管理底座，可识别并接入 Kubernetes、vCenter、OpenStack、华为云等平台，向下承接多云资源，向上支撑 Rune、Moha、AIRouter、BOSS，并参与向 Rune Harness 云智算内核的演进。
+
+### [faq-harness] What is the Rune Harness Cloud AI Core? / Rune Harness 云智算内核是什么？
+- Cite URL (EN): https://www.poxiaoshi.cn/en/faq/#faq-harness
+- Cite URL (ZH): https://www.poxiaoshi.cn/faq/#faq-harness
+- EN: Rune Harness is Poxiaoshi Technology's planned intelligent platform operating core, separated into isolated Tenant Harness and BOSS Harness security domains to unify sessions, resource discovery, diagnostics, change plans, approvals, and execution tracking; every mutating action follows Plan → Approval → Apply without duplicating domain state or storing long-lived underlying credentials.
+- ZH: Rune Harness 是晓石云正在规划的平台级智能操作内核，由 Tenant Harness 与 BOSS Harness 两个隔离安全域组成，统一会话、资源发现、诊断、变更计划、审批与执行追踪；它不重建各领域事实，也不持有底层长期凭据，写操作一律走 Plan → Approval → Apply。
+
+### [faq-integration] Can the platform integrate with existing cloud clusters and ML frameworks? / 能否对接现有云平台与开发框架？
+- Cite URL (EN): https://www.poxiaoshi.cn/en/faq/#faq-integration
+- Cite URL (ZH): https://www.poxiaoshi.cn/faq/#faq-integration
+- EN: Yes. AIRouter speaks OpenAI-compatible protocols so applications connect by updating their base URL; XCMP integrates existing Kubernetes, vCenter, OpenStack, and Huawei Cloud environments; Rune supports PyTorch, vLLM, SGLang, Transformers, and browser-integrated development environments.
+- ZH: 可以。AIRouter 兼容 OpenAI 等主流接口协议，替换 base URL 即可接入；XCMP 可自动识别并接入 Kubernetes、vCenter、OpenStack、华为云等；Rune 兼容主流训练框架与 Transformer 生态，并提供集成 IDE 与桌面仿真环境。
+
+### [faq-delivery] How does Poxiaoshi differ from public-cloud-only AI solutions? / 晓石云与常见公有云方案有何交付差异？
+- Cite URL (EN): https://www.poxiaoshi.cn/en/faq/#faq-delivery
+- Cite URL (ZH): https://www.poxiaoshi.cn/faq/#faq-delivery
+- EN: Engineered end-to-end in Golang on a cloud-native Kubernetes foundation with open-source KubeGems heritage, the entire stack runs natively across domestic and international servers, operating systems, and AI chips with 100% on-premises air-gapped delivery.
+- ZH: 晓石云以云原生为统一基座，自研 KubeGems 等开源项目，平台全栈采用 Golang，兼容国产服务器、操作系统与算力芯片，可完全私有化交付。
+
+### [faq-trial] How can we request a demo or evaluate the platform? / 如何获取产品与试用？
+- Cite URL (EN): https://www.poxiaoshi.cn/en/faq/#faq-trial
+- Cite URL (ZH): https://www.poxiaoshi.cn/faq/#faq-trial
+- EN: Commercial editions of Rune, Moha, AIRouter, and BOSS are available today with XCMP multi-cloud capabilities included. Submit a request on our contact page and our engineering team will respond within one business day: https://www.poxiaoshi.cn/en/contact/
+- ZH: Rune、Moha、AIRouter 与 BOSS 均已提供商业版，XCMP 云管理能力随平台交付；可通过官网联系页预约演示，团队会在一个工作日内联系，并安排交流。入口：https://www.poxiaoshi.cn/contact/
+
+## 4. Buyer Scenarios & Solutions
+
+- AI Compute Center Operations (BOSS): https://www.poxiaoshi.cn/en/solutions/compute-center-ops/ | https://www.poxiaoshi.cn/solutions/compute-center-ops/
+  - EN: Year-round AI compute center operations often stall on three bottlenecks: onboarding tenants, slicing quotas, and reconciling monthly statements. Operators jump between spreadsheets and tickets while capacity watermarks and gateway health sit in separate silos. Buyers specifying "compute center operations" need onboarding, quota allocation, metering, and operational reporting closed in one console.
+  - ZH: 算力中心一年的运营，往往卡在三件事：租户怎么开、配额怎么切、月底怎么对账。值班同学在表格和工单里来回找，资源水位和网关质量分散在不同系统。招标书里写「运营服务」，买方要的是：开户、分配、计量、报表能闭环，且说得出平台当下是否健康。
+- Enterprise AI Gateway (AIRouter): https://www.poxiaoshi.cn/en/solutions/enterprise-ai-gateway/ | https://www.poxiaoshi.cn/solutions/enterprise-ai-gateway/
+  - EN: When enterprise applications call both self-hosted cluster inference and external cloud LLMs, API keys scatter, protocols diverge, and rate limits fragment. RFPs requesting an "Enterprise AI Gateway" or "LLM Proxy" require a single audited entry point with protocol translation, policy routing, and per-call metering—which AIRouter separates cleanly into control-plane governance and data-plane forwarding.
+  - ZH: 应用侧要同时打到自建推理与多家公有云模型时，密钥散落、协议各异、限额各管各的。招标与内部立项里常见「AI 网关 / 大模型代理」一类表述：要的是统一入口、可审核、可选路、可计量。AIRouter 把这件事收成控制面配置与数据面转发。
+- Government & Enterprise AI Training & Inference (Rune): https://www.poxiaoshi.cn/en/solutions/gov-ai-training-inference/ | https://www.poxiaoshi.cn/solutions/gov-ai-training-inference/
+  - EN: Public-sector and regulated enterprise teams adopting foundation models share a concrete requirement: a governed training and inference pool where jobs can be submitted, quotas remain visible, workspaces stay isolated, and the entire stack ships on-premises or air-gapped. Behind "compute leasing" and "AI training/inference platform" tenders, the missing piece is the Kubernetes-native control plane.
+  - ZH: 政务与行业侧上大模型，常见诉求是：有一块可用的训推资源池，任务能提交、配额看得见、工作空间能隔离，私有化或离线也能交。采购文件里写「算力租用」「配套算力」「训推平台」，落到平台侧，缺的往往是控制面——谁在哪个池子用了多少卡、任务卡在哪一步、服务是否已注册到网关。
+
+## 5. Delivery Milestones & Technical Releases
+
+### 2026-12-18 — Poxiaoshi Technology Delivers 400-Card Huawei Ascend AI Compute Center, Pioneering Dual Compute & Token Operations / 破晓石科技交付400卡昇腾智算中心，开启算力服务与Token运营新模式
+- URL (EN): https://www.poxiaoshi.cn/en/blog/2026-12-18-ascend-400-cards/
+- URL (ZH): https://www.poxiaoshi.cn/blog/2026-12-18-ascend-400-cards/
+- Category: Project Delivery / 项目交付
+- Summary (EN): Poxiaoshi Technology has completed the delivery and production launch of a 400-card Huawei Ascend AI compute cluster for a major AI compute center in Sichuan Province. Powered by Rune AI Platform 2.0, the project unifies cross-cluster pooling for 100+ PFLOPS of domestic compute, native Prefill/Decode disaggregated LLM inference, and commercial token routing with unified billing—advancing domestic AI centers into integrated compute and token operations.
+- Summary (ZH): 近日，破晓石科技完成四川省某大型智算中心项目 400 卡华为昇腾算力集群交付并正式投产运行。依托全新升级的晓石 Rune AI 智算平台 2.0，该项目实现了超百 P 国产算力的跨集群池化调度、百亿参数大模型昇腾原生 PD 分离推理，以及月均百亿级 Token 的商业化路由与统一计量结算，标志着国产智算中心建设从“单点硬件交付”全面迈入“算力服务 + Token 精细化运营”的建运一体新阶段。
+
+### 2026-11-20 — Poxiaoshi Completes Iluvatar CoreX GPU Adaptation / 破晓石完成天数智芯算力卡适配
+- URL (EN): https://www.poxiaoshi.cn/en/blog/2026-11-20-iluvatar-mrc-v100/
+- URL (ZH): https://www.poxiaoshi.cn/blog/2026-11-20-iluvatar-mrc-v100/
+- Category: Hardware Adaptation / 算力适配
+- Summary (EN): As domestic accelerators rapidly enter AI compute centers and enterprise AI systems, a platform's multi-chip adaptation capability determines how quickly hardware investments become production model services. Poxiaoshi Technology's Rune AI Platform has completed adaptation for the Iluvatar CoreX MRC V100 GPU, supporting resource pool onboarding, model inference, whole-card and vGPU slicing, and card-level telemetry.
+- Summary (ZH): 国产算力加快进入智算中心和企业AI系统，平台对不同芯片的适配能力，正在影响硬件投入能否转化为可用的模型服务。近日，破晓石旗下晓石云Rune AI智算平台完成天数智芯Iluvatar MRC V100算力卡适配，支持算力池接入、模型推理、整卡与vGPU切分，以及算力卡运行监控，为采用国产GPU的用户增加了可选的部署方案。
+
+### 2026-11-02 — NVIDIA Open-Sourced Run:ai, While Ops Teams Still Reconcile Portals and Billing / NVIDIA 开源了 Run:ai，机房同事还在对门户和账
+- URL (EN): https://www.poxiaoshi.cn/en/blog/2026-11-02-runai-open-source-rune/
+- URL (ZH): https://www.poxiaoshi.cn/blog/2026-11-02-runai-open-source-rune/
+- Category: Product Insight / 产品观察
+- Summary (EN): NVIDIA recently open-sourced Run:ai under Apache 2.0. While cluster scheduling is now modifiable, on-premises AI compute centers still bottleneck on developer portals, quota billing, and unified model gateways. Poxiaoshi Technology's Rune AI complements Run:ai by owning the training/inference workbench, asset registry, LLM gateway, and operator billing chain.
+- Summary (ZH): 近日 NVIDIA 将 Run:ai 以 Apache 2.0 开源。调度层能改了，智算中心现场仍常卡在门户、配额出账和模型统一入口。破晓石产品线 Rune AI 补的是训推门户、资产仓、网关与运营这条链，与 Run:ai 互补多于对标。
+
+### 2026-03-27 — Poxiaoshi Completes Alibaba Cloud T-Head PPU Adaptation / 破晓石完成阿里云PPU适配
+- URL (EN): https://www.poxiaoshi.cn/en/blog/2026-03-27-aliyun-ppu/
+- URL (ZH): https://www.poxiaoshi.cn/blog/2026-03-27-aliyun-ppu/
+- Category: Hardware Adaptation / 算力适配
+- Summary (EN): Chengdu, March 27, 2026 — Chengdu Poxiaoshi Technology Co., Ltd. announced the completion of adaptation and verification for Alibaba Cloud's T-Head PPU accelerator, covering device discovery, resource scheduling, container runtime compatibility, workload orchestration, and inference service publishing.
+- Summary (ZH): 成都，2026 年 3 月 27 日 —— 成都破晓石科技有限公司（以下简称“破晓石”）宣布，已完成对 阿里云 PPU 的适配验证。此次适配围绕设备识别、资源调度、容器运行时兼容、任务编排与服务发布等关键链路展开，验证了破晓石相关平台能力在阿里云异构算力环境中的可用性与稳定性。
+
+### 2025-12-24 — Poxiaoshi Completes Compatibility Certification with Hygon CPU & DCU / 破晓石与海光完成兼容性认证
+- URL (EN): https://www.poxiaoshi.cn/en/blog/2024-12-15-hygon/
+- URL (ZH): https://www.poxiaoshi.cn/blog/2024-12-15-hygon/
+- Category: Compatibility Certification / 兼容认证
+- Summary (EN): Chengdu, December 24, 2025 — Chengdu Poxiaoshi Technology Co., Ltd. announced joint compatibility certification with Hygon across Hygon CPUs and DCU (Data Center Unit) accelerators, validating production deployability and operational reliability across operating systems, drivers, Kubernetes containers, and AI model training and inference.
+- Summary (ZH): 成都，2025 年 12 月 24 日 —— 成都破晓石科技有限公司（以下简称“破晓石”）宣布与海光完成 CPU 与 DCU（数据中心加速单元）芯片 的兼容性认证与联合验证。双方围绕国产异构算力在生产环境的可部署性与可运维性开展测试，覆盖操作系统与驱动、容器化、AI模型训练与推理等关键环节。
+
+### 2025-09-15 — Poxiaoshi Partners with Pads Interconnect on AI-Powered EDA Infrastructure / 破晓石与派兹达成AI领域合作
+- URL (EN): https://www.poxiaoshi.cn/en/blog/2025-10-12-paizi/
+- URL (ZH): https://www.poxiaoshi.cn/blog/2025-10-12-paizi/
+- Category: Industry Partnership / 行业合作
+- Summary (EN): On September 15, Poxiaoshi Technology and Chengdu Pads Interconnect Electronic Technology Co., Ltd. entered an in-depth partnership in AI compute infrastructure. Built on Poxiaoshi's self-developed Rune AI Platform, the collaboration establishes an integrated AI training and inference foundation for intelligent EDA workflows across PCB and electronic system design.
+- Summary (ZH): 9 月 15 日，晓石云与成都派兹互连电子技术有限公司（以下简称“派兹互连”）在 AI 智算领域正式达成深度合作。基于晓石自研的 Rune 智算平台，双方将共同打造面向智能 EDA 场景的 AI 训推一体化基础设施，为国产电子设计软件提供稳定可控的算力支撑，加速 AI 在 PCB / 电子系统设计领域的规模化落地。
+
+### 2025-07-24 — Poxiaoshi Delivers Majnoon Oilfield Cloud & AI Platform Project / 破晓石交付马基努油田云项目
+- URL (EN): https://www.poxiaoshi.cn/en/blog/2025-07-24-majnoon/
+- URL (ZH): https://www.poxiaoshi.cn/blog/2025-07-24-majnoon/
+- Category: Project Delivery / 项目交付
+- Summary (EN): On July 24, Poxiaoshi Technology completed final acceptance with the operator of the Majnoon Oilfield in Basra, upgrading the facility from offline dispatch systems to a cloud-native intelligent platform within six months across hybrid cloud management, a private oilfield SaaS marketplace, and centralized AI GPU & API token governance.
+- Summary (ZH): 7月24日，晓石云在巴士拉与马基努油田运营方正式完成最终验收，标志着该油田从传统离线生产调度全面升级为云原生智能平台。项目团队在短短六个月内完成了基础设施搭建、应用迁移与业务流程再造，最终通过三轮联合演练验证，实现生产、维护、供应链和管理决策的协同闭环。
+
+### 2024-11-01 — Poxiaoshi Technology Joins NVIDIA Inception Program / 破晓石加入Nvidia初创加速计划
+- URL (EN): https://www.poxiaoshi.cn/en/blog/2024-11-01-nvidia/
+- URL (ZH): https://www.poxiaoshi.cn/blog/2024-11-01-nvidia/
+- Category: Ecosystem Program / 生态计划
+- Summary (EN): Chengdu, November 1, 2024 — Chengdu Poxiaoshi Technology Co., Ltd. announced its official admission into NVIDIA Inception, NVIDIA's global program designed to nurture startups revolutionizing industries with advancements in AI and data sciences through developer tooling, technical training, and ecosystem connections.
+- Summary (ZH): 成都，2024 年 11 月 1 日 —— 成都破晓石科技有限公司（以下简称“破晓石”）宣布正式加入 NVIDIA 初创加速计划（NVIDIA Inception）。作为 NVIDIA 面向全球创新型科技企业的免费会员制加速项目，NVIDIA Inception 旨在通过技术支持、培训资源、市场推广以及融资与生态对接等方式，帮助创业公司加速产品研发与业务增长。

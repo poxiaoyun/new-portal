@@ -750,3 +750,60 @@ html:not(.js-ready) [style*="opacity: 0"] { opacity: 1 !important; transform: no
 }
 .tf-faq-more:hover { color: #fff; }
 .tf-faq-list article[id] { scroll-margin-top: 7.5rem; }
+
+/* 中英文静态语言切换入口（桌面顶栏 / 页脚 / 移动抽屉）。
+   独立类名，不混入 .tf-nav-menu-link 或 .tf-footer-link，保持既有动效与计数不变量稳定。 */
+.tf-lang-switch {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 1.75rem;
+  padding: 0 .6rem;
+  border: 1px solid rgba(255, 255, 255, .14);
+  border-radius: var(--pxs-radius-xxs);
+  background: rgba(255, 255, 255, .04);
+  color: rgba(255, 255, 255, .74);
+  font-family: var(--font-mono);
+  font-size: .72rem;
+  font-weight: 500;
+  letter-spacing: .08em;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: border-color var(--tf-nav-hover) var(--motion-ease-out),
+              background-color var(--tf-nav-hover) var(--motion-ease-out),
+              color var(--tf-nav-hover) var(--motion-ease-out);
+}
+.tf-lang-switch:hover {
+  border-color: rgba(255, 255, 255, .36);
+  background: rgba(255, 255, 255, .09);
+  color: #fff;
+}
+.tf-lang-switch-mobile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: .9rem 1.25rem;
+  border: 1px solid rgba(255, 255, 255, .12);
+  border-radius: var(--pxs-radius-xxs);
+  background: rgba(255, 255, 255, .04);
+  color: rgba(255, 255, 255, .82);
+  font-family: var(--font-mono);
+  font-size: .875rem;
+  letter-spacing: .08em;
+  text-decoration: none;
+  transition: border-color var(--tf-nav-hover) var(--motion-ease-out),
+              background-color var(--tf-nav-hover) var(--motion-ease-out),
+              color var(--tf-nav-hover) var(--motion-ease-out);
+}
+.tf-lang-switch-mobile:hover {
+  border-color: rgba(255, 255, 255, .32);
+  background: rgba(255, 255, 255, .09);
+  color: #fff;
+}
+/* 平板档（768~1140px）：多出一枚语种切换胶囊与英文菜单词长后，收紧顶栏内间距防挤压。 */
+@media (min-width: 768px) and (max-width: 1140px) {
+  .tf-nav-frame .gap-7 { gap: .95rem; }
+  .tf-nav-frame .gap-6 { gap: .6rem; }
+  .tf-nav-frame .tf-button { padding: .52rem .85rem; }
+}
