@@ -99,12 +99,12 @@ COPY_PAIRS = [
     ('>联系销售</a>', '>Contact Sales</a>'),
     ('>预约演示</a>', '>Book a Demo</a>'),
 
-    # --- Hero 首屏（买方价值导向） ---
-    ('晓石 Rune AI 智算平台 2.0', 'Rune AI Platform 2.0 · On-Prem & Air-Gapped'),
-    ('>私有化 AI 算力与 </span>', '>Private AI Compute &amp; </span>'),
-    ('>Token 运营底座</span>', '>Token Operations Platform</span>'),
-    ('面向智算中心与政企私有机房：统一池化英伟达与国产异构算力卡，一站式交付大模型训推、私有模型资产仓、企业级 AI 网关与多租户计量结算，支持 100% 私有化与离线部署。',
-     'Built for AI compute centers and enterprise on-premises clusters: pool NVIDIA and domestic accelerators, run distributed LLM training and PD-disaggregated inference, govern encrypted models, route API tokens, and automate multi-tenant billing—100% private and air-gapped.'),
+    # --- Hero 首屏（保留原版三行 Slogan） ---
+    ('Rune Harness 即将开放', 'Rune Harness Coming Soon'),
+    ('>智算为中心的 </span>', '>Compute-Centric </span>'),
+    ('>AI 原生云内核<', '>AI-Native Cloud Core<'),
+    ('专注云原生开源、混合云与 AI 智算平台，为企业提供覆盖容器云、混合云、智算云及 AI 能力的全栈解决方案。',
+     'Focused on open-source cloud-native infrastructure, hybrid cloud, and private AI compute—delivering full-stack container, multi-cloud, and enterprise AI platforms.'),
     ('aria-label="在 Rune Harness 中用自然语言部署模型：部署 DeepSeek V4.1 Flash，harness 思考三秒后显示已处理，模型已调度部署完成"',
      'aria-label="Deploy a model in natural language inside Rune Harness: Deploy DeepSeek V4.1 Flash, harness reasons for 3 seconds, then confirms deployment scheduled"'),
     ('>部署 DeepSeek V4.1 Flash<', '>Deploy DeepSeek V4.1 Flash<'),

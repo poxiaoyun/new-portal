@@ -1108,17 +1108,11 @@ def stage_nav_company():
 
 def stage_hero():
     global body
-    # 站在买方视角定调首屏：3 秒内看清“面向智算中心与政企私有机房的 AI 算力与 Token 运营底座”
+    # 首屏三行 Slogan 保持原版定调：Rune Harness 即将开放 + 智算为中心的 AI 原生云内核 + 原版副标题
     need('<span class="tf-overline" data-page-node-id="xONwR8BFMrwJDv2uXW2pv2">云原生 · 混合云 · AI 智算</span>',
          '<span class="tf-overline tf-overline-live" data-page-node-id="xONwR8BFMrwJDv2uXW2pv2">'
-         '晓石 Rune AI 智算平台 2.0</span>',
+         'Rune Harness 即将开放</span>',
          'hero overline')
-    need1('>智算为中心的 </span>', '>私有化 AI 算力与 </span>', 'hero h1 line 1')
-    need1('>AI 原生云内核</span>', '>Token 运营底座</span>', 'hero h1 line 2')
-    need1('>专注云原生开源、混合云与 AI 智算平台，为企业提供覆盖容器云、混合云、智算云及 AI 能力的全栈解决方案。</p>',
-          '>面向智算中心与政企私有机房：统一池化英伟达与国产异构算力卡，一站式交付大模型训推、'
-          '私有模型资产仓、企业级 AI 网关与多租户计量结算，支持 100% 私有化与离线部署。</p>',
-          'hero subtitle')
     need1('aria-label="晓石云客户"', 'aria-label="破晓石科技客户"', 'customer section aria')
     need('达阀机器人', '达闼机器人', 'fix customer typo cloudminds')
 
@@ -2170,10 +2164,9 @@ def stage_guards():
             MISS.append('leftover copy: ' + leftover)
     if UPSTREAM_BRAND_RE.search(body):
         MISS.append('leftover copy: 上游品牌名（UPSTREAM_BRAND_RE 命中）')
-    for required in ('晓石 Rune AI 智算平台 2.0', 'tf-overline-live', 'tf-thinking-spin',
-                     '私有化 AI 算力与 </span>', 'Token 运营底座</span>',
-                     '面向智算中心与政企私有机房：统一池化英伟达与国产异构算力卡，一站式交付大模型训推、'
-                     '私有模型资产仓、企业级 AI 网关与多租户计量结算，支持 100% 私有化与离线部署。',
+    for required in ('Rune Harness 即将开放', 'tf-overline-live', 'tf-thinking-spin',
+                     '智算为中心的 </span>', 'AI 原生云内核</span>',
+                     '专注云原生开源、混合云与 AI 智算平台，为企业提供覆盖容器云、混合云、智算云及 AI 能力的全栈解决方案。',
                      '架构演进 · Rune Harness 智能操作内核（规划中）', 'tf-control-harness',
                      'tf-boss-metrics', 'id="boss"',
                      'tf-chat-bubble">部署 DeepSeek V4.1 Flash', 'tf-chat-dots',
