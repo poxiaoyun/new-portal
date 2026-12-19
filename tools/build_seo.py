@@ -174,7 +174,8 @@ def build_llms_full_txt():
         '',
         '- Legal Name (ZH): %s' % seo.COMPANY_LEGAL,
         '- Legal Name (EN): %s' % seo.COMPANY_LEGAL_EN,
-        '- Brand Names: %s / %s / Xiaoshi Cloud (晓石云)' % (seo.SITE_NAME, seo.SITE_NAME_EN),
+        '- Brand Names: %s / %s / 晓石 Rune AI 智算平台 (Rune AI Platform 2.0)'
+        % (seo.SITE_NAME, seo.SITE_NAME_EN),
         '- Founded: 2023 (open-source KubeGems cloud-native container foundation initiated in 2021)',
         '- Headquarters (EN): %s, %s, %s, China'
         % (seo.ADDRESS_EN['street'], seo.ADDRESS_EN['locality'], seo.ADDRESS_EN['region']),

@@ -33,13 +33,11 @@ applied = {}
 # title / description 现在各有两个消费方：stage_head() 写进 <title> 与
 # <meta description>，stage_seo() 写进 og:title / og:description / 结构化数据。
 # 所以提成常量 —— 同一句话存两份定义迟早会漂。
-HOME_TITLE = '晓石云 Rune Harness 云智算内核 | 破晓石科技'
-HOME_DESC = ('晓石云以 Rune 智算、Moha 资产、AIRouter · AI聚合网关、BOSS 运营'
-             '四大核心板块为基座，打造 Rune Harness 云智算内核，为企业提供私有化的 '
-             'AI 智算平台与云管理能力。')
-# 社交卡片另给一个短标题：上面那条 74 字符，是给搜索引擎的全文标题用的，
-# 放进卡片里会被平台截成半句。
-HOME_TITLE_OG = '破晓石科技 | Rune Harness 云智算内核'
+HOME_TITLE = '晓石 Rune AI 智算平台 — 私有化 AI 算力与 Token 运营底座 | 破晓石科技'
+HOME_DESC = ('破晓石科技打造晓石 Rune AI 智算平台，面向智算中心与政企私有机房统一纳管英伟达与国产异构算力，'
+             '涵盖 Rune AI 训推、Moha 私有资产仓、AIRouter · AI聚合网关与 BOSS 算力及 Token 计量结算，'
+             '支持 100% 私有化与离线交付。')
+HOME_TITLE_OG = '破晓石科技 | 晓石 Rune AI 智算平台'
 
 # 上游品牌名的回归哨兵 —— 与 tools/portal_page.py 里那条是同一份判据
 # （本脚本不依赖 portal_page 的派生逻辑，只 import 了纯常量的 seo，所以在这里
@@ -220,9 +218,9 @@ def scramble(text):
 #     只是断在 JS 那一侧（closest() 找不到宿主）。
 SCRAMBLE_TARGETS = [
     # (容器类, 条数, 这些是什么)
-    ('tf-nav-menu-link', 7, '首页/产品/解决方案/价格与服务/文档中心/关于我们/预约演示'),
+    ('tf-nav-menu-link', 7, '首页/产品/解决方案/价格与服务/文档中心/关于我们/联系销售'),
+    ('tf-nav-console-trigger', 1, '顶栏主按钮 预约演示'),
     ('tf-nav-dropdown-item', 8, '产品下拉 4 + 关于我们下拉 4'),
-    ('tf-nav-console-item', 4, '预约演示弹层 4'),
     ('tf-footer-link', 21, '页脚四列 21（每一页都有，因为它在站芯里）'),
 ]
 
@@ -533,13 +531,6 @@ def insert_before(anchor, markup, label=None):
 
 
 def fill_children(attr, markup, label=None, key=None, lo=0):
-    """Replace the children of the element whose start tag contains `attr`.
-
-    Four call sites (the two desktop dropdowns, the mobile drawer product group
-    and the footer product column) all rebuilt the same
-    `body[:open_tag_end(...)] + items + body[db - 6:]` slice by hand. The
-    container keeps its own attributes, so the original node ids stay put.
-    """
     global body
     a, b = find_by_attr(body, attr, lo)
     if a < 0:
@@ -547,6 +538,18 @@ def fill_children(attr, markup, label=None, key=None, lo=0):
         return False
     body = body[:open_tag_end(body, a)] + markup + body[close_tag_start(body, a, b):]
     applied[key or ('children:' + (label or attr))] = 1
+    return True
+
+
+def replace_el(attr, markup, label=None):
+    """Swap the whole element whose start tag contains `attr`."""
+    global body
+    a, b = find_by_attr(body, attr)
+    if a < 0:
+        MISS.append('element miss: ' + (label or attr))
+        return False
+    body = body[:a] + markup + body[b:]
+    applied['el:' + (label or attr)] = 1
     return True
 
 
@@ -699,7 +702,7 @@ def stage_seo():
         url=seo.page_url('index.html'),
         kind='website',
         og_title=HOME_TITLE_OG,
-        image_alt='破晓石科技品牌卡片，晓石云 Rune Harness 云智算内核',
+        image_alt='破晓石科技品牌卡片，晓石 Rune AI 智算平台',
         out_rel='index.html',
         lang='zh',
     )
@@ -739,53 +742,49 @@ ICONS = {
 PRODUCTS = [
     {
         'key': 'rune', 'name': 'Rune', 'sub': 'AI 训推平台',
-        'desc': 'AI 训推一体平台，覆盖模型开发、训练、推理与部署全流程。',
+        'desc': '异构算力池化与大模型训推控制面，支持整卡/虚拟化切分、PD 分离高并发推理与节点数据预热。',
         'page': '/products/rune/',
         'short': 'AI 训推一体平台。',
         'pill': ('Rune 智算', 'rgba(159,233,255,.85)'),
-        'lane': ('runtime', 'Rune · AI 训推平台', '跑通每一次训练。',
-                 '训练任务、推理服务与算力配额在这里统一编排。',
-                 [('任务', 'rune-job-2048'), ('GPU 配额', '8 × A800 · pool-cn-southwest'),
-                  ('状态', '运行中')],
-                 '进入 Rune'),
+        'lane': ('runtime', 'Rune · AI 训推平台', '异构算力即插即用，训推开箱上线。',
+                 '统一池化英伟达与华为昇腾、海光、天数、平头哥加速卡，支持 PD 分离推理与数据预热。',
+                 [('服务', 'deepseek-pd-serving'), ('算力池', '32 × Ascend 910 · PD 分离'),
+                  ('状态', '健康运行')],
+                 '了解 Rune'),
     },
     {
         'key': 'moha', 'name': 'Moha', 'sub': 'AI 资产仓库',
-        'desc': '私有化 AI 模型、数据集与镜像仓库，支持加密存储与版本治理。',
+        'desc': '私有化模型、数据集、镜像与魔空间仓库，支持离线开源同步与国密/KMS 模型加密运行。',
         'page': '/products/moha/',
         'short': '私有化 AI 资产仓库。',
         'pill': ('Moha 资产', 'rgba(215,197,255,.9)'),
-        'lane': ('audit', 'Moha · 数字仓库', '沉淀每一份资产。',
-                 '模型、数据集与镜像沉淀为可检索、可追溯的加密资产。',
-                 [('资产', 'moha/model-llama-3.1'), ('版本', '12 个版本'),
-                  ('加密', 'AES-256 已启用')],
-                 '进入 Moha'),
+        'lane': ('audit', 'Moha · AI 资产仓库', '内网离线同步，核心模型可用不可拷。',
+                 '模型、语料、镜像与魔空间统一版本治理，国密/KMS 加密保护专有模型知识产权。',
+                 [('资产', 'moha://models/deepseek-w4a8'), ('同步', '内网离线镜像就绪'),
+                  ('保护', '国密 / KMS 已启用')],
+                 '了解 Moha'),
     },
     {
-        # 品牌写法 2026-09-11 统一为 `AIRouter · AI聚合网关`（用户拍板）：
-        # 此前「模型网关 / 统一网关 / 统一模型网关 / 统一模型入口」四种说法并存。
-        # `pill[0]` 同时喂 hero pills（:466）与 footer 产品列（:974），改一处两处同步；
-        # nav 下拉给的是 name（AIRouter）+ desc，console 下拉给的是 short。
         'key': 'airouter', 'name': 'AIRouter', 'sub': 'AI聚合网关',
-        'desc': 'AI聚合网关，协议翻译、策略路由与配额用量治理。',
+        'desc': '企业级 AI 聚合网关，兼容 OpenAI/Claude，支持故障自动切流、套餐配额与 Tool Call 监控。',
         'page': '/products/ai-router/',
         'short': 'AI聚合网关。',
         'pill': ('AIRouter · AI聚合网关', 'rgba(138,255,193,.85)'),
-        'lane': ('airouter', 'AIRouter · AI聚合网关', '收敛每一次调用。',
-                 '一个入口接入各家大模型，协议翻译、策略路由与用量审计一次到位。',
-                 [('模型', '32 个已上架'), ('峰值 QPS', '4.2k'), ('策略', '已授权')],
-                 '进入 AIRouter'),
+        'lane': ('airouter', 'AIRouter · AI聚合网关', '零改代码接入，稳路由、控配额。',
+                 '一行地址接入内外网大模型，上游故障自动切流，按部门发配额并监控 Tool Call 与延迟。',
+                 [('容灾', '多渠道自动切流'), ('可观测', 'RPM · TPM · Tool Call'), ('护栏', '敏感词与配额生效')],
+                 '了解 AIRouter'),
     },
     {
-        'key': 'boss', 'name': 'BOSS', 'sub': '平台运营',
-        'desc': '面向智算中心运营方：租户、配额、计量与运营报表。',
+        'key': 'boss', 'name': 'BOSS', 'sub': '智算运营平台',
+        'desc': '智算中心建运一体后台：支持专属 OEM 品牌、多租户配额审批及算力与 Token 统一计量结算。',
         'page': '/products/boss/',
         'short': '智算中心运营控制台。',
         'pill': ('BOSS 运营', 'rgba(255,179,107,.9)'),
-        'lane': ('boss', 'BOSS · 平台运营', '看清每一笔消耗。',
-                 '租户、配额、计量与运营数据在同一个控制台闭环。',
-                 [('租户', '36 个在管'), ('配额', '已分配 78%'), ('计量', '实时出账')],
-                 '进入 BOSS'),
+        'lane': ('boss', 'BOSS · 智算运营平台', '算力与 Token 一套账单算清楚。',
+                 '支持机构 OEM 专属品牌交付，打通多租户配额审批、算力 SKU 与网关 Token 统一计量出账。',
+                 [('租户', '多级组织与 OEM 门户'), ('定价', '算力 SKU + Token 时间轴'), ('结算', '同源计量出账')],
+                 '了解 BOSS'),
     },
 ]
 
@@ -916,23 +915,13 @@ def stage_nav():
         fill_children('class="tf-nav-dropdown"', items, lo=ta,
                       key='nav desktop dropdown')
 
-    # --- 预约演示 console dropdown
-    #
-    # 这里的产品名同样包成乱码宿主。注意 `<strong>` 的 `display:block` 不妨碍内嵌
-    # inline-grid —— 「关于我们」下拉的 title 就是同一种组合，已经在线上跑着。
-    # `small`（一句话简介）不包：它 8~10 字，按 main.js 的节奏封顶后仍会拖到
-    # 半秒以上，而且它跟标题一起跳会让整个弹层像出了故障。
-    items = ['<p>选择产品_</p>']
-    items += [
-        f'<a href="{p["page"]}" class="tf-nav-console-item"{ext(p["page"])}>'
-        f'<span class="tf-nav-console-icon">'
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" '
-        f'fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" '
-        f'stroke-linejoin="round" aria-hidden="true">{ICONS[p["key"]]}</svg></span>'
-        f'<span><strong>{scramble(p["name"])}</strong><small>{p["short"]}</small></span>{ARROW_R}</a>'
-        for p in PRODUCTS]
-    fill_children('class="tf-nav-console-dropdown"', ''.join(items),
-                  key='nav console dropdown')
+    # --- 顶栏右上角主按钮「预约演示」直达 /contact（不再弹出与左侧重复的产品列表）
+    replace_el(
+        'data-page-node-id="csDZK28vTe6qqjHpuI4HAV"',
+        f'<div class="tf-nav-console" data-page-node-id="csDZK28vTe6qqjHpuI4HAV">'
+        f'<a href="{CONTACT_PAGE}" class="tf-button tf-button-primary tf-nav-console-trigger px-5 py-2.5" '
+        f'data-page-node-id="3BvXSUke0PxwQVsCJ65T6k">{scramble("预约演示")}</a></div>',
+        'nav book demo direct link')
 
     # --- mobile drawer product group
     links = ''.join(
@@ -947,7 +936,17 @@ def stage_nav():
     fill_children('data-page-node-id="GUpfus8Amy9mv701ZgQK0A"', links,
                   key='nav mobile drawer')
 
-    need('>Choose a platform<', '>选择产品<', 'mobile 选择产品')
+    # 移动抽屉底部原死按钮 Choose a platform 替换为直达 /contact 的主按钮「预约演示」
+    replace_el(
+        'data-page-node-id="zRK44cYuYC8f8dHTJzySIS"',
+        f'<a href="{CONTACT_PAGE}" class="tf-button tf-button-primary px-5 py-4 '
+        f'text-base font-medium text-center" data-page-node-id="k2iwlQmUAGbbVbsiGY1d4W">预约演示</a>',
+        'mobile book demo direct link')
+
+    need1('aria-label="晓石云公告"', 'aria-label="破晓石科技公告"', 'announcement aria-label')
+    need1('与晓石云团队交流您的多云与 AI 智算需求。',
+          '与破晓石科技架构师交流您的私有化算力与大模型落地需求。',
+          'company nav contact desc')
 
 
 # ================================================ 「关于我们」下拉（2026-09-11）
@@ -1109,18 +1108,19 @@ def stage_nav_company():
 
 def stage_hero():
     global body
-    # The hero slogan and its subtitle are deliberately NOT touched: they carry
-    # the company positioning line and stay as authored upstream. `stage_guards`
-    # asserts both strings survive verbatim.
-    #
-    # The overline is a "coming soon" teaser for Rune Harness, plain text only.
-    # `.tf-overline::before` draws a static white play triangle (see
-    # vendor.css), so this instance opts out of it via `.tf-overline-live`;
-    # the orb that used to sit here now lives only on the chat avatar.
+    # 站在买方视角定调首屏：3 秒内看清“面向智算中心与政企私有机房的 AI 算力与 Token 运营底座”
     need('<span class="tf-overline" data-page-node-id="xONwR8BFMrwJDv2uXW2pv2">云原生 · 混合云 · AI 智算</span>',
          '<span class="tf-overline tf-overline-live" data-page-node-id="xONwR8BFMrwJDv2uXW2pv2">'
-         'Rune Harness 即将开放</span>',
+         '晓石 Rune AI 智算平台 2.0</span>',
          'hero overline')
+    need1('>智算为中心的 </span>', '>私有化 AI 算力与 </span>', 'hero h1 line 1')
+    need1('>AI 原生云内核</span>', '>Token 运营底座</span>', 'hero h1 line 2')
+    need1('>专注云原生开源、混合云与 AI 智算平台，为企业提供覆盖容器云、混合云、智算云及 AI 能力的全栈解决方案。</p>',
+          '>面向智算中心与政企私有机房：统一池化英伟达与国产异构算力卡，一站式交付大模型训推、'
+          '私有模型资产仓、企业级 AI 网关与多租户计量结算，支持 100% 私有化与离线部署。</p>',
+          'hero subtitle')
+    need1('aria-label="晓石云客户"', 'aria-label="破晓石科技客户"', 'customer section aria')
+    need('达阀机器人', '达闼机器人', 'fix customer typo cloudminds')
 
     # hero pills (mobile)
     pills = ''.join(
@@ -1195,13 +1195,11 @@ def stage_story():
     markup = (
         '<section class="tf-runtime-story text-white"><div class="tf-runtime-story-heading">'
         '<p class="tf-runtime-overline">Rune · Moha · AIRouter · BOSS</p>'
-        '<h2>四大核心产品构筑云内核</h2>'
-        # 正文并列句里不塞 ` · `：` · ` 是标签用的主副分隔符，放进句子会和
-        # 句读打架（「…资产，AIRouter · AI聚合网关，BOSS…」读起来像五段）。
-        # 句子内保留「主名 + 定位词」的自然语序，取消的只是「统一」这个形容词。
-        '<p>Rune 承载算力，Moha 沉淀资产，AIRouter 聚合网关，BOSS 运营治理。'
-        '<br>共同构筑 Rune Harness 云智算内核的基座</p></div>'
-        '<div class="tf-control-stage-nav" role="tablist" aria-label="晓石云四大核心板块">'
+        '<h2>从算力纳管到 Token 变现，全链路运营闭环</h2>'
+        '<p>Rune 池化异构算力与大模型训推，Moha 加密托管私有资产，AIRouter 统一高可用模型入口，'
+        'BOSS 闭环多租户配额与计量结算。<br>四大模块可独立启用或协同交付，向下承接 XCMP 多云资源，'
+        '向上向规划中的 Rune Harness 智能操作内核演进。</p></div>'
+        '<div class="tf-control-stage-nav" role="tablist" aria-label="破晓石科技四大核心模块">'
         + tabs +
         '</div><div class="tf-control-plane">'
         '<div class="tf-control-plane-bar">'
@@ -1211,16 +1209,16 @@ def stage_story():
         '<div class="tf-control-harness">'
         '<div class="tf-control-harness-mark"><img src="assets/img/icon-mark.svg" alt=""></div>'
         '<div class="tf-control-harness-copy">'
-        '<p class="tf-runtime-label">Rune Harness · 云智算内核</p>'
-        '<h3>四大产品之上，一个统一的智算云内核操控。</h3>'
-        '<p>Rune Harness 统一会话、资源发现、诊断、变更计划、审批与执行追踪，'
-        '把四大板块的能力收敛为一个入口。</p></div>'
+        '<p class="tf-runtime-label">架构演进 · Rune Harness 智能操作内核（规划中）</p>'
+        '<h3>面向下一代 AI 运维与智能体协同的统一操控层。</h3>'
+        '<p>规划中的 Rune Harness 将会话、资源发现、故障诊断、变更计划、审批与执行追踪收敛为受控闭环，'
+        '所有写操作遵循 Plan → Approval → Apply。</p></div>'
         '<div class="tf-control-harness-chips">'
         '<span>Harness</span><span>Agents</span><span>Skills</span><span>Execute</span>'
         '</div></div>'
         '<div class="tf-control-plane-result"><span class="tf-runtime-label">当前结果</span>'
-        '<p>✓ 四大板块共享同一套权限、配额与可观测体系</p>'
-        '<span>向下由 XCMP 云管理能力提供多云资源底座，向上沉淀为 Rune Harness 云智算内核。</span>'
+        '<p>✓ 四大模块共享统一身份认证、多租户配额与计量结算体系</p>'
+        '<span>兼顾政企内网离线安全合规与区域智算中心“算力租赁 + Token 运营”商业闭环。</span>'
         '</div></div></section>')
     replace_section('class="tf-runtime-story text-white"', markup, '四大核心产品')
 
@@ -1247,31 +1245,49 @@ def stage_xcmp():
 
 def stage_rune_moha():
     global body
-    # Rune 板块标题
-    need('<span class="tf-overline" data-page-node-id="3p3AJIT3xlc3jNbuAEK2Ul">Rune · AI 训推平台</span>',
-         '<span class="tf-overline" data-page-node-id="3p3AJIT3xlc3jNbuAEK2Ul">Rune · 智算Infra</span>',
-         'rune overline')
+    # Rune 板块标题与买方价值文案（保留原有 overline span，替换标题、导语、首屏静态代码与摘要卡）
     need('<h2 class="tf-section-title mt-5" data-page-node-id="TmyPZwed44pBXCrWStRkHW">'
          '一体化的训推流水线。</h2>',
          '<h2 class="tf-section-title mt-5" data-page-node-id="TmyPZwed44pBXCrWStRkHW">'
-         '智算与应用基础设施融合平台</h2>',
+         '异构算力即插即用，大模型训推开箱上线</h2>',
          'rune heading')
     need('覆盖模型开发、训练、推理与部署全流程，同时保持克制简洁的操作界面：'
          '算力配额、任务状态与调度记录一屏可见。',
-         '覆盖模型开发、训练、推理与部署全流程，同时保持云原生容器能力：'
-         '算力配额、任务状态与调度记录清晰可见。',
+         '统一池化英伟达与华为昇腾、海光、天数、平头哥等加速卡，支持整卡与虚拟化切分、'
+         'PD 分离分布式推理、批量推理及节点级数据预热，显著缩短百 GB 大模型冷启动与扩容耗时。',
          'rune copy')
 
-def replace_el(attr, markup, label=None):
-    """Swap the whole element whose start tag contains `attr`."""
-    global body
-    a, b = find_by_attr(body, attr)
-    if a < 0:
-        MISS.append('element miss: ' + (label or attr))
-        return False
-    body = body[:a] + markup + body[b:]
-    applied['el:' + (label or attr)] = 1
-    return True
+    # 首屏静态代码与 main.js RT[0]（Python）严格一致，清除上游 sess_checkout_42 残留
+    rt_py_static = (
+        '<span class="tf-syntax-keyword">from</span> xiaoshi '
+        '<span class="tf-syntax-keyword">import</span> rune\n\n'
+        '<span class="tf-syntax-keyword">service</span> = '
+        '<span class="tf-syntax-function">rune</span>.'
+        '<span class="tf-syntax-function">deploy_inference</span>(\n'
+        '    model=<span class="tf-syntax-string">"moha://models/deepseek-v4.1-flash"</span>,\n'
+        '    pool=<span class="tf-syntax-string">"ascend-910-pool"</span>,\n'
+        '    topology=<span class="tf-syntax-string">"pd-disaggregated-32x"</span>,\n'
+        ')'
+    )
+    fill_children('data-page-node-id="3sYbn4yHOO8Y3RqBtLYsB6"', rt_py_static,
+                  key='rune static python code')
+
+    # 修正下方两张信号卡（此前把数据集 URI 填在 GPU 配额字段里）
+    need1('data-page-node-id="YL8MEYOkOHsU31rZRxFhoD">任务</span>',
+          'data-page-node-id="YL8MEYOkOHsU31rZRxFhoD">算力规格</span>',
+          'rune signal 1 label')
+    need1('data-page-node-id="Z7aBS4IhEM9EF62TQY4XBe">rune-job-2048</b>',
+          'data-page-node-id="Z7aBS4IhEM9EF62TQY4XBe">32 × Ascend 910</b>',
+          'rune signal 1 value')
+    need1('data-page-node-id="dUB6lgjR5489cDDI9R4qsx">配额已保留</small>',
+          'data-page-node-id="dUB6lgjR5489cDDI9R4qsx">PD 分离配额已锁定</small>',
+          'rune signal 1 sub')
+    need1('data-page-node-id="IM1KCvSlDbRaUECGsP8fHJ">GPU 配额</span>',
+          'data-page-node-id="IM1KCvSlDbRaUECGsP8fHJ">模型与预热</span>',
+          'rune signal 2 label')
+    need1('data-page-node-id="lfLSnQrU0O6psWUtBEctnI">已授权访问</small>',
+          'data-page-node-id="lfLSnQrU0O6psWUtBEctnI">节点级预热已就绪</small>',
+          'rune signal 2 sub')
 
 
 # lucide icon bodies reused by the asset-audit detail panes (see main.js)
@@ -1303,18 +1319,15 @@ AUDIT_DEFAULT_EVIDENCE = ['repo: moha://models/llama-3.1-8b',
 
 def stage_moha():
     global body
-    # Moha 板块标题
-    need('<span class="tf-overline" data-page-node-id="pIgVjtQ6hHonlcqCMluRKe">Moha · AI 资产仓库</span>',
-         '<span class="tf-overline" data-page-node-id="pIgVjtQ6hHonlcqCMluRKe">Moha · 数字仓库</span>',
-         'moha overline')
+    # Moha 板块保留标准 overline「Moha · AI 资产仓库」，升级标题与导语为买方安全与离线视角
     need('<h2 class="tf-section-title mt-5" data-page-node-id="rZQhPlodq8NIUKUEHAqESw">每一份资产都可追溯。</h2>',
          '<h2 class="tf-section-title mt-5" data-page-node-id="rZQhPlodq8NIUKUEHAqESw">'
-         '你的私有化HuggingFace，每一份数据都可追溯</h2>',
+         '私有化 AI 资产仓，核心模型与语料可用不可拷</h2>',
          'moha heading')
     need('<p class="tf-section-copy" data-page-node-id="M1zQOHXYY7QD37a4dmKZhf">'
          '看清谁在什么时候访问了什么、为什么被允许，以及留下了哪些证据。</p>',
          '<p class="tf-section-copy" data-page-node-id="M1zQOHXYY7QD37a4dmKZhf">'
-         '统一社区化管理模型、数据集、镜像、空间和技能</p>',
+         '支持内网离线环境下开源模型镜像同步、国密与 KMS 模型加密解锁运行，统一管理模型、数据集、镜像与魔空间版本溯源。</p>',
          'moha copy')
 
     # Default selection moves to record 01 so the timeline reads top-down.
@@ -1357,8 +1370,9 @@ def stage_moha():
 AIR_AMBIENT = ('<img src="assets/img/grid-ambient.webp" alt="" width="1440" height="958" '
                'loading="lazy" decoding="async" class="pointer-events-none absolute '
                'right-[-9rem] top-10 w-[42rem] max-w-none opacity-18 mix-blend-screen">')
-AIR_COPY = ('AIRouter 是晓石云的 AI聚合网关：一个入口接入各家大模型与多模态能力，'
-            '统一密钥与配额、按策略路由请求，并保留每一次调用的用量与审计记录。')
+AIR_COPY = ('AIRouter 是晓石 Rune AI 的企业级 AI聚合网关：业务零改代码接入集群自建推理与公有云大模型，'
+            '支持多渠道健康探测与故障自动切流、部门周期 Token 套餐配额、敏感词安全护栏，'
+            '并实时监控首字延迟（TTFT）与 Agent 工具调用（Tool Call）趋势。')
 
 
 def board_section(sid, order, overline, title, copy, link_text, link_href, panel,
@@ -1396,17 +1410,26 @@ def board_section(sid, order, overline, title, copy, link_text, link_href, panel
 
 
 def stage_airouter():
-    """把 AIRouter 板块换到 Rune / BOSS 同款的 tf-section-* 排版体系。
-
-    参考页给 AIRouter 单独做了一套皮肤（.tf-managed-api-section / -shell /
-    -intro）：自带 #111 底色、4rem 盒宽、按钮式链接和一枚终端标记，和 Rune 的
-    tf-section-inner + tf-section-split + tf-section-sidebar 完全不同。整页看下来
-    只有这个板块不像同一套设计，所以这里只替换外壳与左栏，右栏的代码面板原样
-    保留（main.js 依赖它的 class，见 assets/css/custom.css 里的对齐规则）。
-    """
     global body
     need('aria-label="AI Router 接入示例"', 'aria-label="AIRouter 接入示例"',
          'airouter tabs label')
+
+    # 首屏静态代码与默认选中的「对话」Tab（main.js ROUTES[0]）对齐，清除上游 /v1/websearch/search 残留
+    air_chat_static = ''.join(
+        f'<span class="tf-managed-api-code-line">{line}</span>'
+        for line in (
+            '<span class="tf-syntax-keyword">const</span> response = <span class="tf-syntax-keyword">await</span> <span class="tf-syntax-function">fetch</span>(',
+            '  <span class="tf-syntax-string">"https://api.poxiaoshi.cn/v1/chat/completions"</span>,',
+            '  { <span class="tf-syntax-property">method</span>: <span class="tf-syntax-string">"POST"</span>,',
+            '    <span class="tf-syntax-property">headers</span>: { <span class="tf-syntax-property">Authorization</span>: <span class="tf-syntax-string">"Bearer "</span> + process.env.RUNE_API_KEY },',
+            '    <span class="tf-syntax-property">body</span>: JSON.<span class="tf-syntax-function">stringify</span>({ <span class="tf-syntax-property">model</span>: <span class="tf-syntax-string">"deepseek-v4.1-flash"</span>, messages })',
+            '  }',
+            ');',
+            '&nbsp;',
+            '<span class="tf-syntax-keyword">const</span> { choices } = <span class="tf-syntax-keyword">await</span> response.<span class="tf-syntax-function">json</span>();',
+        ))
+    fill_children('data-page-node-id="EqRhSBfyl2ztWNDm7wyV1r"', air_chat_static,
+                  key='airouter static chat code')
 
     a, b = section_span('<section id="tools"')
     if a < 0:
@@ -1421,14 +1444,13 @@ def stage_airouter():
 
     intro = seg[ia:ib]
     code = seg[ca:cb]
-    # keep the original node ids so the pane keeps its DOM ancestry
     sec_id = re.search(r'<section[^>]*?(\sdata-page-node-id="[^"]+")', seg)
     h2_id = re.search(r'<h2(\sdata-page-node-id="[^"]+")', intro)
     p_id = re.search(r'<p(\sdata-page-node-id="[^"]+")', intro)
 
     markup = board_section(
-        'tools', 5, 'AIRouter · AI聚合网关', '一个入口，接入所有大模型', AIR_COPY,
-        '了解 AIRouter', 'https://docs.poxiaoshi.cn', code,
+        'tools', 5, 'AIRouter · AI聚合网关', '一行地址接入内外网大模型，稳路由、控配额', AIR_COPY,
+        '了解 AIRouter', product('airouter')['page'], code,
         ambient=AIR_AMBIENT,
         title_attr=h2_id.group(1) if h2_id else '',
         copy_attr=p_id.group(1) if p_id else '',
@@ -1441,23 +1463,23 @@ def stage_boss():
     global body
     metrics = [
         ('在管租户', '36', '+4 本季度'),
-        ('已分配配额', '78%', '1.24 P GPU 卡时'),
-        ('本月用量', '412 TB·h', '环比 +12%'),
-        ('待出账', '0', '已全部核销'),
+        ('算力分配率', '78%', '400 卡异构池'),
+        ('网关吞吐', '15.5B', '30 天 Token 计量'),
+        ('结算对账', '同源', '卡时 + Token 统一出账'),
     ]
     metric_html = ''.join(
         f'<div class="tf-boss-metric"><b>{k}</b><span>{v}</span><i>{n}</i></div>'
         for k, v, n in metrics)
     rows = [
-        ('edu-university-a', 'pool-cn-southwest', '128 TB·h', '已出账', 'ok'),
-        ('energy-makinu', 'pool-me-east-1', '96 TB·h', '已出账', 'ok'),
-        ('ai-lab-chengdu', 'pool-cn-southwest', '74 TB·h', '计量中', 'live'),
-        ('maker-space-03', 'pool-cn-north-2', '38 TB·h', '配额预警', 'warn'),
-        ('lab-med-imaging', 'pool-cn-east-1', '52 TB·h', '已出账', 'ok'),
-        ('gov-datacenter-01', 'pool-cn-north-2', '24 TB·h', '计量中', 'live'),
+        ('edu-university-a', 'pool-ascend-910', '128 卡时 + 2.4B', '已结算', 'ok'),
+        ('energy-makinu', 'pool-me-east-1', '96 卡时 + 1.8B', '已结算', 'ok'),
+        ('ai-lab-chengdu', 'pool-cn-southwest', '74 卡时 + 4.1B', '计量中', 'live'),
+        ('logistics-agent', 'pool-ascend-910', '38 卡时 + 3.2B', '配额预警', 'warn'),
+        ('lab-med-imaging', 'pool-cn-east-1', '52 卡时 + 1.1B', '已结算', 'ok'),
+        ('gov-datacenter-01', 'pool-cn-north-2', '24 卡时 + 2.9B', '计量中', 'live'),
     ]
     table = ('<div class="tf-boss-row is-head"><span>租户</span><span>资源池</span>'
-             '<span>本月用量</span><span>状态</span></div>')
+             '<span>算力 + Token 用量</span><span>结算状态</span></div>')
     table += ''.join(
         f'<div class="tf-boss-row"><span>{t}</span><span>{p}</span><span>{u}</span>'
         f'<span class="is-{c}">{s}</span></div>' for t, p, u, s, c in rows)
@@ -1465,35 +1487,36 @@ def stage_boss():
     bars = ''.join(f'<i style="--v:{v}"></i>'
                    for v in ['42%', '55%', '48%', '63%', '58%', '72%', '68%', '86%'])
     trend = ('<div class="tf-boss-trend">'
-             '<div class="tf-boss-trend-head"><span>近 8 期算力用量 · P GPU 卡时</span>'
-             '<span>环比 +12%</span></div>'
+             '<div class="tf-boss-trend-head"><span>近 8 期算力卡时与 Token 综合负载</span>'
+             '<span>健康度 &gt; 97%</span></div>'
              f'<div class="tf-boss-bars" aria-hidden="true">{bars}</div></div>')
 
     markup = board_section(
-        'boss', 4, 'BOSS · 运营平台', '看清每一笔消耗，管住每一个租户',
-        'BOSS 面向智算中心与平台的运营方：租户开户、配额分配、计量计费、'
-        '资源水位与运营报表在同一控制台闭环，运营决策不再依赖人工台账。',
-        '进入 BOSS', product('boss')['page'],
+        'boss', 4, 'BOSS · 智算运营平台', '从多租户配额到算力与 Token 结算，一套后台闭环',
+        '面向智算中心运营方与大型政企 IT，支持机构专属 OEM 品牌交付；打通租户开户授权、'
+        '异构资源池配额审批，以及 GPU/NPU 容器卡时、高速存储与大模型网关 Token 的统一商品 SKU 定价、'
+        '价格规则时间轴与多租户计量出账，彻底告别月底手工拼表核销。',
+        '了解 BOSS', product('boss')['page'],
         '<div class="tf-panel tf-boss-panel">'
-        '<div class="tf-gateway-panel-bar"><div><p>运营视图</p>'
-        '<span>2026 年 9 月 · 智算中心 A</span></div></div>'
+        '<div class="tf-gateway-panel-bar"><div><p>运营与结算视图（示意）</p>'
+        '<span>多集群异构算力 · 算力 + Token 同源计量</span></div></div>'
         '<div class="tf-boss-metrics">' + metric_html + '</div>'
         '<div class="tf-boss-table">' + table + '</div>'
         + trend +
-        '<div class="tf-boss-foot"><span>计量周期 2026-09-01 ~ 2026-09-30</span>'
-        '<span>✓ 出账已生成</span></div>'
+        '<div class="tf-boss-foot"><span>支持按服务边界维护 SKU 目录与价格时间轴</span>'
+        '<span>✓ 月度账单与明细可导出</span></div>'
         '</div>',
         section_class='tf-section scroll-mt-[90px] text-white tf-motion-section',
         wash=True,
         sidebar_extra=(
             '<div class="tf-gateway-capabilities" aria-label="BOSS 运营能力">'
-            '<p>BOSS 运营路径</p>'
-            '<div><span>01</span><div><h3>开户与授权</h3>'
-            '<p>租户、组织与成员在一个入口完成开户与权限下发。</p></div></div>'
-            '<div><span>02</span><div><h3>配额与调度</h3>'
-            '<p>按租户、资源池与队列分配算力配额，超限自动拦截。</p></div></div>'
-            '<div><span>03</span><div><h3>计量与出账</h3>'
-            '<p>GPU 时长、存储与调用量实时计量，按月出账并可导出。</p></div></div>'
+            '<p>智算中心商业运营三步闭环</p>'
+            '<div><span>01</span><div><h3>OEM 门户与租户开户</h3>'
+            '<p>支持自定义机构品牌与多身份源登录，一键开通多级企业空间与角色权限。</p></div></div>'
+            '<div><span>02</span><div><h3>异构配额与容量治理</h3>'
+            '<p>按租户与资源池下发整卡或切分配额，超额自动拦截并实时监控集群水位。</p></div></div>'
+            '<div><span>03</span><div><h3>算力与 Token 统一结算</h3>'
+            '<p>统一管理 GPU/NPU 实例、存储与网关 Token 计量项及 SKU 定价，自动汇总结算账单。</p></div></div>'
             '</div>'))
     insert_before('<section id="blog"', markup, 'BOSS 板块')
 
@@ -1528,43 +1551,35 @@ def stage_harness():
 # 卡片 01 的名称栏原文就是 Rune，所以 name 为 None。node-id 必须来自快照。
 PRICING_CARDS = [
     {'card': '01', 'name': None,
-     'unit': ('WNwMBzyBGd3VCOtBk3WVrx', '按算力与任务量', '算力订阅 · 训练推理'),
+     'unit': ('WNwMBzyBGd3VCOtBk3WVrx', '按算力与任务量', '算力底座 · 训推编排'),
      'copy': ('m6eON9HHogaZtgOfuH7W1D', '以统一的算力单价支撑训练与推理。',
-              '训练、推理与容器编排随订阅开通，按 GPU 算力规格计价。')},
+              '含异构 GPU/国产 NPU 池化、整卡与虚拟化切分、分布式微调、PD 分离高并发推理及节点数据预热。')},
     {'card': '02',
      'name': ('oMpelstFk1ivXB3MrICyCg', 'XMCP', 'Moha'),
-     'unit': ('ixDIlEntVGAL4IfEWrViZJ', '订阅 + 节点', '算力订阅 · 资产模块'),
+     'unit': ('ixDIlEntVGAL4IfEWrViZJ', '订阅 + 节点', '私有资产 · 加密托管'),
      'copy': ('Vw3gxOxts71NBWYoMgxj9w', '按纳管集群与节点规模订阅授权。',
-              '资产仓库随订阅开通，存储、加密与审计按容量叠加。')},
+              '含模型、数据集、镜像与魔空间版本库，支持离线开源同步、国密/KMS 模型加密运行与拉取审计。')},
     {'card': '03',
      'name': ('GC2aAg6dx0GMGQ2EmIe6nH', 'Moha', 'AIRouter'),
-     'unit': ('zQEw1QLJgdOUJMG9s3xIrW', '订阅 + 节点', '算力订阅 · 网关模块'),
+     'unit': ('zQEw1QLJgdOUJMG9s3xIrW', '订阅 + 节点', '企业网关 · Token 路由'),
      'copy': ('tmafbdqPfcjFV9Uba3N4Ew', '按资产仓库容量与存储时长计费。',
-              'AI聚合网关随订阅开通，路由策略与用量看板按调用规模叠加。')},
+              '含 OpenAI/Claude 统一入口、多渠道故障自动切流、周期套餐配额、敏感词护栏与 Tool Call 调用分析。')},
     {'card': '04',
      'name': ('TS3C06yrka0W0iTGc0dHM2', '交付与实施服务', 'BOSS'),
-     'unit': ('9H4vJnTaNPDn0wZxkAwH7Q', '定制报价', '算力订阅 · 运营模块'),
+     'unit': ('9H4vJnTaNPDn0wZxkAwH7Q', '定制报价', '运营结算 · OEM 交付'),
      'copy': ('vG555PyLIzBlhCTjBGA1ep', '按项目范围提供开发与生产交付。',
-              '运营控制台随订阅开通，租户、配额与计量出账按纳管规模叠加。')},
+              '含机构专属 OEM 品牌定制、多租户配额审批、算力 SKU 与网关 Token 统一商品目录定价及计量出账。')},
 ]
 PRICING_SLOTS = (('name', 'h3'), ('unit', 'strong'), ('copy', 'p'))
 
 
 def stage_pricing():
-    """定价区：统一按算力订阅 + 模块组合（2026-09-11 下午重写）。
-
-    原口径是「每条产品线各用一种计价方式」——Moha 按容量、AIRouter 按调用量阶梯、
-    BOSS 按纳管规模。用户明确「产品都是按算力订阅制报价，可以按不同模块组合」，
-    所以四张卡统一成「算力订阅 · XX 模块」：订阅制是计价主体，模块是可选组合项。
-
-    只替换文本节点：类名、DOM 结构、卡片数量与顺序一律不动，样式零变化。
-    四个槽位的内容来自 PRICING_CARDS，这里只负责按 (node-id, old, new) 落锤。
-    """
+    """定价区：站在企业立项与智算中心买方视角讲清采购模式与交付边界。"""
     global body
-    need1('灵活的计价方式_', '算力订阅制_', 'pricing overline')
-    need1('按使用的产品线计价。', '按算力订阅，按模块组合。', 'pricing heading')
+    need1('灵活的计价方式_', '灵活商用授权_', 'pricing overline')
+    need1('按使用的产品线计价。', '按算力规模订阅，零 Token 流水抽成。', 'pricing heading')
     need1('XMCP 与 Moha 采用订阅制授权，Rune 按算力与任务量计费，交付与实施服务按项目范围报价。',
-          '四大产品共用一套算力订阅计价：以算力为基准，按需选择模块组合，统一订阅、统一出账。',
+          '支持单底座起步、按需增配功能模块；平台按纳管加速卡或节点规模周期订阅，客户自有算力与 Token 运营收益 100% 归属运营方。',
           'pricing intro')
     for card in PRICING_CARDS:
         for slot, tag in PRICING_SLOTS:
@@ -1576,13 +1591,9 @@ def stage_pricing():
                  f'<{tag} data-page-node-id="{attr}">{new}</{tag}>',
                  f'pricing card {card["card"]} {slot}')
     need1('AI Router API：按调用量阶梯计费，企业版支持私有化部署与专属配额。',
-          '模块可按需增减，变更于下一订阅周期生效；交付与实施服务按项目范围单独报价。',
+          '可配套提供内网离线部署、国产算力芯片联调、OEM 专属换标与 7×24 企业级 SLA 维保；模块可随业务规模按周期增配。',
           'pricing note')
 
-    # 六处 href：四张卡各指自己的产品页，两处「查看完整报价 / 查看商务条款」指 /contact。
-    # 它们原本**都**指向旧站首页（旧站的报价页在那里），是首页最后一处成规模的旧站出链。
-    # 四张卡与产品页的顺序不靠下标对齐：node-id 与 slug 逐条写死在 PRICING_RETARGET 里，
-    # 上游哪天调换卡片顺序，这里会按 node-id 报错而不是静默错配。
     for label, nid, new_href in PRICING_RETARGET:
         if retarget_link(nid, PRICING_HREF, new_href, '定价·' + label):
             applied['定价·%s -> %s' % (label, new_href)] = 1
@@ -1601,53 +1612,61 @@ def faq_item(idx, q, a, delay):
         f'</article></div>')
 
 
+HOME_FAQ_ITEMS = (
+    ('01', '晓石 Rune AI 智算平台适合哪些企业与机构？',
+     '平台面向两类核心买方：一是区域智算中心与算力运营商，提供跨集群异构算力池化、多租户开户配额、Token 商业化运营与统一计量结算；'
+     '二是政企、金融、制造、交通与科研机构，在内网私有机房一站式落地大模型训推、加密模型托管与企业级 AI 网关。',
+     '0.08'),
+    ('02', '破晓石科技与公有云或纯调度器方案有何差异？',
+     '破晓石科技基于云原生与自研 KubeGems 开源基因，全栈采用 Golang 自主研发；相比仅负责底层排卡的调度器，'
+     '晓石 Rune AI 2.0 贯通了“开发者训推门户 + 私有模型资产仓 + 企业 AI 网关 + 多租户算力与 Token 结算”全链路，支持 100% 私有化与离线交付。',
+     '0.15'),
+    ('03', '能否无缝对接现有的云平台与业务代码？',
+     '可以。应用侧仅需替换一行 Base URL 即可通过 AIRouter 标准 OpenAI / Claude 协议调用内外网模型；'
+     '基础设施侧由 XCMP 底座对接现有 Kubernetes、VMware vCenter、OpenStack 与华为云；算法侧原生集成 PyTorch、vLLM、SGLang 及在线 Web IDE。',
+     '0.22'),
+    ('04', '平台已适配哪些国产与国际算力卡？支持哪些推理加速能力？',
+     '已规模化适配英伟达全系 GPU 以及华为昇腾 910、海光 DCU、阿里平头哥 PPU、天数智芯等主流国产加速卡；'
+     '支持异构资源池混插、整卡与 vGPU/vNPU 虚拟化切分、碎片整理调度、昇腾原生 PD 分离分布式推理、批量推理及节点级数据预热。',
+     '0.29'),
+    ('05', '支持内网完全断网（离线）部署与专有模型防拷贝吗？',
+     '支持全栈离线安装、升级与外部开源模型离线镜像同步。针对高价值行业微调模型，平台内置基于国密算法与 KMS 的加密模型解锁运行机制，'
+     '模型权重在磁盘保持密文、仅在受控内存解锁推理，确保核心资产可用不可拷、数据不出域。',
+     '0.36'),
+    ('06', 'Moha 资产仓库能为团队解决什么日常痛点？',
+     'Moha 将分散在各台服务器硬盘上的百 GB 模型权重、行业语料、容器镜像与在线魔空间收敛为统一版本库，'
+     '自动校验文件摘要并记录每一次上传、授权审批与训练拉取轨迹，彻底消除多团队重复下载与数据版本混乱。',
+     '0.43'),
+    ('07', '如何预约实机演示或启动 PoC 测试？',
+     'Rune、Moha、AIRouter 与 BOSS 均已成熟商用，支持从数十卡团队集群平滑扩展至百 P 级多中心集群。'
+     '点击官网「预约演示」提交算力环境或场景诉求，解决方案架构师将在 1 个工作日内携实机环境与您对接。',
+     '0.5'),
+    ('08', '智算中心运营方如何用 BOSS 和结算中心算清卡时与 Token 账单？',
+     '2.0 版本提供独立结算中心与 BOSS 运营后台，支持机构专属 OEM 品牌定制；管理员可统一维护 GPU/NPU 容器实例、高速存储与大模型网关 Token 的商品 SKU 目录与价格时间轴，'
+     '系统按租户自动采集计量并生成明细账单，告别月底手工拼表对账。',
+     '0.57'),
+    ('09', '架构图中的 Rune Harness 智能操作内核是什么定位？',
+     'Rune Harness 是破晓石科技正在规划的下一代平台级智能运维与协同操控内核，划分为租户与运营两个隔离安全域，'
+     '统一会话、资源发现、故障诊断与变更审批；各领域业务数据与底层凭据继续由对应子系统独立持有，所有变更操作严格遵循 Plan → Approval → Apply。',
+     '0.64'),
+)
+
+
 def stage_faq():
     global body
-    need1('晓石云覆盖云原生开源、混合云与 AI 智算平台。XMCP 负责多云纳管，Rune 提供 AI 训推一体化能力，'
-          'Moha 沉淀模型与数据资产，AI Router 与 ChatBox 面向 AI 应用层。',
-          '晓石云的产品矩阵由四大核心板块组成：Rune 承载 AI 训推，Moha 沉淀模型与数据资产，'
-          'AIRouter 聚合网关，BOSS 面向智算中心运营方提供租户、配额与计量管理。'
-          'XCMP 云管理能力为四大板块提供多云资源底座，并共同向 Rune Harness 云智算内核演进。',
-          'faq 01')
-    need1('支持。XMCP 可自动识别并接入 Kubernetes、vCenter、OpenStack、华为云等平台；'
-          'Rune 兼容主流训练框架与 Transformer 生态，并提供集成 IDE 与桌面仿真环境。',
-          '支持。AIRouter 兼容 OpenAI 等主流接口协议，替换 base URL 即可接入；'
-          'XCMP 可自动识别并接入 Kubernetes、vCenter、OpenStack、华为云等平台；'
-          'Rune 兼容主流训练框架与 Transformer 生态，并提供集成 IDE 与桌面仿真环境。',
-          'faq 03')
+    faq_markup = (
+        '<span class="tf-faq-content-line" aria-hidden="true"></span>'
+        '<span class="tf-faq-accent-line" aria-hidden="true"></span>'
+        + ''.join(faq_item(idx, q, a, delay) for idx, q, a, delay in HOME_FAQ_ITEMS)
+    )
+    fill_children('class="tf-faq-list"', faq_markup, key='faq items rebuilt')
 
-    # 定位最后一条 FAQ，把它连同两条新增项一起重建
-    anchor = 'XMCP、Rune、Moha 与 AI Router 均已提供商业版，可通过官网演示，我们会在一个工作日内与您联系，并安排专家团队深入交流。'
-    anchor = anchor.replace('官网演示', '官网预约演示')
-    idx_tail = body.find('XMCP、Rune、Moha 与 AI Router 均已提供商业版')
-    if idx_tail < 0:
-        MISS.append('faq last item')
-    else:
-        wrap = body.rfind('<div class="" style=', 0, idx_tail)
-        w_end = match_close(body, wrap)
-        if wrap < 0 or w_end < 0:
-            MISS.append('faq last wrapper')
-        else:
-            rebuilt = faq_item('07', '如何获取产品与试用？',
-                               'Rune、Moha、AIRouter 与 BOSS 均已提供商业版，XCMP 云管理能力随平台交付。'
-                               '可通过官网预约演示，我们会在一个工作日内与您联系，并安排专家团队深入交流。',
-                               '0.5')
-            rebuilt += faq_item('08', 'BOSS 面向谁？',
-                                'BOSS 面向智算中心与平台的运营方：租户开户与授权、算力配额分配、'
-                                'GPU 时长与存储计量、按月出账与运营报表，都在同一个控制台完成。', '0.57')
-            rebuilt += faq_item('09', 'Rune Harness 云智算内核是什么？',
-                                'Rune Harness 是晓石云正在规划的平台级智能操作内核，由 Tenant Harness 与 '
-                                'BOSS Harness 两个隔离安全域组成，统一会话、资源发现、诊断、变更计划、'
-                                '审批与执行追踪。它不重建各领域事实，也不持有底层长期凭据；'
-                                '写操作一律走 Plan → Approval → Apply。', '0.64')
-            body = body[:wrap] + rebuilt + body[w_end:]
-            applied['faq items rebuilt'] = 1
-
-    # 首页 9 问保持原口径；更完整的定义句在 /faq/。链接放在导语后面，不改答案正文，
-    # 这样 FAQPage 可以按可见答案原样生成。
+    need1('初次了解晓石云？从开发者文档快速上手。',
+          '正在评估技术架构或离线部署方案？从产品与 API 文档快速了解细节。',
+          'docs strip lead')
     need1('<p data-page-node-id="0L1It8fBaTILqkt9mtXmZi">关于晓石云产品与交付的常见解答。</p>',
-          '<p data-page-node-id="0L1It8fBaTILqkt9mtXmZi">关于晓石云产品与交付的常见解答。</p>'
-          '<a class="tf-faq-more" href="/faq/">产品定义问答</a>',
+          '<p data-page-node-id="0L1It8fBaTILqkt9mtXmZi">关于平台选型、国产算力兼容、离线安全与商业结算的常见解答。</p>'
+          '<a class="tf-faq-more" href="/faq/">查看十条标准产品定义</a>',
           'faq more link')
 
 
@@ -1788,10 +1807,26 @@ def stage_footer_cta():
     need1('data-page-node-id="WQs06tBb1wDxj7OvovKSYT">加入我们</a>',
           'data-page-node-id="WQs06tBb1wDxj7OvovKSYT">关于我们</a>',
           'footer 公司列 关于我们')
-    need('>云原生与 AI 之旅？</strong>', '>云智算内核之旅？</strong>', 'cta h2')
+    need1('>即刻开启您的 <strong', '>准备构建或运营您的 <strong', 'cta h2 prefix')
+    need('>云原生与 AI 之旅？</strong>', '>私有化 AI 智算平台？</strong>', 'cta h2')
     need('一个底座，贯穿多云纳管到 AI 训推全流程。',
-         '四大板块为基座，共同构建 Rune Harness 云智算内核。', 'cta copy')
-    # blog snippet still used the retired XMCP naming
+         '无论是百 P 级智算中心商业运营，还是政企内网私有化落地大模型，解决方案架构师均可携实机环境为您定制演示。',
+         'cta copy')
+    need1('从多云纳管到 AI 训推，从资产沉淀到应用落地，晓石云陪您走完全程。',
+          '从异构算力池化到大模型训推，从加密资产托管到算力与 Token 统一结算，破晓石科技提供建运一体全栈支撑。',
+          'cta secondary copy')
+    # 替换无后端的静态邮箱输入框为真诚清晰的双行动入口（咨询报价 + 技术文档）
+    replace_el(
+        'data-page-node-id="IcMtXFanYEJFG2cJfm6abL"',
+        f'<div class="tf-home-cta-actions">'
+        f'<a class="tf-home-cta-link" href="{CONTACT_PAGE}">咨询方案与报价 {ARROW}</a>'
+        f'<a class="tf-home-cta-link" href="https://docs.poxiaoshi.cn" target="_blank" '
+        f'rel="noopener noreferrer">查看技术文档 {ARROW}</a></div>',
+        'cta secondary actions')
+    # blog card 2 & 3 copy alignment
+    need1('晓石云全线产品完成与海光处理器的兼容性认证，覆盖容器云、多云纳管与 AI 智算平台，为全信创场景提供稳定支撑。',
+          '破晓石科技完成与海光 CPU 及 DCU 加速卡的兼容性认证，覆盖容器云、多云纳管与 AI 智算平台，支撑全信创生产环境稳定交付。',
+          'blog hygon card summary')
     need('通过 XMCP 统一纳管多地域资源', '通过 XCMP 统一纳管多地域资源', 'blog XCMP naming')
     # 页脚社交区的「联系我们」图标原先指向旧站 https://www.poxiaoshi.cn/contact/。
     # 站内 /contact 页建好后（2026-09-11）改指站内 —— 站外那版是换牌残留，
@@ -2043,18 +2078,24 @@ def stage_guards():
                      '~/xiaoshi/control-plane.yaml',
                      '四板块在线',
                      '四大板块之上',
-                     # Rune 板块的旧 overline / 标题 / 正文（各在整页出现 1 次）
+                     # Rune 板块的旧 overline / 标题 / 正文
                      '一体化的训推流水线。',
                      'Rune 智算 · AI 训推平台（板块 01）',
                      '克制简洁的操作界面',
-                     # the two Rune-board lines superseded on 2026-09-11 pm
                      'Rune 智算Infra',
+                     'Rune · 智算Infra',
                      'AI智算与容器一体化平台',
-                     # Moha 板块的旧 overline / 标题 / 正文
-                     'Moha · AI 资产仓库',
+                     # Moha 板块的旧标题与口语化对比标题
                      'Moha 资产 · AI 资产仓库（板块 02）',
                      '每一份资产都可追溯。',
+                     '你的私有化HuggingFace',
                      '看清谁在什么时候访问了什么、为什么被允许，以及留下了哪些证据。',
+                     # 客户名错字、上游模板伪代码与无后端留资表单绝不可回退
+                     '达阀机器人',
+                     'sess_checkout_42',
+                     'websearch/search',
+                     'tf-contact-cta-form',
+                     '晓石云',
                      # the reference page's generic approval story, replaced by
                      # the moha.push record (main.js carries the other three)
                      '一次越权访问被策略拦截。',
@@ -2129,74 +2170,49 @@ def stage_guards():
             MISS.append('leftover copy: ' + leftover)
     if UPSTREAM_BRAND_RE.search(body):
         MISS.append('leftover copy: 上游品牌名（UPSTREAM_BRAND_RE 命中）')
-    for required in ('Rune Harness 即将开放', 'tf-overline-live', 'tf-thinking-spin',
-                     '智算为中心的 </span>', 'AI 原生云内核</span>',
-                     '专注云原生开源、混合云与 AI 智算平台，为企业提供覆盖容器云、混合云、智算云及 AI 能力的全栈解决方案。',
-                     'Rune Harness · 云智算内核', 'tf-control-harness',
+    for required in ('晓石 Rune AI 智算平台 2.0', 'tf-overline-live', 'tf-thinking-spin',
+                     '私有化 AI 算力与 </span>', 'Token 运营底座</span>',
+                     '面向智算中心与政企私有机房：统一池化英伟达与国产异构算力卡，一站式交付大模型训推、'
+                     '私有模型资产仓、企业级 AI 网关与多租户计量结算，支持 100% 私有化与离线部署。',
+                     '架构演进 · Rune Harness 智能操作内核（规划中）', 'tf-control-harness',
                      'tf-boss-metrics', 'id="boss"',
                      'tf-chat-bubble">部署 DeepSeek V4.1 Flash', 'tf-chat-dots',
                      'tf-chat-orb-grad', '✔</span><span>模型已调度部署完成',
                      'tf-chat-state-done">已处理',
-                     '四大核心产品构筑云内核',
-                     # the copy is two sentences on purpose: the boards on one
-                     # line, the kernel they build on the next. 正文并列句里给的是
-                     # 「主名 + 定位词」（不带 ` · `，理由见 stage_story）
-                     'Rune 承载算力，Moha 沉淀资产，AIRouter 聚合网关，BOSS 运营治理。',
-                     '<br>共同构筑 Rune Harness 云智算内核的基座',
+                     '从算力纳管到 Token 变现，全链路运营闭环',
                      'https://rune.poxiaoshi.cn',
-                     '四大产品之上，一个统一的智算云内核操控。',
-                     # the pricing board now sells one thing -- a compute
-                     # subscription -- with optional modules stacked on top
-                     '>算力订阅制_</span>',
-                     '>按算力订阅，按模块组合。</h2>',
-                     '四大产品共用一套算力订阅计价：以算力为基准，按需选择模块组合，统一订阅、统一出账。',
-                     '算力订阅 · 训练推理', '算力订阅 · 资产模块',
-                     '算力订阅 · 网关模块', '算力订阅 · 运营模块',
-                     '模块可按需增减，变更于下一订阅周期生效；交付与实施服务按项目范围单独报价。',
+                     '>灵活商用授权_</span>',
+                     '>按算力规模订阅，零 Token 流水抽成。</h2>',
+                     '算力底座 · 训推编排', '私有资产 · 加密托管',
+                     '企业网关 · Token 路由', '运营结算 · OEM 交付',
                      '<span>Harness</span><span>Agents</span><span>Skills</span><span>Execute</span>',
                      '0YGm8zMP3PqwVL6FF5zcUE">Rune Harness</p>',
-                     '>Rune · 智算Infra</span>',
-                     '>智算与应用基础设施融合平台</h2>',
-                     '覆盖模型开发、训练、推理与部署全流程，同时保持云原生容器能力：'
-                     '算力配额、任务状态与调度记录清晰可见。',
-                     '>Moha · 数字仓库</span>',
-                     '你的私有化HuggingFace，每一份数据都可追溯',
-                     '统一社区化管理模型、数据集、镜像、空间和技能',
-                     # the audit pane is pre-filled with record 01 so it is never
-                     # blank before main.js binds the click handler
+                     '>Rune · AI 训推平台</span>',
+                     '>异构算力即插即用，大模型训推开箱上线</h2>',
+                     '>Moha · AI 资产仓库</span>',
+                     '私有化 AI 资产仓，核心模型与语料可用不可拷',
                      '<small>01<!-- --> / 04</small>',
                      '上传即入库，版本自动冻结。',
                      'moha://models/llama-3.1-8b',
-                     # AIRouter now rides the shared board layout
                      '<span class="tf-overline">AIRouter · AI聚合网关</span>',
                      '>了解 AIRouter ',
                      '<h2 class="tf-section-title mt-5"'
                      ' data-page-node-id="j1cabH5RCrpZ6zuopg1PKx">',
-                     # footer wordmark now carries the company name
                      'class="tf-footer-brand-word"',
                      'data-page-node-id="pHvRqXDT6WITPlOY4FYuEp">破晓石科技</span>',
-                     # the nav lockup names the company too
                      'alt="破晓石科技 logo"',
-                     # 页脚「公司」列现在给的是公司简介页。名字包进乱码宿主之后，
-                     # 这一条的形态从「文本 + `</a>`」变成「文本在三段式宿主里」，
-                     # 锚点就落在宿主开标签上 —— 文案本身由 stage_footer_cta 的
-                     # need1 负责，这里只证「这条链接还在、且已接上动效」。
+                     '达闼机器人',
+                     'ascend-910-pool',
+                     'https://api.poxiaoshi.cn/v1/chat/completions',
+                     'tf-home-cta-actions',
                      'data-page-node-id="WQs06tBb1wDxj7OvovKSYT">'
                      '<span class="tf-scramble-label">',
-                     # the 产品 dropdown entries carry lucide stroke icons; the
-                     # width comes from the custom.css override that cancels the
-                     # vendor rule zeroing the stroke for the old filled icons
                      'tf-nav-dropdown-icon"><svg class="h-4 w-4" viewBox="0 0 24 24"'
                      ' fill="none" stroke="currentColor" stroke-width="2"',
-                     # the blog preview cards point at the self-hosted pages now
                      'href="/blog/2026-12-18-ascend-400-cards/"',
                      'href="/blog/2024-12-15-hygon/"',
                      'href="/blog/2025-07-24-majnoon/"',
                      'alt="破晓石科技交付400卡昇腾智算中心，开启算力服务与Token运营新模式"',
-                     # 品牌写法统一 2026-09-11：四板块并列串改用 `/` 分层
-                     # （`·` 让给「主名 · 定位词」），AIRouter 段带全称。
-                     # 四处独立出现的位置（hero pill / footer 产品列 / overline /
-                     # 控制平面 lane）都要有全称，漏一处就是没统一。
                      '<title>%s</title>' % HOME_TITLE,
                      '<span class="tf-overline">AIRouter · AI聚合网关</span>',
                      '</span>AIRouter · AI聚合网关</span>'):
@@ -2256,9 +2272,8 @@ def stage_guards():
     # 尤其像公告的落点），而同一份条目在轨道里有重复份数。不摘掉轨道，这条断言的
     # 期望值就要跟着「公告条里恰好写什么」走 —— 那不是它想守的东西。
     got = body_without_announcement().count('href="/contact"')
-    if got != 11:
-        MISS.append('站内 /contact 应有十一处（桌面 + 抽屉 + 页脚图标 + 品牌带 + 页尾 CTA '
-                    '+ 定价区两条 + 商务收口四条），实得 %d' % got)
+    if got != 14:
+        MISS.append('站内 /contact 应有十四处（原十一处 + 顶栏主按钮预约演示 + 移动抽屉预约演示 + 页尾咨询方案与报价），实得 %d' % got)
     # 商务收口（晚十三）：四条逐条核 href。**别只用上面的总数** —— 全局替换把某条
     # 带偏、另一条恰好补上的话，总数一分不变。逐条核才知道是哪一条。
     #
@@ -2315,10 +2330,17 @@ def stage_guards():
     # 定价卡、页脚又多出三条指向 Rune 的别名（混合云 / 智算中心 / XCMP 云管理）之后，
     # 总量就成了一个每加一条入口都要跟着改的数字，而且它分不清「漏改一处」和
     # 「另一处被删」。按来源数则两条都咬得住：漏改那处计数变 0。
+    # 顶栏与移动抽屉两处「预约演示」主按钮必须直达 /contact，不再出现重复的产品选择弹层
+    for nid, lbl in (('3BvXSUke0PxwQVsCJ65T6k', '桌面顶栏预约演示'),
+                     ('k2iwlQmUAGbbVbsiGY1d4W', '移动抽屉预约演示')):
+        if link_href_of(nid) != CONTACT_PAGE:
+            MISS.append('%s 应直达 %s，实得 %r' % (lbl, CONTACT_PAGE, link_href_of(nid)))
+    if 'id="platform-selector"' in body:
+        MISS.append('重复的预约演示产品下拉弹层应已移除')
+
     for p in PRODUCTS:
         href = 'href="%s"' % p['page']
         for source, frag in (('产品下拉', 'tf-nav-dropdown-item'),
-                             ('预约演示下拉', 'tf-nav-console-item'),
                              ('移动抽屉', 'flex items-center gap-3'),
                              ('控制平面 lane', None),
                              ('页脚产品列', 'tf-footer-link'),

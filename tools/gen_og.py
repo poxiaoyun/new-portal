@@ -360,12 +360,9 @@ def build_cards():
             # 品牌只在左上出现一次（logo 里的字就是「破晓石科技」），所以右上
             # 那颗 kicker 给的是**定位**而不是再把公司名写一遍 —— 同一张图上
             # 同一个名字出现两次，等于浪费了最贵的那块版面。
-            kicker='AI 智算平台 · 私有化交付',
-            title='Rune Harness 云智算内核',
-            # 四个板块名已经在下面那排色点里了，正文不再复述一遍 —— 否则
-            # 一行字被 ellipsis() 截成半句，白白浪费一行。
-            sub='四大板块共享同一个云智算内核，为企业提供私有化的 AI 智算平台'
-                '与云管理能力。',
+            kicker='私有化 AI 算力与 Token 运营',
+            title='晓石 Rune AI 智算平台',
+            sub='统一纳管英伟达与国产异构算力，一站式交付训推、加密资产、AI 网关与多租户结算。',
             accent=BLOG_ACCENT,
             dots=dots,
         ), size=(OG_W, OG_H)))
@@ -405,9 +402,9 @@ def build_cards():
         name='og-default-en', out=seo.DEFAULT_OG_IMAGE_EN, kind='en',
         html=card_html(
             brand=seo.SITE_NAME_EN,
-            kicker='Private AI Platform · On-Premises',
-            title='Rune Harness Cloud AI Core',
-            sub='Four cloud-native modules unified on one private AI compute foundation.',
+            kicker='Private AI Compute & Token Ops',
+            title='Rune AI Platform 2.0',
+            sub='Heterogeneous GPU/NPU pooling, PD-disaggregated LLM serving, encrypted vaults & unified billing.',
             accent=BLOG_ACCENT,
             dots=dots_en,
         ), size=(OG_W, OG_H)))

@@ -807,3 +807,34 @@ html:not(.js-ready) [style*="opacity: 0"] { opacity: 1 !important; transform: no
   .tf-nav-frame .gap-6 { gap: .6rem; }
   .tf-nav-frame .tf-button { padding: .52rem .85rem; }
 }
+
+/* 首页底部收尾 CTA 右栏双入口（替换原无后端的静态邮箱输入框）。 */
+.tf-home-cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .85rem;
+  margin-top: 1.25rem;
+}
+.tf-home-cta-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  padding: .68rem 1.15rem;
+  border: 1px solid rgba(255, 255, 255, .16);
+  border-radius: var(--pxs-radius-xxs);
+  background: rgba(255, 255, 255, .05);
+  color: rgba(255, 255, 255, .88);
+  font-family: var(--font-mono);
+  font-size: .82rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: border-color var(--tf-nav-hover) var(--motion-ease-out),
+              background-color var(--tf-nav-hover) var(--motion-ease-out),
+              color var(--tf-nav-hover) var(--motion-ease-out);
+}
+.tf-home-cta-link:hover {
+  border-color: rgba(255, 255, 255, .38);
+  background: rgba(255, 255, 255, .11);
+  color: #fff;
+}

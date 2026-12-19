@@ -10,17 +10,17 @@ All products are engineered in Golang for 100% on-premises or air-gapped private
 
 ## Core Products (EN / 中文)
 
-- [Rune AI Compute](https://www.poxiaoshi.cn/en/products/rune/) ([中文](https://www.poxiaoshi.cn/products/rune/)): Multi-tenant AI control plane: clusters, workspaces, resource flavors, quotas, and inference service registration on Kubernetes. / 多租户 AI 平台控制面：集群、工作空间、资源规格、配额与推理服务注册。
-- [Moha Asset Registry](https://www.poxiaoshi.cn/en/products/moha/) ([中文](https://www.poxiaoshi.cn/products/moha/)): Private AI asset registry unifying metadata, Git/LFS versioning, OCI images, and envelope encryption for models, datasets, images, and Spaces. / 私有化 AI 资产仓库：模型、数据集、镜像与 Space 的统一元数据与版本治理。
-- [AIRouter AI Gateway](https://www.poxiaoshi.cn/en/products/ai-router/) ([中文](https://www.poxiaoshi.cn/products/ai-router/)): Enterprise AI aggregation gateway for OpenAI/Claude protocol translation, policy routing, quota rate limiting, and per-call token metering. / AI聚合网关：协议翻译、策略路由、配额限流与用量计量，收口所有模型调用。
-- [BOSS Operations](https://www.poxiaoshi.cn/en/products/boss/) ([中文](https://www.poxiaoshi.cn/products/boss/)): AI compute center operations console aggregating tenant onboarding, quota watermarks, gateway quality, assets, and usage metering. / 智算中心运营控制台：租户、配额、网关运营、资产与审计的跨域值班视图。
+- [Rune AI Compute](https://www.poxiaoshi.cn/en/products/rune/) ([中文](https://www.poxiaoshi.cn/products/rune/)): Heterogeneous GPU/NPU pooling and LLM training & inference platform supporting vGPU slicing, PD-disaggregated serving, and node data warmup. / 异构 GPU/国产 NPU 算力池化与大模型训推平台：支持整卡/虚拟化切分、PD 分离高并发推理与节点数据预热。
+- [Moha Asset Registry](https://www.poxiaoshi.cn/en/products/moha/) ([中文](https://www.poxiaoshi.cn/products/moha/)): Private AI model and dataset vault with air-gapped open-source mirror sync, KMS-backed encrypted model execution, and full version lineage. / 私有化 AI 模型与语料资产仓：支持内网离线开源镜像同步、国密/KMS 模型加密运行与全链路版本溯源。
+- [AIRouter AI Gateway](https://www.poxiaoshi.cn/en/products/ai-router/) ([中文](https://www.poxiaoshi.cn/products/ai-router/)): Enterprise OpenAI/Claude-compatible LLM gateway with automatic channel failover, departmental token quota plans, guardrails, and Tool Call telemetry. / 企业级 AI 聚合网关：业务零改代码兼容 OpenAI/Claude，支持多渠道故障自动切流、部门套餐配额与 Tool Call 监控。
+- [BOSS Operations](https://www.poxiaoshi.cn/en/products/boss/) ([中文](https://www.poxiaoshi.cn/products/boss/)): Turnkey AI compute center operations and billing console: OEM white-labeling, multi-tenant quota approvals, and unified GPU/NPU + token SKU billing. / 智算中心建运一体与商业结算后台：支持专属 OEM 品牌、多租户异构配额审批及算力 SKU 与网关 Token 统一计量出账。
 
 ## Buyer Scenarios & Solutions (EN / 中文)
 
 - [Solutions Overview](https://www.poxiaoshi.cn/en/solutions/) ([中文解决方案](https://www.poxiaoshi.cn/solutions/)): Procurement-aligned guides for AI compute centers, enterprise LLM gateways, and regulated AI workloads.
-- [AI Compute Center Operations — BOSS](https://www.poxiaoshi.cn/en/solutions/compute-center-ops/) ([中文](https://www.poxiaoshi.cn/solutions/compute-center-ops/)): Year-round AI compute center operations often stall on three bottlenecks: onboarding tenants, slicing quotas, and reconciling monthly statements.
-- [Enterprise AI Gateway — AIRouter](https://www.poxiaoshi.cn/en/solutions/enterprise-ai-gateway/) ([中文](https://www.poxiaoshi.cn/solutions/enterprise-ai-gateway/)): When enterprise applications call both self-hosted cluster inference and external cloud LLMs, API keys scatter, protocols diverge, and rate limits fragment.
-- [Government & Enterprise AI — Rune](https://www.poxiaoshi.cn/en/solutions/gov-ai-training-inference/) ([中文](https://www.poxiaoshi.cn/solutions/gov-ai-training-inference/)): Public-sector and regulated enterprise teams adopting foundation models share a concrete requirement: a governed training and inference pool where jobs can be submitted, quotas remain visible, workspaces stay isolated, and the entire stack ships on-premises or air-gapped.
+- [AI Compute Center Operations — BOSS](https://www.poxiaoshi.cn/en/solutions/compute-center-ops/) ([中文](https://www.poxiaoshi.cn/solutions/compute-center-ops/)): Turn multi-cluster GPU/NPU hardware investments into governed compute leasing and commercial LLM token services with unified billing.
+- [Enterprise AI Gateway — AIRouter](https://www.poxiaoshi.cn/en/solutions/enterprise-ai-gateway/) ([中文](https://www.poxiaoshi.cn/solutions/enterprise-ai-gateway/)): Unify on-premises and cloud LLMs behind one OpenAI/Claude-compatible checkpoint with automatic failover, quota governance, and Agent telemetry.
+- [Government & Enterprise AI — Rune](https://www.poxiaoshi.cn/en/solutions/gov-ai-training-inference/) ([中文](https://www.poxiaoshi.cn/solutions/gov-ai-training-inference/)): Deploy foundation models inside air-gapped private data centers across heterogeneous GPUs/NPUs with PD-disaggregated serving and KMS model encryption.
 
 ## Product Definitions & Company (EN / 中文)
 

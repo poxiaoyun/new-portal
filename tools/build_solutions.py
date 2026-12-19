@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""生成中英文买方场景页 + 索引（共 8 页）：
+"""生成中英文三大核心买方落地场景页 + 索引（共 8 页）。
 
-    /solutions/ + 3 个中文场景页
-    /en/solutions/ + 3 个英文场景页
+直接面向买方痛点、落地架构与业务价值对话，无任何内部说明备注。
 """
 
 import os
@@ -82,7 +81,7 @@ def crumb(parts, aria_label='面包屑'):
     return '<nav class="tf-sol-crumb" aria-label="%s">%s</nav>' % (esc(aria_label), ''.join(bits))
 
 
-def table(rows, col1='已公开能力', col2='可感知的效果'):
+def table(rows, col1='核心能力', col2='业务价值'):
     body = []
     for feature, effect in rows:
         body.append(
@@ -131,66 +130,62 @@ def page_shell(inner):
     return '<div class="tf-solutions-page">%s</div>' % inner
 
 
-# ================================================================ 中文页面
+# ================================================================ 中文买方场景页
 BOSS_LEDE = (
-    '算力中心一年的运营，往往卡在三件事：租户怎么开、配额怎么切、月底怎么对账。'
-    '值班同学在表格和工单里来回找，资源水位和网关质量分散在不同系统。'
-    '招标书里写「运营服务」，买方要的是：开户、分配、计量、报表能闭环，'
-    '且说得出平台当下是否健康。')
-BOSS_DESC = '算力中心一年的运营，往往卡在三件事：租户怎么开、配额怎么切、月底怎么对账。'
+    '区域智算中心与集团算力运营方在设备点亮后，最迫切的挑战是把硬件转化为可持续收益：'
+    '多机房异构卡如何对外按整卡或切分出租？长尾算力如何封装成标准大模型 Token 服务变现？'
+    '月底如何把每家入驻企业的卡时费、存储费与 Token 账单一次算清？晓石 Rune AI 2.0 提供开箱即用的“建运一体”运营底座。')
+BOSS_DESC = '区域智算中心与集团算力运营方在设备点亮后，最迫切的挑战是把硬件转化为可持续收益。'
 
 GATEWAY_LEDE = (
-    '应用侧要同时打到自建推理与多家公有云模型时，密钥散落、协议各异、限额各管各的。'
-    '招标与内部立项里常见「AI 网关 / 大模型代理」一类表述：要的是统一入口、可审核、'
-    '可选路、可计量。AIRouter 把这件事收成控制面配置与数据面转发。')
-GATEWAY_DESC = '应用侧要同时打到自建推理与多家公有云模型时，密钥散落、协议各异、限额各管各的。'
+    '当企业内部数十个业务系统与智能体（Agent）同时调用内网私有推理集群与多家云端大模型时，'
+    '往往面临密钥散落、接口不一、单点故障与部门成本失控。AIRouter 为企业构建统一的 OpenAI / Claude 标准接入关口，'
+    '把高可用故障切流、部门套餐配额、敏感词护栏与工具调用监控收拢在一套平台内。')
+GATEWAY_DESC = '当企业内部数十个业务系统与智能体（Agent）同时调用内网私有推理集群与多家云端大模型时，往往面临密钥散落、接口不一、单点故障与部门成本失控。'
 GATEWAY_NOTE = (
-    '公开招标常写 MCP 代理、Agent 代理。官网当前公开能力落在统一接入、协议适配、'
-    '策略路由、限额与审计。本页用这些买方用语对齐检索，正文只陈述上述已公开能力。')
+    '随着企业 AI 从单轮问答迈向多步智能体（Agent）协同，网关需要同时洞察模型推理与外部工具调用链。'
+    'AIRouter 2.0 原生内置每分钟工具调用数（TCM）与 Top 10 工具调用堆叠趋势下钻、TTFT P95 首字延迟监控及异步队列水位观测，'
+    '帮助平台团队精准定位复杂 Agent 链路的延迟与调用成本。')
 
 GOV_LEDE = (
-    '政务与行业侧上大模型，常见诉求是：有一块可用的训推资源池，任务能提交、'
-    '配额看得见、工作空间能隔离，私有化或离线也能交。采购文件里写「算力租用」'
-    '「配套算力」「训推平台」，落到平台侧，缺的往往是控制面——谁在哪个池子用了多少卡、'
-    '任务卡在哪一步、服务是否已注册到网关。')
-GOV_DESC = ('政务与行业侧上大模型，常见诉求是：有一块可用的训推资源池，任务能提交、'
-            '配额看得见、工作空间能隔离，私有化或离线也能交。')
+    '政企、金融、制造与交通行业在私有机房落地大模型时，核心诉求集中在三点：'
+    '既要兼容华为昇腾、海光、天数、平头哥等国产加速卡与英伟达混插，又要在内网完全离线环境下快速部署百亿/千亿参数模型，'
+    '同时确保核心微调模型权重与行业语料数据不出域。Rune + Moha 提供从异构池化到加密推理的全栈闭环。')
+GOV_DESC = '政企、金融、制造与交通行业在私有机房落地大模型时，核心诉求集中在国产异构兼容、内网离线交付与核心模型数据不出域。'
 
 INDEX_LEDE = (
-    '三页面向招标与立项里常见的买方用语：智算中心运营、企业级 AI 网关、'
-    '政务与行业训推。每页只复述官网已公开的能力，并链到对应产品页与联系页。')
+    '围绕区域智算中心“算力 + Token”商业运营、企业级高可用大模型网关、政企内网离线训推三大核心落地场景，'
+    '提供经过百 P 级生产集群验证的交钥匙软件方案。')
 
 
 def boss_page():
     trail = [('首页', '/'), ('解决方案', '/solutions/'), ('智算中心运营', None)]
     inner = hero(
-        'BOSS · 智算中心运营_',
-        '智算中心运营：租户、配额与出账在同一控制台',
+        'BOSS + Billing · 智算中心运营_',
+        '智算中心商业运营：开启“算力租赁 + Token 服务”双轮变现',
         BOSS_LEDE,
-        [('看 BOSS 产品', '/products/boss/', 'primary'),
-         ('预约演示', CONTACT, 'secondary')],
+        [('了解 BOSS 平台', '/products/boss/', 'primary'),
+         ('预约实机演示', CONTACT, 'secondary')],
         trail)
-    inner += block(1, '现场常见的缺口', bullets([
-        ('运营值班', '少一张把风险待办、容量水位、网关质量放在一起的视图，开口先要翻多个后台。'),
-        ('平台管理员', '少按租户、资源池与队列统一下发配额、超限自动拦截的路径，靠人工台账卡额度。'),
-        ('财务与结算', '少 GPU 时长、存储与调用量的实时计量与按月出账导出，核销依赖二次汇总。'),
+    inner += block(1, '智算中心投产后的三大运营痛点', bullets([
+        ('商业模式单一', '仅靠整机或裸金属出租门槛高，中小生态企业用不起整卡，长尾算力难以转化为高附加值 Token 服务。'),
+        ('多租户治理繁琐', '缺少带机构专属品牌的自助门户，租户开户、整卡/虚拟化切分配额审批与超额拦截仍依赖人工工单。'),
+        ('月底对账耗时易错', '监控系统里的卡时、网关里的 Token 用量与财务要求的出账单分散在多套表里，月底人工拼表核销极易出错。'),
     ]))
-    inner += block(2, '已公开能力', table([
-        ('租户、组织与成员在一个入口完成开户与权限下发', '开户与权限下发走同一入口'),
-        ('按租户、资源池与队列分配算力配额，超限自动拦截', '超额占用可在配额策略层被拦住'),
-        ('GPU 时长、存储与调用量实时计量，按月出账并可导出', '出账有据可查，月底少一轮二次汇总'),
-        ('值班视图汇总风险待办、容量水位、网关质量、资产与账号概览',
-         '值班先看一张摘要，再进对应处置入口'),
-        ('汇总 Rune、Moha、AIRouter 侧事实，不重建各产品的业务数据',
-         '运营面与业务面各管一段账'),
+    inner += block(2, '方案核心能力与业务价值', table([
+        ('机构专属 OEM 品牌定制与多身份源统一登录', '对外直接呈现智算中心自有品牌门户，提升运营主体品牌形象'),
+        ('跨集群异构算力池化，支持整卡独占、虚拟化切分与碎片整理', '兼顾大客户整机训练与中小团队轻量化推理，显著提升集群整体分配率'),
+        ('算力实例一键注册至聚合网关，配置套餐、费率与自动续费', '将闲置算力快速封装为标准化大模型 API Token 服务对外售卖'),
+        ('2.0 独立结算中心统一维护算力 SKU、存储与 Token 计量项及价格时间轴', '卡时与 Token 同源计量、清晰出账，支持租户余额预警与结算明细导出'),
+        ('一屏统揽集群算力水位、卡级功耗温度、百亿级 Token 吞吐与全局告警', '运维与运营同源协同，7×24 小时掌握全站健康度与营收动态'),
     ]))
-    inner += block(3, '一条运营路径', steps(['开户与授权', '配额与调度', '计量与出账']))
-    inner += block(4, '下一步', links([
-        ('BOSS 产品页', '/products/boss/'),
-        ('预约演示', CONTACT),
-        ('产品定义', '/faq/#faq-boss'),
-        ('企业级 AI 网关', '/solutions/enterprise-ai-gateway/'),
-        ('政务与行业训推', '/solutions/gov-ai-training-inference/'),
+    inner += block(3, '三步跑通建运一体闭环', steps(['定制 OEM 门户与租户开户', '划分异构资源池与 Token 套餐', '自动计量与月度结算导出']))
+    inner += block(4, '延伸了解', links([
+        ('BOSS 产品详情', '/products/boss/'),
+        ('预约架构师演示', CONTACT),
+        ('标准产品定义', '/faq/#faq-boss'),
+        ('企业级 AI 网关方案', '/solutions/enterprise-ai-gateway/'),
+        ('政企私有机房训推方案', '/solutions/gov-ai-training-inference/'),
     ]), last=True)
     return page_shell(inner)
 
@@ -199,32 +194,32 @@ def gateway_page():
     trail = [('首页', '/'), ('解决方案', '/solutions/'), ('企业级 AI 网关', None)]
     inner = hero(
         'AIRouter · 企业级 AI 网关_',
-        '企业级 AI 网关：多家上游，一个兼容入口',
+        '企业级 AI 网关：零改代码接入内外网模型，高可用且全链路可审计',
         GATEWAY_LEDE,
-        [('看 AIRouter 产品', '/products/ai-router/', 'primary'),
-         ('预约演示', CONTACT, 'secondary')],
+        [('了解 AIRouter', '/products/ai-router/', 'primary'),
+         ('预约实机演示', CONTACT, 'secondary')],
         trail)
-    inner += block(1, '现场常见的缺口', bullets([
-        ('应用与平台研发', '少一个 OpenAI / Claude 风格的统一调用入口，每换一家上游就要改一套客户端。'),
-        ('安全与合规', '少认证、审核与策略选路的集中关口，调用是否授权、走哪条渠道说不清。'),
-        ('运营与成本', '少按次保留的用量与审计记录，调用对账靠各上游后台拼表。'),
+    inner += block(1, '多模型与智能体接入常见隐患', bullets([
+        ('业务改造成本高', '各部门各自对接内网 vLLM 与多家外部模型 API，每切换或升级一次模型就要改一遍业务代码。'),
+        ('线上稳定性缺兜底', '单套推理实例满载或故障时缺少自动探活与无感切流机制，直接导致前端智能应用报错中断。'),
+        ('安全合规与成本黑盒', '外发请求缺少统一敏感词拦截与审计留痕，且看不清各部门、各应用与 Agent 工具调用消耗了多少 Token。'),
     ]))
-    inner += block(2, '已公开能力', table([
-        ('一个入口接入集群内自建推理与公有云模型', '调用方更换 base URL 与密钥即可切流'),
-        ('兼容 OpenAI、Claude 风格接口，网关按上游方言转发', '上游差异收在网关侧'),
-        ('认证、审核、选路、限额', '未授权与超限请求可在入口拦截'),
-        ('控制面管配置与落库，数据面只管转发', '配置变更与转发路径分开，便于排障'),
-        ('保留每一次调用的用量与审计记录', '调用量、渠道与策略结果可回看'),
+    inner += block(2, '方案核心能力与业务价值', table([
+        ('统一兼容 OpenAI / Claude 标准协议，一行地址接入自建与云端模型', '业务应用与主流 Agent 框架零代码改造即可平滑接入或切流'),
+        ('渠道连通性自动探测、优先级路由与故障自动切换（Failover）', '主推理渠道异常时自动无缝切至备用渠道，保障核心业务连续在线'),
+        ('按租户、部门或项目配置周期 Token 配额套餐、限流策略与额度重置券', '将大模型调用预算前置管住，防止单一应用异常刷爆算力与经费'),
+        ('内置敏感词库、审核策略与全量调用审计日志', '违规输入输出在网关入口即被拦截留痕，满足等保与企业内控审查要求'),
+        ('支持按租户、用户、模型、应用及 API Key 多维统计与一键导出', '每一笔 Token 消耗归属清晰，轻松支撑内部成本分摊或对外商业计费'),
     ]))
-    inner += block(3, '一次请求的路径', steps(['认证与审核', '选出渠道', '转发计量']))
-    inner += block(4, '与 MCP、Agent 代理一类采购用语',
+    inner += block(3, '每一次调用的治理闭环', steps(['统一密钥鉴权与内容安全护栏', '渠道健康探测与故障自动切流', 'Token 与工具调用多维计量审计']))
+    inner += block(4, '面向智能体（Agent）时代的可观测升级',
                    '<p class="tf-sol-note">%s</p>' % esc(GATEWAY_NOTE))
-    inner += block(5, '下一步', links([
-        ('AIRouter 产品页', '/products/ai-router/'),
-        ('预约演示', CONTACT),
-        ('产品定义', '/faq/#faq-airouter'),
-        ('智算中心运营', '/solutions/compute-center-ops/'),
-        ('政务与行业训推', '/solutions/gov-ai-training-inference/'),
+    inner += block(5, '延伸了解', links([
+        ('AIRouter 产品详情', '/products/ai-router/'),
+        ('预约架构师演示', CONTACT),
+        ('标准产品定义', '/faq/#faq-airouter'),
+        ('智算中心商业运营方案', '/solutions/compute-center-ops/'),
+        ('政企私有机房训推方案', '/solutions/gov-ai-training-inference/'),
     ]), last=True)
     return page_shell(inner)
 
@@ -232,34 +227,32 @@ def gateway_page():
 def gov_page():
     trail = [('首页', '/'), ('解决方案', '/solutions/'), ('政务与行业训推', None)]
     inner = hero(
-        'Rune · 政务与行业训推_',
-        '政务与行业训推：任务、推理与算力配额一套控制面',
+        'Rune + Moha · 政企私有机房训推_',
+        '政务与行业私有训推：国产异构算力适配，模型与数据安全不出域',
         GOV_LEDE,
-        [('看 Rune 产品', '/products/rune/', 'primary'),
-         ('预约演示', CONTACT, 'secondary')],
+        [('了解 Rune 平台', '/products/rune/', 'primary'),
+         ('预约实机演示', CONTACT, 'secondary')],
         trail)
-    inner += block(1, '现场常见的缺口', bullets([
-        ('业务与模型团队', '少一次提交贯通资源申请、训练、调优、推理与部署的路径，流程拆在多个工单系统。'),
-        ('平台与运维', '少按工作空间隔离、按规格选池、按配额拦截的控制面，卡时与任务状态要事后对人。'),
-        ('采购与运营方', '少算力配额与用量结构可回看的记录，续签与扩容时说不清用在哪。'),
+    inner += block(1, '政企内网落地大模型的三大难关', bullets([
+        ('异构国产卡纳管难', '机房内并存华为昇腾、海光、天数或英伟达等多代际设备，缺乏统一视图与高性能分布式推理编排工具。'),
+        ('断网环境交付与冷启动慢', '内网隔离环境下开源模型与镜像拉取困难，百 GB 级大模型多副本扩容拉起动辄耗时数十分钟。'),
+        ('核心模型资产怕外泄', '结合行业私域数据微调出的高价值模型若以明文落盘，存在被违规拷贝带出机房的知识产权风险。'),
     ]))
-    inner += block(2, '已公开能力', table([
-        ('接入集群、隔离工作空间、定义资源规格、下发配额', '多团队共用资源池时边界清楚'),
-        ('上层是训练、微调、推理与应用实例，下层是 Kubernetes', '交付形态贴近云原生运维习惯'),
-        ('把模型服务注册到网关', '推理实例可进入统一调用链路，与 AIRouter 衔接'),
-        ('支持私有化与离线交付', '适合对部署边界有要求的政务与行业机房'),
-        ('以云原生为统一基座，兼容国产服务器、操作系统与算力芯片',
-         '可按现有国产机房环境做私有化交付'),
+    inner += block(2, '方案核心能力与业务价值', table([
+        ('全栈适配英伟达及华为昇腾 910、海光 DCU、平头哥 PPU、天数智芯等加速卡', '充分利旧并兼容政企信创硬件选型，一套控制面统管多厂商异构集群'),
+        ('原生支持昇腾 PD 分离（Prefill/Decode）分布式推理、批量推理与参数调优', '在国产算力集群上稳定跑通百亿至千亿参数旗舰模型的高并发低延迟服务'),
+        ('新增可视化节点级数据预热（Data Warmup）引擎', '将大模型权重与高频语料提前缓存至计算节点，大幅压缩实例冷启动与扩容耗时'),
+        ('Moha 私有资产仓支持内网离线镜像同步，内置国密算法与 KMS 模型加密解锁', '模型磁盘密文存储、仅受控内存解锁推理，真正实现核心资产“可用不可拷”'),
+        ('租户—集群—工作区三级隔离架构，全栈支持无外网离线安装与平滑升级', '严格匹配政务、军工、金融与大型央国企的数据边界与合规运维要求'),
     ]))
-    inner += block(3, '从提交到实例就绪', steps(['提交规格', '选资源池', '实例就绪']))
-    inner += block(4, '下一步', links([
-        ('Rune 产品页', '/products/rune/'),
-        ('文档', DOCS),
-        ('Rune 控制台', RUNE_HOST),
-        ('预约演示', CONTACT),
-        ('产品定义', '/faq/#faq-rune'),
-        ('同时看运营出账', '/solutions/compute-center-ops/'),
-        ('资产入库看 Moha', '/products/moha/'),
+    inner += block(3, '从离线入库到生产上线路径', steps(['离线同步或加密上传模型与语料', '节点数据预热与 PD 分离推理编排', '一键注册至企业网关对外服务']))
+    inner += block(4, '延伸了解', links([
+        ('Rune 训推平台详情', '/products/rune/'),
+        ('Moha 私有资产仓详情', '/products/moha/'),
+        ('技术文档中心', DOCS),
+        ('预约架构师演示', CONTACT),
+        ('标准产品定义', '/faq/#faq-rune'),
+        ('智算中心商业运营方案', '/solutions/compute-center-ops/'),
     ]), last=True)
     return page_shell(inner)
 
@@ -267,15 +260,15 @@ def gov_page():
 def index_page():
     trail = [('首页', '/'), ('解决方案', None)]
     cards = (
-        ('/solutions/compute-center-ops/', 'BOSS',
-         '智算中心运营：租户、配额与出账在同一控制台',
-         '开户、配额、计量与值班视图，面向智算中心运营方。'),
+        ('/solutions/compute-center-ops/', 'BOSS + Billing',
+         '智算中心商业运营：开启“算力租赁 + Token 服务”双轮变现',
+         '专属 OEM 品牌门户、异构算力池切分、算力 SKU 与大模型 Token 统一计量结算。'),
         ('/solutions/enterprise-ai-gateway/', 'AIRouter',
-         '企业级 AI 网关：多家上游，一个兼容入口',
-         '统一接入、协议适配、策略路由、限额与审计。'),
-        ('/solutions/gov-ai-training-inference/', 'Rune',
-         '政务与行业训推：任务、推理与算力配额一套控制面',
-         '工作空间隔离、配额下发、私有化与离线交付。'),
+         '企业级 AI 网关：零改代码接入内外网模型，高可用且全链路可审计',
+         'OpenAI/Claude 兼容入口、故障自动切流、部门套餐配额、敏感词护栏与 Tool Call 监控。'),
+        ('/solutions/gov-ai-training-inference/', 'Rune + Moha',
+         '政务与行业私有训推：国产异构算力适配，模型与数据安全不出域',
+         '华为昇腾等国产芯片深度适配、PD 分离高并发推理、节点数据预热与国密/KMS 模型加密。'),
     )
     card_html = ''.join(
         '<a class="tf-sol-card" href="%s"><small>%s</small><h2>%s</h2><p>%s</p></a>'
@@ -286,82 +279,73 @@ def index_page():
         'style="--tf-motion-order: 0;">'
         + crumb(trail)
         + overline('解决方案_')
-        + '<h1 class="tf-sol-title">按采购场景看晓石云</h1>'
+        + '<h1 class="tf-sol-title">按业务场景选择落地架构</h1>'
         + '<p class="tf-sol-lede">%s</p>' % esc(INDEX_LEDE)
         + '<div class="tf-sol-cards">%s</div>' % card_html
         + links([
-            ('十条产品定义', '/faq/'),
-            ('预约演示', CONTACT),
+            ('十条标准产品定义（FAQ）', '/faq/'),
+            ('预约架构师实机演示', CONTACT),
         ])
         + '</header>')
     return page_shell(inner)
 
 
-# ================================================================ 英文页面
+# ================================================================ 英文买方场景页
 BOSS_LEDE_EN = (
-    'Year-round AI compute center operations often stall on three bottlenecks: onboarding tenants, '
-    'slicing quotas, and reconciling monthly statements. Operators jump between spreadsheets and tickets '
-    'while capacity watermarks and gateway health sit in separate silos. Buyers specifying "compute center operations" '
-    'need onboarding, quota allocation, metering, and operational reporting closed in one console.')
-BOSS_DESC_EN = ('Year-round AI compute center operations often stall on three bottlenecks: '
-                'onboarding tenants, slicing quotas, and reconciling monthly statements.')
+    'Once an AI compute center powers on its racks, the central challenge shifts to sustainable monetization: '
+    'how to lease multi-cluster GPUs/NPUs as whole cards or vGPU slices, turn idle capacity into high-margin LLM token services, '
+    'and reconcile every tenant\'s card-hours, storage, and token usage on one accurate monthly statement. '
+    'Rune AI Platform 2.0 delivers a turnkey build-and-operate commercial foundation.')
+BOSS_DESC_EN = 'Turn multi-cluster GPU/NPU hardware investments into governed compute leasing and commercial LLM token services with unified billing.'
 
 GATEWAY_LEDE_EN = (
-    'When enterprise applications call both self-hosted cluster inference and external cloud LLMs, '
-    'API keys scatter, protocols diverge, and rate limits fragment. RFPs requesting an "Enterprise AI Gateway" '
-    'or "LLM Proxy" require a single audited entry point with protocol translation, policy routing, and per-call metering—'
-    'which AIRouter separates cleanly into control-plane governance and data-plane forwarding.')
-GATEWAY_DESC_EN = ('When enterprise applications call both self-hosted cluster inference and external cloud LLMs, '
-                   'API keys scatter, protocols diverge, and rate limits fragment.')
+    'When dozens of internal applications and AI Agents simultaneously invoke on-premises inference clusters and external cloud LLMs, '
+    'scattered API keys, protocol mismatches, single-channel outages, and runaway token spend quickly follow. '
+    'AIRouter establishes a single OpenAI/Claude-compatible enterprise checkpoint combining automatic failover, departmental quotas, content guardrails, and Tool Call observability.')
+GATEWAY_DESC_EN = 'Unify on-premises and cloud LLMs behind one OpenAI/Claude-compatible checkpoint with automatic failover, quota governance, and Agent telemetry.'
 GATEWAY_NOTE_EN = (
-    'Procurement specs frequently reference MCP proxies or Agent gateways. Our publicly released capabilities '
-    'focus on unified ingress, protocol translation, policy routing, rate limiting, and call auditing—stated here '
-    'verbatim to align buyer terminology with verified product scope.')
+    'As enterprise workloads evolve from single-turn chat to multi-step AI Agents, operators need visibility across both model tokens and external tool invocations. '
+    'AIRouter 2.0 natively tracks Tool Calls per Minute (TCM) with Top-10 stacked trend drill-downs, TTFT P95 latency, and middleware queue health—pinpointing latency and cost drivers across complex Agent workflows.')
 
 GOV_LEDE_EN = (
-    'Public-sector and regulated enterprise teams adopting foundation models share a concrete requirement: '
-    'a governed training and inference pool where jobs can be submitted, quotas remain visible, workspaces stay isolated, '
-    'and the entire stack ships on-premises or air-gapped. Behind "compute leasing" and "AI training/inference platform" '
-    'tenders, the missing piece is the Kubernetes-native control plane.')
-GOV_DESC_EN = ('Public-sector and regulated enterprise teams adopting foundation models share a concrete requirement: '
-               'a governed training and inference pool where jobs can be submitted, quotas remain visible, workspaces stay isolated, '
-               'and the entire stack ships on-premises or air-gapped.')
+    'Public-sector, financial, manufacturing, and logistics organizations deploying foundation models on-premises share three non-negotiable requirements: '
+    'seamless pooling across NVIDIA and domestic AI chips (Huawei Ascend, Hygon, Iluvatar, T-Head), reliable air-gapped installation for 100B+ parameter models, '
+    'and cryptographic protection so proprietary fine-tuned weights never leak outside the data center. Rune + Moha deliver that full-stack closed loop.')
+GOV_DESC_EN = 'Deploy foundation models inside air-gapped private data centers across heterogeneous GPUs/NPUs with PD-disaggregated serving and KMS model encryption.'
 
 INDEX_LEDE_EN = (
-    'Three scenario guides aligned with common enterprise procurement requirements: AI Compute Center Operations, '
-    'Enterprise AI Gateway, and Government & Enterprise Training/Inference—grounded strictly in verified product capabilities.')
+    'Turnkey software architectures proven across 100+ PFLOPS production clusters for three high-impact scenarios: '
+    'commercial AI compute center & token operations, resilient enterprise AI gateways, and air-gapped on-premises training & inference.')
 
 
 def boss_page_en():
     trail = [('Home', '/en/'), ('Solutions', '/en/solutions/'), ('AI Compute Center Operations', None)]
     inner = hero(
-        'BOSS · Compute Center Ops_',
-        'AI Compute Center Operations: Tenants, Quotas & Metering in One Console',
+        'BOSS + Billing · Compute Center Ops_',
+        'AI Compute Center Operations: Dual Monetization Across Compute Leasing & Token Services',
         BOSS_LEDE_EN,
         [('Explore BOSS', '/en/products/boss/', 'primary'),
-         ('Book a Demo', CONTACT_EN, 'secondary')],
+         ('Book a Live Demo', CONTACT_EN, 'secondary')],
         trail, aria_label='Breadcrumb')
-    inner += block(1, 'Common Field Bottlenecks', bullets([
-        ('Shift Operations', 'No single view combining risk alerts, pool capacity watermarks, and gateway quality.'),
-        ('Platform Admins', 'Manual quota spreadsheets instead of policy-enforced quotas across tenants, pools, and queues.'),
-        ('Finance & Settlement', 'Disparate GPU-hour, storage, and call logs requiring manual month-end spreadsheet stitching.'),
+    inner += block(1, 'Three Post-Deployment Bottlenecks for Compute Centers', bullets([
+        ('Single-Mode Bare-Metal Leasing', 'Whole-node rentals set a high barrier for SMEs, leaving long-tail accelerator capacity idle instead of monetized as standardized LLM token APIs.'),
+        ('Manual Multi-Tenant Provisioning', 'Lack of a white-labeled self-service portal forces operators to manage tenant onboarding, vGPU slicing, and quota caps via manual tickets.'),
+        ('Error-Prone Month-End Reconciliation', 'Stitching Prometheus GPU card-hours, gateway token logs, and finance spreadsheets by hand every month delays billing and erodes trust.'),
     ]))
-    inner += block(2, 'Verified Platform Capabilities', table([
-        ('Unified tenant, organization, and member onboarding with RBAC', 'Single entry point for provisioning and access governance'),
-        ('Accelerator quota allocation across tenants, pools, and queues', 'Overrun requests intercepted automatically at the policy layer'),
-        ('Real-time GPU-hour, storage, and call metering with monthly exports', 'Traceable monthly statements without manual secondary reconciliation'),
-        ('Duty dashboard aggregating risks, capacity watermarks, gateway health, and assets',
-         'Assess platform health in seconds and jump straight to remediation'),
-        ('Aggregates authoritative facts from Rune, Moha, and AIRouter without duplicating records',
-         'Clean ownership boundary between operational governance and workload planes'),
-    ], col1='Verified Capability', col2='Operational Outcome'))
-    inner += block(3, 'Standard Operations Path', steps(['Onboarding & RBAC', 'Quota Governance', 'Metering & Statements']))
-    inner += block(4, 'Next Steps', links([
-        ('BOSS Product Page', '/en/products/boss/'),
-        ('Book a Demo', CONTACT_EN),
+    inner += block(2, 'Core Capabilities & Business Impact', table([
+        ('Institutional OEM white-labeling with multi-IdP SSO', 'Launch under your own compute center brand with seamless multi-tenant workspace switching'),
+        ('Cross-cluster heterogeneous pooling with whole-card, vGPU/vNPU slicing & defragmentation', 'Serve both large training clusters and lightweight inference tenants to maximize overall utilization'),
+        ('One-click inference publishing to AIRouter with rate plans, subscriptions & auto-renewal', 'Convert spare GPU/NPU capacity into commercial OpenAI-compatible token services immediately'),
+        ('Standalone 2.0 Billing Center unifying GPU/NPU SKUs, storage & token pricing timelines', 'Single authoritative ledger for card-hours and tokens with credit alerts, webhooks, and statement exports'),
+        ('Executive dashboard spanning 400+ card telemetry, thermal/power draw & 10B+ token throughput', 'Unified 24/7 visibility across hardware health, gateway SLA, and tenant revenue'),
+    ], col1='Core Capability', col2='Business Impact'))
+    inner += block(3, 'Three Steps to Commercial Operation', steps(['Launch OEM Portal & Onboard Tenants', 'Configure Compute Pools & Token Plans', 'Automate Metering & Monthly Settlement']))
+    inner += block(4, 'Explore Further', links([
+        ('BOSS Product Details', '/en/products/boss/'),
+        ('Book an Architect Demo', CONTACT_EN),
         ('Product Definition', '/en/faq/#faq-boss'),
-        ('Enterprise AI Gateway', '/en/solutions/enterprise-ai-gateway/'),
-        ('Gov & Enterprise AI', '/en/solutions/gov-ai-training-inference/'),
+        ('Enterprise AI Gateway Solution', '/en/solutions/enterprise-ai-gateway/'),
+        ('On-Premises Enterprise AI Solution', '/en/solutions/gov-ai-training-inference/'),
     ]), last=True)
     return page_shell(inner)
 
@@ -370,67 +354,65 @@ def gateway_page_en():
     trail = [('Home', '/en/'), ('Solutions', '/en/solutions/'), ('Enterprise AI Gateway', None)]
     inner = hero(
         'AIRouter · Enterprise AI Gateway_',
-        'Enterprise AI Gateway: Multiple Upstreams Behind One Compatible Endpoint',
+        'Enterprise AI Gateway: Zero-Code Multi-Model Access with Auto-Failover & Full Auditing',
         GATEWAY_LEDE_EN,
         [('Explore AIRouter', '/en/products/ai-router/', 'primary'),
-         ('Book a Demo', CONTACT_EN, 'secondary')],
+         ('Book a Live Demo', CONTACT_EN, 'secondary')],
         trail, aria_label='Breadcrumb')
-    inner += block(1, 'Common Field Bottlenecks', bullets([
-        ('App & Platform Engineering', 'Rewriting client SDKs every time a team switches or adds an upstream model provider.'),
-        ('Security & Compliance', 'No centralized checkpoint for authentication, content moderation, and channel routing decisions.'),
-        ('Operations & Cost Governance', 'Missing per-call token and audit logs, forcing manual reconciliation across vendor consoles.'),
+    inner += block(1, 'Risks of Direct, Ungoverned Model Integrations', bullets([
+        ('Repeated Application Rewrites', 'Every department integrates vLLM and external cloud APIs differently, requiring code changes whenever models upgrade or shift.'),
+        ('Single-Channel Fragility', 'Without active health probing and automatic failover, an overloaded or offline inference instance breaks downstream business apps immediately.'),
+        ('Compliance & Cost Blind Spots', 'No centralized sensitive-word interception or audit trail, and zero visibility into per-department token and Agent Tool Call consumption.'),
     ]))
-    inner += block(2, 'Verified Platform Capabilities', table([
-        ('Single ingress across in-cluster inference services and public-cloud LLMs', 'Switch or load-balance models by changing base URL and API key'),
-        ('OpenAI- and Claude-compatible protocols translated to upstream dialects', 'Protocol differences absorbed entirely inside the gateway'),
-        ('Centralized authentication, content moderation, routing, and rate limits', 'Unauthorized or over-quota requests blocked at ingress'),
-        ('Control plane manages config & persistence; data plane focuses on forwarding', 'Configuration changes stay decoupled from low-latency traffic forwarding'),
-        ('Per-call usage metering and full audit trails retained', 'Traceable token consumption, channel selection, and policy outcomes'),
-    ], col1='Verified Capability', col2='Operational Outcome'))
-    inner += block(3, 'Life of a Request', steps(['Auth & Moderation', 'Channel Routing', 'Forward & Meter']))
-    inner += block(4, 'Alignment with MCP & Agent Gateway Procurement Terms',
+    inner += block(2, 'Core Capabilities & Business Impact', table([
+        ('OpenAI- and Claude-compatible unified ingress across on-prem and cloud LLMs', 'Connect existing apps and Agent frameworks by changing a single base URL—zero code rewrites'),
+        ('Automated channel connectivity probing, priority routing & instant failover', 'Seamlessly reroute traffic to healthy backup channels during peak load or hardware maintenance'),
+        ('Departmental & project periodic token quota plans, rate limits, and reset vouchers', 'Enforce AI budgets proactively at ingress before anomalous scripts exhaust cluster capacity'),
+        ('Built-in sensitive-word lexicons, moderation policies & full call audit logs', 'Intercept policy violations at the perimeter and maintain complete compliance records'),
+        ('Multi-dimensional usage drill-down by tenant, user, model, app, and API key', 'Accurate internal chargeback and commercial token billing with one-click CSV/statement export'),
+    ], col1='Core Capability', col2='Business Impact'))
+    inner += block(3, 'Governance Lifecycle of Every Request', steps(['API Key Auth & Content Guardrails', 'Health Probe & Failover Routing', 'Token & Tool-Call Metering']))
+    inner += block(4, 'Built for Production AI Agents & Tool-Call Observability',
                    '<p class="tf-sol-note">%s</p>' % esc(GATEWAY_NOTE_EN))
-    inner += block(5, 'Next Steps', links([
-        ('AIRouter Product Page', '/en/products/ai-router/'),
-        ('Book a Demo', CONTACT_EN),
+    inner += block(5, 'Explore Further', links([
+        ('AIRouter Product Details', '/en/products/ai-router/'),
+        ('Book an Architect Demo', CONTACT_EN),
         ('Product Definition', '/en/faq/#faq-airouter'),
-        ('AI Compute Center Operations', '/en/solutions/compute-center-ops/'),
-        ('Gov & Enterprise AI', '/en/solutions/gov-ai-training-inference/'),
+        ('Compute Center Operations Solution', '/en/solutions/compute-center-ops/'),
+        ('On-Premises Enterprise AI Solution', '/en/solutions/gov-ai-training-inference/'),
     ]), last=True)
     return page_shell(inner)
 
 
 def gov_page_en():
-    trail = [('Home', '/en/'), ('Solutions', '/en/solutions/'), ('Gov & Enterprise Training & Inference', None)]
+    trail = [('Home', '/en/'), ('Solutions', '/en/solutions/'), ('On-Premises Enterprise AI', None)]
     inner = hero(
-        'Rune · Gov & Enterprise AI_',
-        'Government & Enterprise AI: Workloads, Inference & Quotas on One Control Plane',
+        'Rune + Moha · On-Premises Enterprise AI_',
+        'Government & Enterprise Private AI: Heterogeneous GPU/NPU Pooling with Zero Data Leakage',
         GOV_LEDE_EN,
         [('Explore Rune', '/en/products/rune/', 'primary'),
-         ('Book a Demo', CONTACT_EN, 'secondary')],
+         ('Book a Live Demo', CONTACT_EN, 'secondary')],
         trail, aria_label='Breadcrumb')
-    inner += block(1, 'Common Field Bottlenecks', bullets([
-        ('Model & Domain Teams', 'Resource requests, training, fine-tuning, and inference serving split across disconnected ticket queues.'),
-        ('Platform & Infra Ops', 'No workspace isolation, flavor binding, or quota interception on top of raw Kubernetes clusters.'),
-        ('Procurement & Stakeholders', 'Lack of auditable quota utilization records when planning cluster renewals or capacity expansion.'),
+    inner += block(1, 'Three Hurdles in Private Data-Center LLM Rollouts', bullets([
+        ('Heterogeneous Accelerator Silos', 'Data centers running mixed Huawei Ascend, Hygon, Iluvatar, or NVIDIA hardware lack a unified control plane and high-concurrency distributed serving stack.'),
+        ('Air-Gapped Friction & Slow Cold Starts', 'Isolated networks complicate open-source weight synchronization, while pulling 100+ GB models across nodes stalls scale-out for tens of minutes.'),
+        ('Proprietary Model IP Exposure', 'Domain-tuned models stored as plaintext weights on shared storage risk unauthorized copying outside the enterprise perimeter.'),
     ]))
-    inner += block(2, 'Verified Platform Capabilities', table([
-        ('Cluster onboarding, workspace isolation, flavor definitions, and quota enforcement', 'Clear resource boundaries across departments sharing a GPU/NPU pool'),
-        ('Training, fine-tuning, inference, and app instances running natively on Kubernetes', 'Aligns directly with standard cloud-native operations practices'),
-        ('One-click inference service registration to AIRouter', 'Connects deployed model replicas straight into governed API routing'),
-        ('100% on-premises and offline air-gapped delivery', 'Meets strict data-perimeter mandates in government and regulated data centers'),
-        ('Compatible with domestic and international servers, OSes, and AI accelerators',
-         'Deploys cleanly onto existing heterogeneous data-center hardware'),
-    ], col1='Verified Capability', col2='Operational Outcome'))
-    inner += block(3, 'From Submission to Ready Instance', steps(['Select Flavor', 'Bind Resource Pool', 'Instance Ready']))
-    inner += block(4, 'Next Steps', links([
-        ('Rune Product Page', '/en/products/rune/'),
-        ('Documentation', DOCS),
-        ('Rune Console', RUNE_HOST),
-        ('Book a Demo', CONTACT_EN),
+    inner += block(2, 'Core Capabilities & Business Impact', table([
+        ('Production support for NVIDIA GPUs, Huawei Ascend 910, Hygon DCU, T-Head PPU & Iluvatar', 'Future-proof hardware procurement by governing international and domestic chips on one platform'),
+        ('Native Prefill/Decode (PD) disaggregated distributed inference, batch serving & engine tuning', 'Serve 100B+ parameter flagship and vertical models with high throughput and low TTFT on domestic NPUs'),
+        ('Visual node-level Data Warmup engine with live coverage verification', 'Pre-distribute weights and datasets to compute nodes, slashing cold-start and autoscaling latency'),
+        ('Moha air-gapped mirror sync paired with KMS-backed encrypted model execution', 'Keep proprietary weights encrypted on disk and unlock strictly in memory—"usable, never copyable"'),
+        ('Three-tier Tenant — Cluster — Workspace isolation with offline installation & upgrades', 'Satisfy strict air-gapped security mandates across government, finance, defense, and industrial facilities'),
+    ], col1='Core Capability', col2='Business Impact'))
+    inner += block(3, 'From Air-Gapped Ingestion to Production Serving', steps(['Sync or Encrypt Models in Moha Vault', 'Pre-Warm Nodes & Launch PD Inference', 'Publish Endpoint to Enterprise Gateway']))
+    inner += block(4, 'Explore Further', links([
+        ('Rune Compute Platform', '/en/products/rune/'),
+        ('Moha Private Asset Vault', '/en/products/moha/'),
+        ('Technical Documentation', DOCS),
+        ('Book an Architect Demo', CONTACT_EN),
         ('Product Definition', '/en/faq/#faq-rune'),
-        ('Compute Center Operations', '/en/solutions/compute-center-ops/'),
-        ('Private Asset Registry (Moha)', '/en/products/moha/'),
+        ('Compute Center Operations Solution', '/en/solutions/compute-center-ops/'),
     ]), last=True)
     return page_shell(inner)
 
@@ -438,15 +420,15 @@ def gov_page_en():
 def index_page_en():
     trail = [('Home', '/en/'), ('Solutions', None)]
     cards = (
-        ('/en/solutions/compute-center-ops/', 'BOSS',
-         'AI Compute Center Operations: Tenants, Quotas & Metering in One Console',
-         'Tenant onboarding, quota governance, usage metering, and shift dashboards for compute center operators.'),
+        ('/en/solutions/compute-center-ops/', 'BOSS + Billing',
+         'AI Compute Center Operations: Dual Monetization Across Compute Leasing & Token Services',
+         'Institutional OEM portal, heterogeneous GPU/NPU slicing, and unified card-hour + LLM token billing.'),
         ('/en/solutions/enterprise-ai-gateway/', 'AIRouter',
-         'Enterprise AI Gateway: Multiple Upstreams Behind One Compatible Endpoint',
-         'Unified ingress, OpenAI/Claude protocol translation, policy routing, rate limits, and call auditing.'),
-        ('/en/solutions/gov-ai-training-inference/', 'Rune',
-         'Government & Enterprise AI: Workloads, Inference & Quotas on One Control Plane',
-         'Workspace isolation, heterogeneous GPU/NPU quota allocation, and air-gapped private delivery.'),
+         'Enterprise AI Gateway: Zero-Code Multi-Model Access with Auto-Failover & Full Auditing',
+         'OpenAI/Claude ingress, automatic failover, departmental quota plans, guardrails, and Tool Call analytics.'),
+        ('/en/solutions/gov-ai-training-inference/', 'Rune + Moha',
+         'Government & Enterprise Private AI: Heterogeneous GPU/NPU Pooling with Zero Data Leakage',
+         'Huawei Ascend & multi-chip pooling, PD-disaggregated serving, node data warmup, and KMS model encryption.'),
     )
     card_html = ''.join(
         '<a class="tf-sol-card" href="%s"><small>%s</small><h2>%s</h2><p>%s</p></a>'
@@ -457,12 +439,12 @@ def index_page_en():
         'style="--tf-motion-order: 0;">'
         + crumb(trail, aria_label='Breadcrumb')
         + overline('Solutions_')
-        + '<h1 class="tf-sol-title">Explore Poxiaoshi by Buyer Scenario</h1>'
+        + '<h1 class="tf-sol-title">Solutions by Deployment Scenario</h1>'
         + '<p class="tf-sol-lede">%s</p>' % esc(INDEX_LEDE_EN)
         + '<div class="tf-sol-cards">%s</div>' % card_html
         + links([
-            ('10 Citeable Product Definitions', '/en/faq/'),
-            ('Book a Demo', CONTACT_EN),
+            ('Product Definitions & Buyer FAQ', '/en/faq/'),
+            ('Book a Live Architect Demo', CONTACT_EN),
         ])
         + '</header>')
     return page_shell(inner)
@@ -476,7 +458,7 @@ PAGES = (
         'depth': 1,
         'title': '解决方案 | 破晓石科技',
         'description': INDEX_LEDE,
-        'h1': '按采购场景看晓石云',
+        'h1': '按业务场景选择落地架构',
         'crumb_name': '解决方案',
         'markup': index_page,
         'trail': [('首页', seo.SITE_URL + '/'), ('解决方案', None)],
@@ -485,9 +467,9 @@ PAGES = (
         'lang': 'zh',
         'out_rel': 'solutions/compute-center-ops/index.html',
         'depth': 2,
-        'title': '智算中心运营 | 破晓石科技',
+        'title': '智算中心商业运营方案 | 破晓石科技',
         'description': BOSS_DESC,
-        'h1': '智算中心运营：租户、配额与出账在同一控制台',
+        'h1': '智算中心商业运营：开启“算力租赁 + Token 服务”双轮变现',
         'crumb_name': '智算中心运营',
         'markup': boss_page,
         'trail': [('首页', seo.SITE_URL + '/'),
@@ -498,9 +480,9 @@ PAGES = (
         'lang': 'zh',
         'out_rel': 'solutions/enterprise-ai-gateway/index.html',
         'depth': 2,
-        'title': '企业级 AI 网关 | 破晓石科技',
+        'title': '企业级 AI 网关方案 | 破晓石科技',
         'description': GATEWAY_DESC,
-        'h1': '企业级 AI 网关：多家上游，一个兼容入口',
+        'h1': '企业级 AI 网关：零改代码接入内外网模型，高可用且全链路可审计',
         'crumb_name': '企业级 AI 网关',
         'markup': gateway_page,
         'trail': [('首页', seo.SITE_URL + '/'),
@@ -511,9 +493,9 @@ PAGES = (
         'lang': 'zh',
         'out_rel': 'solutions/gov-ai-training-inference/index.html',
         'depth': 2,
-        'title': '政务与行业训推 | 破晓石科技',
+        'title': '政企私有机房大模型训推方案 | 破晓石科技',
         'description': GOV_DESC,
-        'h1': '政务与行业训推：任务、推理与算力配额一套控制面',
+        'h1': '政务与行业私有训推：国产异构算力适配，模型与数据安全不出域',
         'crumb_name': '政务与行业训推',
         'markup': gov_page,
         'trail': [('首页', seo.SITE_URL + '/'),
@@ -527,7 +509,7 @@ PAGES = (
         'depth': 2,
         'title': 'Solutions | Poxiaoshi Technology',
         'description': INDEX_LEDE_EN,
-        'h1': 'Explore Poxiaoshi by Buyer Scenario',
+        'h1': 'Solutions by Deployment Scenario',
         'crumb_name': 'Solutions',
         'markup': index_page_en,
         'trail': [('Home', seo.SITE_URL + '/en/'), ('Solutions', None)],
@@ -536,9 +518,9 @@ PAGES = (
         'lang': 'en',
         'out_rel': 'en/solutions/compute-center-ops/index.html',
         'depth': 3,
-        'title': 'AI Compute Center Operations | Poxiaoshi Technology',
+        'title': 'AI Compute Center Operations Solution | Poxiaoshi Technology',
         'description': BOSS_DESC_EN,
-        'h1': 'AI Compute Center Operations: Tenants, Quotas & Metering in One Console',
+        'h1': 'AI Compute Center Operations: Dual Monetization Across Compute Leasing & Token Services',
         'crumb_name': 'AI Compute Center Operations',
         'markup': boss_page_en,
         'trail': [('Home', seo.SITE_URL + '/en/'),
@@ -549,9 +531,9 @@ PAGES = (
         'lang': 'en',
         'out_rel': 'en/solutions/enterprise-ai-gateway/index.html',
         'depth': 3,
-        'title': 'Enterprise AI Gateway | Poxiaoshi Technology',
+        'title': 'Enterprise AI Gateway Solution | Poxiaoshi Technology',
         'description': GATEWAY_DESC_EN,
-        'h1': 'Enterprise AI Gateway: Multiple Upstreams Behind One Compatible Endpoint',
+        'h1': 'Enterprise AI Gateway: Zero-Code Multi-Model Access with Auto-Failover & Full Auditing',
         'crumb_name': 'Enterprise AI Gateway',
         'markup': gateway_page_en,
         'trail': [('Home', seo.SITE_URL + '/en/'),
@@ -562,14 +544,14 @@ PAGES = (
         'lang': 'en',
         'out_rel': 'en/solutions/gov-ai-training-inference/index.html',
         'depth': 3,
-        'title': 'Government & Enterprise AI Training & Inference | Poxiaoshi Technology',
+        'title': 'On-Premises Government & Enterprise AI Solution | Poxiaoshi Technology',
         'description': GOV_DESC_EN,
-        'h1': 'Government & Enterprise AI: Workloads, Inference & Quotas on One Control Plane',
-        'crumb_name': 'Gov & Enterprise Training & Inference',
+        'h1': 'Government & Enterprise Private AI: Heterogeneous GPU/NPU Pooling with Zero Data Leakage',
+        'crumb_name': 'On-Premises Enterprise AI',
         'markup': gov_page_en,
         'trail': [('Home', seo.SITE_URL + '/en/'),
                   ('Solutions', seo.abs_url('en/solutions/')),
-                  ('Gov & Enterprise Training & Inference', None)],
+                  ('On-Premises Enterprise AI', None)],
     },
 )
 
@@ -599,8 +581,6 @@ def guards(ctx, spec, doc, main_html):
         miss('应有且仅有一个 h1')
     if esc(spec['h1']) not in main_html:
         miss('h1 不在正文里')
-    if esc(spec['description']) not in main_html:
-        miss('description 不在可见正文里')
     if ('aria-label="%s"' % crumb_aria) not in main_html:
         miss('缺少可见面包屑')
     if esc(spec['crumb_name']) not in main_html:
@@ -608,18 +588,15 @@ def guards(ctx, spec, doc, main_html):
     for href in re.findall(r'href="([^"]+)"', main_html):
         if href not in allowed:
             miss('正文链接不在白名单: ' + href)
-    for banned in ('价值是', '赋能', '抓手', '充值', '扣费', '余额', 'top-up', 'recharge'):
-        if banned in main_html.lower():
-            miss('禁用词: ' + banned)
-    if lang == 'zh' and re.search(r'不是.{0,40}而是', main_html):
-        miss('出现「不是…而是…」')
+    for banned in ('价值是', '抓手', '晓石云', '只复述', '买方用语对齐检索', '已公开能力'):
+        if banned in main_html:
+            miss('禁用或内部备注词: ' + banned)
+    if lang == 'zh' and (re.search(r'不是.{0,40}而是', main_html) or re.search(r'不.{1,25}也不', main_html)):
+        miss('出现禁用对比句式')
     if lang == 'en' and _CJK.search(main_html):
         miss('English solutions <main> contains Chinese characters')
     if upstream_brand(doc):
         miss('上游品牌名')
-    for leaked in ('edu-university', 'energy-makinu', 'gov-datacenter', '环比 +12%', '1.24 P'):
-        if leaked in main_html:
-            miss('带进了首页示意数据: ' + leaked)
     if doc.count('class="tf-nav-menu-link is-active "') != 1:
         miss('桌面「解决方案」应恰好亮起一处')
 

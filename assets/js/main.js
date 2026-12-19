@@ -106,23 +106,23 @@
      refreshes the outcome row. There is no centre stage panel any more — the
      Rune Harness core band below the lanes plays that role. */
   var CONTROL = IS_EN ? [
-    { lane: 'tf-control-runtime', title: 'Training job scheduled',
-      desc: 'Rune orchestrates training, fine-tuning, inference, and deployment with full quota and lineage visibility.' },
-    { lane: 'tf-control-audit', title: 'Assets encrypted in vault',
-      desc: 'Moha consolidates models, datasets, and container images into searchable, auditable encrypted assets.' },
-    { lane: 'tf-control-airouter', title: 'Model request authorized',
-      desc: 'AIRouter · AI Aggregation Gateway unifies protocol translation, policy routing, and usage auditing.' },
-    { lane: 'tf-control-boss', title: 'Metering & statement ready',
-      desc: 'BOSS closes the loop across tenants, compute quotas, usage metering, and operations reporting.' }
+    { lane: 'tf-control-runtime', title: 'Heterogeneous training & PD inference ready',
+      desc: 'Rune pools NVIDIA and domestic NPUs for distributed training, PD-disaggregated serving, and node data warmup.' },
+    { lane: 'tf-control-audit', title: 'Private models encrypted & synced',
+      desc: 'Moha governs private models, datasets, and images with offline mirror sync and KMS-backed encrypted execution.' },
+    { lane: 'tf-control-airouter', title: 'High-availability token routing active',
+      desc: 'AIRouter · AI Aggregation Gateway delivers automatic failover, quota plans, guardrails, and Tool Call telemetry.' },
+    { lane: 'tf-control-boss', title: 'Compute & token billing reconciled',
+      desc: 'BOSS unifies OEM multi-tenant onboarding, GPU/NPU & token SKU pricing timelines, and automated settlement.' }
   ] : [
-    { lane: 'tf-control-runtime', title: '训练任务已调度',
-      desc: 'Rune 承载训练、调优、推理与部署全流程，算力配额与数据来源全程可见。' },
-    { lane: 'tf-control-audit', title: '资产已加密入库',
-      desc: 'Moha 把模型、数据集与镜像沉淀为可检索、可追溯的加密资产。' },
-    { lane: 'tf-control-airouter', title: '模型调用已授权',
-      desc: 'AIRouter · AI聚合网关，协议翻译、策略路由与用量审计一次到位。' },
-    { lane: 'tf-control-boss', title: '计量出账已完成',
-      desc: 'BOSS 让租户、配额、计量与运营数据在同一个控制台闭环。' }
+    { lane: 'tf-control-runtime', title: '异构训推与 PD 分离实例已就绪',
+      desc: 'Rune 统一池化英伟达与国产加速卡，支持整卡/虚拟化切分、PD 分离高并发推理与节点数据预热。' },
+    { lane: 'tf-control-audit', title: '私有模型与语料已加密入库',
+      desc: 'Moha 支持内网离线开源同步与国密/KMS 模型加密解锁运行，保障核心资产可用不可拷。' },
+    { lane: 'tf-control-airouter', title: '高可用模型路由与配额已生效',
+      desc: 'AIRouter · AI聚合网关提供上游故障自动切流、部门套餐配额、敏感词护栏与 Tool Call 调用监控。' },
+    { lane: 'tf-control-boss', title: '算力与 Token 计量结算已闭环',
+      desc: 'BOSS 支持专属 OEM 品牌交付，打通多租户配额、算力 SKU 与网关 Token 统一商品定价及出账。' }
   ];
 
   function renderControl(i) {
@@ -145,24 +145,24 @@
   var RT = [
     { label: 'Python', code: [[kw('from'), ' xiaoshi ' + kw('import'), ' rune'],
              [],
-             [kw('job'), ' = ' + fn('rune'), '.' + fn('submit') + '('],
-             ['    job=' + st('"llm-finetune-7b"') + ','],
-             ['    pool=' + st('"gpu-a800-8"') + ','],
-             ['    dataset=' + st('"moha://datasets/corpus-v3"') + ','],
+             [kw('service'), ' = ' + fn('rune'), '.' + fn('deploy_inference') + '('],
+             ['    model=' + st('"moha://models/deepseek-v4.1-flash"') + ','],
+             ['    pool=' + st('"ascend-910-pool"') + ','],
+             ['    topology=' + st('"pd-disaggregated-32x"') + ','],
              [')']] },
-    { label: 'YAML', code: [[st('apiVersion:') + ' ai.xiaoshi.cn/v1'],
-             [st('kind:') + ' TrainingJob'],
+    { label: 'YAML', code: [[st('apiVersion:') + ' rune.poxiaoshi.cn/v2'],
+             [st('kind:') + ' InferenceService'],
              [st('metadata:')],
-             ['  ' + pr('name') + ': llm-finetune-7b'],
+             ['  ' + pr('name') + ': deepseek-pd-serving'],
              [st('spec:')],
-             ['  ' + pr('pool') + ': gpu-a800-8'],
-             ['  ' + pr('dataset') + ': moha://datasets/corpus-v3'],
-             ['  ' + pr('framework') + ': pytorch']] },
-    { label: 'cURL', code: [['$ curl -X POST https://api.poxiaoshi.cn/v1/jobs \\'],
-             ['    -H ' + st('"Authorization: Bearer $XIAOSHI_API_KEY"') + ' \\'],
-             ['    -d ' + st('\'{"job":"llm-finetune-7b","pool":"gpu-a800-8"}\'')],
+             ['  ' + pr('pool') + ': ascend-910-pool'],
+             ['  ' + pr('engine') + ': vllm-ascend'],
+             ['  ' + pr('warmup') + ': enabled']] },
+    { label: 'cURL', code: [['$ curl -X POST https://api.poxiaoshi.cn/v1/services \\'],
+             ['    -H ' + st('"Authorization: Bearer $RUNE_API_KEY"') + ' \\'],
+             ['    -d ' + st('\'{"model":"deepseek-v4.1-flash","pool":"ascend-910-pool","cards":32}\'')],
              [],
-             ['{ ' + st('"status"') + ': ' + st('"scheduled"') + ', ' + st('"gpu"') + ': 8 }']] }
+             ['{ ' + st('"status"') + ': ' + st('"healthy"') + ', ' + st('"gateway"') + ': ' + st('"registered"') + ' }']] }
   ];
   var rtCode = $('#runtime code.tf-syntax-code');
   bindTabs($('.tf-runtime-session-tabs'), function (i) {

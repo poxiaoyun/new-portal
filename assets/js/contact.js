@@ -88,9 +88,10 @@
 
   /* ------------------------------------------------------------- 地图 */
   function mapFailed() {
-    /* 两种失败：SDK 请求本身失败（onerror 打标），或脚本跑到了但没挂上 TMap。
-       第二种才是线上常态 —— 代理 serviceHost 指向本机，线上必然连不上。 */
-    return window.__TF_TMAP_FAILED__ === true || typeof window.TMap === 'undefined';
+    /* 三种回退条件：SDK 加载失败、TMap 未就绪、或本机预览未经过代理端口注入（serviceHost 仍含占位符）。 */
+    var uninjectedProxy = window._TMapSecurityConfig &&
+      String(window._TMapSecurityConfig.serviceHost || '').indexOf('__WB_HTTP_PORT__') >= 0;
+    return window.__TF_TMAP_FAILED__ === true || typeof window.TMap === 'undefined' || uninjectedProxy;
   }
 
   /* 兜底：不画地图，改给一张地址卡。
