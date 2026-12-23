@@ -365,12 +365,12 @@ COPY_PAIRS = [
      'Rune Harness is Poxiaoshi Technology\'s planned next-generation intelligent operations and Agent coordination core, divided into isolated Tenant and Operator security domains to unify sessions, diagnostics, and change approvals; domain state and credentials remain owned by their respective subsystems while every mutating action follows Plan → Approval → Apply.'),
 
     # --- 收尾 CTA 与页脚 ---
-    ('>准备构建或运营您的 <strong', '>Ready to Build or Operate Your <strong'),
-    ('>私有化 AI 智算平台？</strong>', '>Private AI Compute Platform?</strong>'),
-    ('无论是百 P 级智算中心商业运营，还是政企内网私有化落地大模型，解决方案架构师均可携实机环境为您定制演示。',
-     'Whether operating a 100-PFLOPS regional AI compute center or deploying foundation models inside an air-gapped enterprise data center, our solution architects will walk you through a live environment.'),
-    ('从异构算力池化到大模型训推，从加密资产托管到算力与 Token 统一结算，破晓石科技提供建运一体全栈支撑。',
-     'From heterogeneous GPU/NPU pooling and LLM serving to encrypted model vaults and unified compute + token billing—engineered end-to-end by Poxiaoshi Technology.'),
+    ('>准备构建您的 <strong', '>Ready to build your <strong'),
+    ('>私有 AI 智算平台？</strong>', '>Private AI Platform?</strong>'),
+    ('无论百 P 级智算中心还是政企离线机房，架构师均可携实机为您演示。',
+     'Live demos tailored for AI compute centers and air-gapped enterprises.'),
+    ('异构算力池化、加密模型托管与算力 Token 统一结算，全栈交付。',
+     'End-to-end GPU/NPU pooling, encrypted vaults, and token billing.'),
     ('咨询方案与报价 ', 'Request Architecture &amp; Quote '),
     ('查看技术文档 ', 'Read Technical Docs '),
     ('>破晓石科技</span>', '>Poxiaoshi</span>'),

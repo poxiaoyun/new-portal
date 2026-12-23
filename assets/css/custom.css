@@ -855,3 +855,17 @@ html:not(.js-ready) [style*="opacity: 0"] { opacity: 1 !important; transform: no
   font-size: .74rem;
   line-height: 1.5;
 }
+
+/* 首页底部 CTA 白卡：防止英文长标题溢出，恢复按钮内空格宽度 */
+.tf-contact-cta-primary h2 strong {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.tf-contact-cta-primary h2 {
+  max-width: 100%;
+  font-size: clamp(1.9rem, 2.5vw, 2.65rem);
+  line-height: 1.08;
+}
+.tf-brand-action-label > span {
+  white-space: pre;
+}

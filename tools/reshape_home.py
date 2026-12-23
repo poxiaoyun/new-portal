@@ -1794,13 +1794,13 @@ def stage_footer_cta():
     need1('data-page-node-id="WQs06tBb1wDxj7OvovKSYT">加入我们</a>',
           'data-page-node-id="WQs06tBb1wDxj7OvovKSYT">关于我们</a>',
           'footer 公司列 关于我们')
-    need1('>即刻开启您的 <strong', '>准备构建或运营您的 <strong', 'cta h2 prefix')
-    need('>云原生与 AI 之旅？</strong>', '>私有化 AI 智算平台？</strong>', 'cta h2')
+    need1('>即刻开启您的 <strong', '>准备构建您的 <strong', 'cta h2 prefix')
+    need('>云原生与 AI 之旅？</strong>', '>私有 AI 智算平台？</strong>', 'cta h2')
     need('一个底座，贯穿多云纳管到 AI 训推全流程。',
-         '无论是百 P 级智算中心商业运营，还是政企内网私有化落地大模型，解决方案架构师均可携实机环境为您定制演示。',
+         '无论百 P 级智算中心还是政企离线机房，架构师均可携实机为您演示。',
          'cta copy')
     need1('从多云纳管到 AI 训推，从资产沉淀到应用落地，晓石云陪您走完全程。',
-          '从异构算力池化到大模型训推，从加密资产托管到算力与 Token 统一结算，破晓石科技提供建运一体全栈支撑。',
+          '异构算力池化、加密模型托管与算力 Token 统一结算，全栈交付。',
           'cta secondary copy')
     # 替换无后端的静态邮箱输入框为真诚清晰的双行动入口（咨询报价 + 技术文档）
     replace_el(
