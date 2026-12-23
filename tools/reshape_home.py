@@ -1189,10 +1189,8 @@ def stage_story():
     markup = (
         '<section class="tf-runtime-story text-white"><div class="tf-runtime-story-heading">'
         '<p class="tf-runtime-overline">Rune · Moha · AIRouter · BOSS</p>'
-        '<h2>从算力纳管到 Token 变现，全链路运营闭环</h2>'
-        '<p>Rune 池化异构算力与大模型训推，Moha 加密托管私有资产，AIRouter 统一高可用模型入口，'
-        'BOSS 闭环多租户配额与计量结算。<br>四大模块可独立启用或协同交付，向下承接 XCMP 多云资源，'
-        '向上向规划中的 Rune Harness 智能操作内核演进。</p></div>'
+        '<h2>算力纳管到 Token 变现</h2>'
+        '<p>统一池化异构算力、加密模型资产、高可用网关与多租户结算，可独立启用或协同交付。</p></div>'
         '<div class="tf-control-stage-nav" role="tablist" aria-label="破晓石科技四大核心模块">'
         + tabs +
         '</div><div class="tf-control-plane">'
@@ -1243,12 +1241,11 @@ def stage_rune_moha():
     need('<h2 class="tf-section-title mt-5" data-page-node-id="TmyPZwed44pBXCrWStRkHW">'
          '一体化的训推流水线。</h2>',
          '<h2 class="tf-section-title mt-5" data-page-node-id="TmyPZwed44pBXCrWStRkHW">'
-         '异构算力即插即用，大模型训推开箱上线</h2>',
+         '异构算力池化，训推一体</h2>',
          'rune heading')
     need('覆盖模型开发、训练、推理与部署全流程，同时保持克制简洁的操作界面：'
          '算力配额、任务状态与调度记录一屏可见。',
-         '统一池化英伟达与华为昇腾、海光、天数、平头哥等加速卡，支持整卡与虚拟化切分、'
-         'PD 分离分布式推理、批量推理及节点级数据预热，显著缩短百 GB 大模型冷启动与扩容耗时。',
+         '统一纳管 NVIDIA 与主流国产加速卡，支持 vGPU 切分、PD 分离推理与节点预热。',
          'rune copy')
 
     # 首屏静态代码与 main.js RT[0]（Python）严格一致，清除上游 sess_checkout_42 残留
@@ -1316,12 +1313,12 @@ def stage_moha():
     # Moha 板块保留标准 overline「Moha · AI 资产仓库」，升级标题与导语为买方安全与离线视角
     need('<h2 class="tf-section-title mt-5" data-page-node-id="rZQhPlodq8NIUKUEHAqESw">每一份资产都可追溯。</h2>',
          '<h2 class="tf-section-title mt-5" data-page-node-id="rZQhPlodq8NIUKUEHAqESw">'
-         '私有化 AI 资产仓，核心模型与语料可用不可拷</h2>',
+         '私有资产仓，可用不可拷</h2>',
          'moha heading')
     need('<p class="tf-section-copy" data-page-node-id="M1zQOHXYY7QD37a4dmKZhf">'
          '看清谁在什么时候访问了什么、为什么被允许，以及留下了哪些证据。</p>',
          '<p class="tf-section-copy" data-page-node-id="M1zQOHXYY7QD37a4dmKZhf">'
-         '支持内网离线环境下开源模型镜像同步、国密与 KMS 模型加密解锁运行，统一管理模型、数据集、镜像与魔空间版本溯源。</p>',
+         '支持离线开源同步与 KMS 加密运行，统一治理模型、语料、镜像与版本溯源。</p>',
          'moha copy')
 
     # Default selection moves to record 01 so the timeline reads top-down.
@@ -1364,9 +1361,7 @@ def stage_moha():
 AIR_AMBIENT = ('<img src="assets/img/grid-ambient.webp" alt="" width="1440" height="958" '
                'loading="lazy" decoding="async" class="pointer-events-none absolute '
                'right-[-9rem] top-10 w-[42rem] max-w-none opacity-18 mix-blend-screen">')
-AIR_COPY = ('AIRouter 是晓石 Rune AI 的企业级 AI聚合网关：业务零改代码接入集群自建推理与公有云大模型，'
-            '支持多渠道健康探测与故障自动切流、部门周期 Token 套餐配额、敏感词安全护栏，'
-            '并实时监控首字延迟（TTFT）与 Agent 工具调用（Tool Call）趋势。')
+AIR_COPY = '零改代码接入内外网大模型，支持故障自动切流、配额护栏与 Tool Call 监控。'
 
 
 def board_section(sid, order, overline, title, copy, link_text, link_href, panel,
@@ -1443,7 +1438,7 @@ def stage_airouter():
     p_id = re.search(r'<p(\sdata-page-node-id="[^"]+")', intro)
 
     markup = board_section(
-        'tools', 5, 'AIRouter · AI聚合网关', '一行地址接入内外网大模型，稳路由、控配额', AIR_COPY,
+        'tools', 5, 'AIRouter · AI聚合网关', '一行地址，统一大模型网关', AIR_COPY,
         '了解 AIRouter', product('airouter')['page'], code,
         ambient=AIR_AMBIENT,
         title_attr=h2_id.group(1) if h2_id else '',
@@ -1486,10 +1481,8 @@ def stage_boss():
              f'<div class="tf-boss-bars" aria-hidden="true">{bars}</div></div>')
 
     markup = board_section(
-        'boss', 4, 'BOSS · 智算运营平台', '从多租户配额到算力与 Token 结算，一套后台闭环',
-        '面向智算中心运营方与大型政企 IT，支持机构专属 OEM 品牌交付；打通租户开户授权、'
-        '异构资源池配额审批，以及 GPU/NPU 容器卡时、高速存储与大模型网关 Token 的统一商品 SKU 定价、'
-        '价格规则时间轴与多租户计量出账，彻底告别月底手工拼表核销。',
+        'boss', 4, 'BOSS · 智算运营平台', '配额与结算，一套后台闭环',
+        '支持 OEM 换标、多租户配额审批，以及 GPU/NPU 卡时与 Token 统一 SKU 定价出账。',
         '了解 BOSS', product('boss')['page'],
         '<div class="tf-panel tf-boss-panel">'
         '<div class="tf-gateway-panel-bar"><div><p>运营与结算视图（示意）</p>'
@@ -1506,11 +1499,11 @@ def stage_boss():
             '<div class="tf-gateway-capabilities" aria-label="BOSS 运营能力">'
             '<p>智算中心商业运营三步闭环</p>'
             '<div><span>01</span><div><h3>OEM 门户与租户开户</h3>'
-            '<p>支持自定义机构品牌与多身份源登录，一键开通多级企业空间与角色权限。</p></div></div>'
+            '<p>机构品牌换标与多身份源登录，一键开通租户空间。</p></div></div>'
             '<div><span>02</span><div><h3>异构配额与容量治理</h3>'
-            '<p>按租户与资源池下发整卡或切分配额，超额自动拦截并实时监控集群水位。</p></div></div>'
+            '<p>按池下发整卡或切分配额，超额拦截与水位告警。</p></div></div>'
             '<div><span>03</span><div><h3>算力与 Token 统一结算</h3>'
-            '<p>统一管理 GPU/NPU 实例、存储与网关 Token 计量项及 SKU 定价，自动汇总结算账单。</p></div></div>'
+            '<p>GPU/NPU、存储与 Token 同源计量，自动出账。</p></div></div>'
             '</div>'))
     insert_before('<section id="blog"', markup, 'BOSS 板块')
 
@@ -1545,24 +1538,24 @@ def stage_harness():
 # 卡片 01 的名称栏原文就是 Rune，所以 name 为 None。node-id 必须来自快照。
 PRICING_CARDS = [
     {'card': '01', 'name': None,
-     'unit': ('WNwMBzyBGd3VCOtBk3WVrx', '按算力与任务量', '算力底座 · 训推编排'),
+     'unit': ('WNwMBzyBGd3VCOtBk3WVrx', '按算力与任务量', '训推编排'),
      'copy': ('m6eON9HHogaZtgOfuH7W1D', '以统一的算力单价支撑训练与推理。',
-              '含异构 GPU/国产 NPU 池化、整卡与虚拟化切分、分布式微调、PD 分离高并发推理及节点数据预热。')},
+              '异构池化、vGPU 切分与 PD 分离推理。')},
     {'card': '02',
      'name': ('oMpelstFk1ivXB3MrICyCg', 'XMCP', 'Moha'),
-     'unit': ('ixDIlEntVGAL4IfEWrViZJ', '订阅 + 节点', '私有资产 · 加密托管'),
+     'unit': ('ixDIlEntVGAL4IfEWrViZJ', '订阅 + 节点', '加密资产'),
      'copy': ('Vw3gxOxts71NBWYoMgxj9w', '按纳管集群与节点规模订阅授权。',
-              '含模型、数据集、镜像与魔空间版本库，支持离线开源同步、国密/KMS 模型加密运行与拉取审计。')},
+              '离线同步、KMS 加密与全版本溯源。')},
     {'card': '03',
      'name': ('GC2aAg6dx0GMGQ2EmIe6nH', 'Moha', 'AIRouter'),
-     'unit': ('zQEw1QLJgdOUJMG9s3xIrW', '订阅 + 节点', '企业网关 · Token 路由'),
+     'unit': ('zQEw1QLJgdOUJMG9s3xIrW', '订阅 + 节点', '网关路由'),
      'copy': ('tmafbdqPfcjFV9Uba3N4Ew', '按资产仓库容量与存储时长计费。',
-              '含 OpenAI/Claude 统一入口、多渠道故障自动切流、周期套餐配额、敏感词护栏与 Tool Call 调用分析。')},
+              '多渠道容灾、配额护栏与调用分析。')},
     {'card': '04',
      'name': ('TS3C06yrka0W0iTGc0dHM2', '交付与实施服务', 'BOSS'),
-     'unit': ('9H4vJnTaNPDn0wZxkAwH7Q', '定制报价', '运营结算 · OEM 交付'),
+     'unit': ('9H4vJnTaNPDn0wZxkAwH7Q', '定制报价', '运营结算'),
      'copy': ('vG555PyLIzBlhCTjBGA1ep', '按项目范围提供开发与生产交付。',
-              '含机构专属 OEM 品牌定制、多租户配额审批、算力 SKU 与网关 Token 统一商品目录定价及计量出账。')},
+              'OEM 换标、配额审批与统一出账。')},
 ]
 PRICING_SLOTS = (('name', 'h3'), ('unit', 'strong'), ('copy', 'p'))
 
@@ -1571,9 +1564,9 @@ def stage_pricing():
     """定价区：站在企业立项与智算中心买方视角讲清采购模式与交付边界。"""
     global body
     need1('灵活的计价方式_', '灵活商用授权_', 'pricing overline')
-    need1('按使用的产品线计价。', '按算力规模订阅，零 Token 流水抽成。', 'pricing heading')
+    need1('按使用的产品线计价。', '按卡订阅，零 Token 抽成。', 'pricing heading')
     need1('XMCP 与 Moha 采用订阅制授权，Rune 按算力与任务量计费，交付与实施服务按项目范围报价。',
-          '支持单底座起步、按需增配功能模块；平台按纳管加速卡或节点规模周期订阅，客户自有算力与 Token 运营收益 100% 归属运营方。',
+          '单底座起步、按需增配，算力与 Token 收益 100% 归属运营方。',
           'pricing intro')
     for card in PRICING_CARDS:
         for slot, tag in PRICING_SLOTS:
@@ -1585,7 +1578,7 @@ def stage_pricing():
                  f'<{tag} data-page-node-id="{attr}">{new}</{tag}>',
                  f'pricing card {card["card"]} {slot}')
     need1('AI Router API：按调用量阶梯计费，企业版支持私有化部署与专属配额。',
-          '可配套提供内网离线部署、国产算力芯片联调、OEM 专属换标与 7×24 企业级 SLA 维保；模块可随业务规模按周期增配。',
+          '可选离线交付、芯片联调、OEM 换标与 7×24 SLA。',
           'pricing note')
 
     for label, nid, new_href in PRICING_RETARGET:
@@ -2172,18 +2165,18 @@ def stage_guards():
                      'tf-chat-bubble">部署 DeepSeek V4.1 Flash', 'tf-chat-dots',
                      'tf-chat-orb-grad', '✔</span><span>模型已调度部署完成',
                      'tf-chat-state-done">已处理',
-                     '从算力纳管到 Token 变现，全链路运营闭环',
+                     '算力纳管到 Token 变现',
                      'https://rune.poxiaoshi.cn',
                      '>灵活商用授权_</span>',
-                     '>按算力规模订阅，零 Token 流水抽成。</h2>',
-                     '算力底座 · 训推编排', '私有资产 · 加密托管',
-                     '企业网关 · Token 路由', '运营结算 · OEM 交付',
+                     '>按卡订阅，零 Token 抽成。</h2>',
+                     '训推编排', '加密资产',
+                     '网关路由', '运营结算',
                      '<span>Harness</span><span>Agents</span><span>Skills</span><span>Execute</span>',
                      '0YGm8zMP3PqwVL6FF5zcUE">Rune Harness</p>',
                      '>Rune · AI 训推平台</span>',
-                     '>异构算力即插即用，大模型训推开箱上线</h2>',
+                     '>异构算力池化，训推一体</h2>',
                      '>Moha · AI 资产仓库</span>',
-                     '私有化 AI 资产仓，核心模型与语料可用不可拷',
+                     '私有资产仓，可用不可拷',
                      '<small>01<!-- --> / 04</small>',
                      '上传即入库，版本自动冻结。',
                      'moha://models/llama-3.1-8b',
